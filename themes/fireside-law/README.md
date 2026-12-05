@@ -10,4 +10,4 @@ Child theme of [Volta's Theme](https://github.com/voltarae/volta-theme).
 | `template-parts/` | (optional) copy a file from the parent's `template-parts/` here to change it |
 | `patterns/` | (optional) site-specific block patterns |
 
-Updates: released together with the parent from voltarae/volta-theme. Every release builds `fireside-law.zip`.
+Updates: not on GitHub. Volta keeps this theme private and uploads new versions by hand (Appearance > Themes > Add New > Upload).

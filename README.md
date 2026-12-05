@@ -1,14 +1,8 @@
 # Volta's WordPress Theme
 
-| Folder | Theme |
-|---|---|
-| `themes/voltas-theme` | Volta's Theme, the parent framework every site builds on |
-| `themes/bearcreek-cpa` | Bear Creek CPA (child) |
-| `themes/fireside-law` | Fireside Law (child) |
-
-Add a new client by putting its child theme in `themes/<slug>/` with
-`Update URI: https://github.com/voltarae/volta-theme`. Every release builds a zip
-for each folder, stamped with the release version, so one release updates every site.
+Public parent theme for Volta Rae's client sites. Client child themes are kept private
+and are not in this repository; each one has `Template: voltas-theme` and `Update URI: false`
+and is uploaded to its site by hand. Every release builds `voltas-theme.zip`.
 
 ---
 

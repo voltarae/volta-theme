@@ -14,6 +14,7 @@ get_header();
 		<header class="v-archive-header"><h1 class="page-title"><?php single_post_title(); ?></h1></header>
 	<?php elseif ( is_archive() ) : ?>
 		<header class="v-archive-header">
+			<?php volta_breadcrumbs(); ?>
 			<?php the_archive_title( '<h1 class="page-title">', '</h1>' ); ?>
 			<?php the_archive_description( '<div class="archive-description">', '</div>' ); ?>
 		</header>

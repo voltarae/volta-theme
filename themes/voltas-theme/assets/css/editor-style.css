@@ -26,3 +26,22 @@ a { color: var(--wp--preset--color--primary, #1f3a5f); }
 .wp-caption-text { color: #5b6066; font-size: 0.875rem; }
 
 blockquote { border-left: 4px solid var(--wp--preset--color--secondary, #8a9bb0); margin-left: 0; padding-left: 1.25rem; font-style: italic; }
+
+/* Responsive controls: hidden blocks stay visible in the editor, marked with a dashed outline. */
+.v-hide-phone,
+.v-hide-tablet,
+.v-hide-desktop { outline: 2px dashed #8a6d00; outline-offset: 2px; position: relative; }
+.v-hide-phone::before,
+.v-hide-tablet::before,
+.v-hide-desktop::before {
+	content: "Hidden on some screens";
+	position: absolute;
+	top: -0.9rem;
+	right: 0;
+	z-index: 2;
+	padding: 0 0.4rem;
+	background: #fff3c4;
+	color: #3d3000;
+	font: 600 11px/1.6 system-ui, sans-serif;
+	pointer-events: none;
+}

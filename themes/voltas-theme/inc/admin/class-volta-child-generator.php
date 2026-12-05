@@ -83,7 +83,7 @@ final class Volta_Child_Generator {
 						<label><input type="radio" name="heading_font" value="serif"> <?php esc_html_e( 'System serif', 'voltas-theme' ); ?></label>
 					</td></tr>
 				<tr><th><?php esc_html_e( 'Options', 'voltas-theme' ); ?></th>
-					<td><label><input type="checkbox" name="divi_cleanup" value="1"> <?php esc_html_e( 'Moving off Divi: hide leftover Divi shortcodes and list pages that still need converting', 'voltas-theme' ); ?></label></td></tr>
+					<td><label><input type="checkbox" name="builder_cleanup" value="1"> <?php esc_html_e( 'Moving off a page builder: hide its leftover shortcodes and list pages that still need rebuilding', 'voltas-theme' ); ?></label></td></tr>
 			</table>
 
 			<h2><?php esc_html_e( 'Colours', 'voltas-theme' ); ?></h2>
@@ -162,7 +162,7 @@ final class Volta_Child_Generator {
 			'repo'          => $repo,
 			'header_layout' => isset( $_POST['header_layout'] ) && 'inline' === $_POST['header_layout'] ? 'inline' : 'centered',
 			'heading_font'  => isset( $_POST['heading_font'] ) && 'serif' === $_POST['heading_font'] ? 'serif' : 'body',
-			'divi_cleanup'  => ! empty( $_POST['divi_cleanup'] ),
+			'builder_cleanup' => ! empty( $_POST['builder_cleanup'] ),
 			'colors'        => $colors,
 			'contact'       => array(),
 		);
@@ -268,7 +268,7 @@ final class Volta_Child_Generator {
 			. " *   --v-logo-max, --v-radius, --v-gutter\n */\n"
 			. ":root {\n\t/* --v-header-bg: var(--v-base); */\n}\n";
 
-		$features = $a['divi_cleanup'] ? "\t\t\$features['divi-cleanup'] = true;\n" : "\t\t// \$features['divi-cleanup'] = true; // Moving a site off Divi.\n";
+		$features = $a['builder_cleanup'] ? "\t\t\$features['builder-cleanup'] = true;\n" : "\t\t// \$features['builder-cleanup'] = true; // Moving a site off a page builder.\n";
 		$contact  = '';
 		foreach ( $a['contact'] as $key => $value ) {
 			$contact .= "\t\t\t\t" . self::php_str( $key ) . ' => ' . self::php_str( $value ) . ",\n";

@@ -21,7 +21,8 @@
 	--v-content: var(--wp--style--global--content-size, 760px);
 	--v-wide: var(--wp--style--global--wide-size, 1200px);
 	--v-gutter: clamp(1rem, 4vw, 2rem);
-	--v-focus: 3px solid #1a73e8;
+	--v-focus-color: #0d0d0d;
+	--v-focus: 3px solid var(--v-focus-color);
 	--v-radius: 3px;
 
 	/* Components */
@@ -62,7 +63,18 @@ img, video, iframe { max-width: 100%; height: auto; }
 a { color: var(--v-primary); text-underline-offset: 0.15em; }
 a:hover { color: var(--v-accent); }
 
-:focus-visible { outline: var(--v-focus); outline-offset: 2px; }
+:focus-visible { outline: var(--v-focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--v-base); }
+/* Light focus ring on dark backgrounds (header bar, footer, dark sections). */
+.v-topbar, .v-footer-contact, .v-footer-bottom,
+.is-style-section-dark, .is-style-section-brand,
+.has-primary-background-color, .has-accent-background-color, .has-contrast-background-color {
+	--v-focus-color: #fff;
+}
+.v-topbar :focus-visible, .v-footer-contact :focus-visible, .v-footer-bottom :focus-visible,
+.is-style-section-dark :focus-visible, .is-style-section-brand :focus-visible,
+.has-primary-background-color :focus-visible, .has-accent-background-color :focus-visible,
+.has-contrast-background-color :focus-visible { box-shadow: 0 0 0 5px #0d0d0d; }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
 
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
@@ -368,10 +380,56 @@ a:hover { color: var(--v-accent); }
 .v-not-found h1 { color: var(--v-primary); }
 
 /* ---------------------------------------------------------------
+   Breadcrumbs (from the SEO plugin) and footer credit
+---------------------------------------------------------------- */
+.v-breadcrumbs { font-size: 0.9rem; color: var(--v-accent); margin-bottom: 0.75rem; }
+.v-breadcrumbs a { color: var(--v-accent); }
+.v-breadcrumbs p { margin: 0; }
+.v-credit { margin: 0; }
+
+/* ---------------------------------------------------------------
+   Responsive controls (block settings > Responsive). Front end only,
+   so hidden blocks stay editable in the editor.
+   Phone < 600px, tablet 600–1023px, desktop 1024px and up.
+---------------------------------------------------------------- */
+@media (max-width: 599px) { .v-hide-phone { display: none !important; } }
+@media (min-width: 600px) and (max-width: 1023px) { .v-hide-tablet { display: none !important; } }
+@media (min-width: 1024px) { .v-hide-desktop { display: none !important; } }
+
+@media (max-width: 1023px) {
+	.wp-block-columns.v-stack-tablet { flex-wrap: wrap !important; }
+	.wp-block-columns.v-stack-tablet > .wp-block-column { flex-basis: 100% !important; }
+	.wp-block-columns.v-stack-tablet.v-stack-reverse { flex-direction: column-reverse; }
+}
+@media (max-width: 781px) {
+	.wp-block-columns.is-not-stacked-on-mobile.v-stack-reverse { flex-direction: row; }
+	.wp-block-columns.v-stack-reverse:not(.is-not-stacked-on-mobile) { flex-direction: column-reverse; }
+}
+
+/* ---------------------------------------------------------------
+   Right-to-left languages (Arabic, Hebrew, ...): mirror the one-sided rules.
+---------------------------------------------------------------- */
+.rtl .entry-content blockquote:not([class]) { border-left: 0; border-right: 4px solid var(--v-secondary); padding-left: 0; padding-right: 1.25rem; }
+.rtl .comment-list .children { padding-left: 0; padding-right: 1.5rem; }
+.rtl .is-style-checklist li { padding-left: 0; padding-right: 1.9em; }
+.rtl .is-style-checklist li::before { left: auto; right: 0; }
+.rtl .wp-block-group.is-style-feature { border-left: 0; padding-left: 0; border-right: 4px solid var(--v-secondary); padding-right: 1.25rem; }
+@media (min-width: 782px) {
+	.rtl .v-header--inline .v-brand { text-align: right; }
+	.rtl .v-header--inline .v-nav { text-align: left; }
+}
+/* Sliders keep a left-to-right track (so swiping and the buttons agree); the slide text stays right-to-left. */
+.rtl .v-slider__track, .rtl .v-slider__controls { direction: ltr; }
+.rtl .v-slide { direction: rtl; }
+
+/* ---------------------------------------------------------------
    Print
 ---------------------------------------------------------------- */
 @media print {
-	.v-topbar, .v-nav, .v-map, .v-footer-bottom .v-footer-menu { display: none !important; }
+	.v-topbar, .v-nav, .v-map, .v-footer-bottom .v-footer-menu, .v-slider__controls, .v-skip-link { display: none !important; }
+	.v-slider__track { display: block !important; overflow: visible !important; }
+	.v-slide { display: block !important; break-inside: avoid; }
+	.v-hide-phone, .v-hide-tablet, .v-hide-desktop { display: block !important; }
 	body { color: #000; }
 	a { color: #000; }
 }

@@ -42,7 +42,7 @@
 	padding-left: 1.25rem;
 }
 
-/* Arrow notch at the top of a section, replaces the Divi "arrow" divider */
+/* Arrow notch at the top of a section, a simple arrow divider between sections */
 .wp-block-group.is-style-notch { position: relative; }
 .wp-block-group.is-style-notch::before {
 	content: "";
@@ -61,3 +61,92 @@
 /* Team cards */
 .v-team .wp-block-image img { aspect-ratio: 389 / 424; object-fit: cover; }
 
+
+/* ---------------------------------------------------------------
+   Section presets (Group or Columns > Styles). One click gives a full-width
+   band with consistent padding and colours that pass contrast checks.
+---------------------------------------------------------------- */
+:is(.wp-block-group, .wp-block-columns, .wp-block-cover):is(.is-style-section-light, .is-style-section-dark, .is-style-section-brand, .is-style-section-plain) {
+	padding-top: var(--wp--preset--spacing--60, clamp(3rem, 8vw, 6rem));
+	padding-bottom: var(--wp--preset--spacing--60, clamp(3rem, 8vw, 6rem));
+	padding-left: var(--wp--preset--spacing--40, clamp(1.25rem, 3vw, 2rem));
+	padding-right: var(--wp--preset--spacing--40, clamp(1.25rem, 3vw, 2rem));
+}
+.is-style-section-plain { background: var(--v-base); color: var(--v-contrast); }
+.is-style-section-light { background: var(--v-surface); color: var(--v-contrast); }
+.is-style-section-dark,
+.is-style-section-brand { color: var(--v-surface); --v-focus-color: #fff; }
+.is-style-section-dark { background: var(--v-primary); }
+.is-style-section-brand { background: var(--v-accent); }
+:is(.is-style-section-dark, .is-style-section-brand) :is(h1, h2, h3, h4, h5, h6, .wp-block-heading),
+:is(.is-style-section-dark, .is-style-section-brand) a:not(.wp-block-button__link) { color: inherit; }
+/* Buttons flip to light on dark sections so they stay visible */
+:is(.is-style-section-dark, .is-style-section-brand) .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background: var(--v-surface);
+	color: var(--v-primary);
+}
+:is(.is-style-section-dark, .is-style-section-brand) .wp-block-button.is-style-outline .wp-block-button__link:not(.has-text-color) { color: var(--v-surface); border-color: currentColor; }
+:is(.is-style-section-dark, .is-style-section-brand) .wp-block-button__link:hover { background: var(--v-base); color: var(--v-contrast); }
+
+/* ---------------------------------------------------------------
+   Details (accordion / FAQ). Built on the native Details block, so it
+   works with keyboard and screen readers out of the box.
+---------------------------------------------------------------- */
+.wp-block-details {
+	border: 1px solid color-mix(in srgb, var(--v-contrast) 25%, transparent);
+	border-radius: var(--v-radius, 3px);
+	padding: 0 1rem;
+	background: var(--v-base);
+	color: var(--v-contrast);
+}
+.wp-block-details + .wp-block-details { margin-top: 0.75rem; }
+.wp-block-details > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 44px;
+	padding: 0.75rem 0;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.wp-block-details > summary::-webkit-details-marker { display: none; }
+.wp-block-details > summary::after {
+	content: "";
+	flex: none;
+	width: 0.65em;
+	height: 0.65em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg) translate(-2px, -2px);
+	transition: transform 0.2s;
+}
+.wp-block-details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.wp-block-details > summary:focus-visible { outline: 3px solid var(--v-focus-color, #0d0d0d); outline-offset: 2px; }
+.wp-block-details[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--v-contrast) 15%, transparent); margin-bottom: 0.75rem; }
+.wp-block-details[open] { padding-bottom: 0.75rem; }
+.wp-block-details:is(.is-style-section-dark *, .is-style-section-brand *) { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+/* ---------------------------------------------------------------
+   Pattern helpers: testimonials, pricing, stats
+---------------------------------------------------------------- */
+.v-card {
+	background: var(--v-base);
+	color: var(--v-contrast);
+	border: 1px solid color-mix(in srgb, var(--v-contrast) 14%, transparent);
+	border-radius: 6px;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	height: 100%;
+}
+.v-card--featured { border: 3px solid var(--v-primary); }
+.v-quote { margin: 0; border: 0; padding: 0; }
+.v-quote p { font-size: 1.15rem; line-height: 1.6; }
+.v-quote cite { display: block; margin-top: 1rem; font-style: normal; font-weight: 600; }
+.v-price { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.1; color: var(--v-primary); margin: 0.25rem 0 1rem; }
+.v-stat-number { font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 700; line-height: 1; margin: 0; }
+.v-stat-label { margin-top: 0.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-details > summary::after { transition: none; }
+}

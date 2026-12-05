@@ -1,8 +1,9 @@
 /*
 Theme Name:        Volta's Theme
 Theme URI:         https://github.com/voltarae/volta-theme
-Description:       Lightweight parent theme and framework for Volta Rae's client sites. Build each site as a child theme. Includes safe one-click updates from GitHub with UpdraftPlus backups, health checks and automatic rollback. No page builder, no third-party scripts or fonts.
+Description:       Accessible-first, lightweight WordPress theme by Volta Rae. Build each site as a child theme with block patterns, section styles, an accessible slider and image lightbox, responsive column controls and form plugin styling. Safe one-click updates from GitHub with UpdraftPlus backups, health checks and automatic rollback. No page builder, no third-party scripts or fonts.
 Author:            Volta Rae
+Author URI:        https://voltarae.com/
 Version:           2.0.0
 Requires at least: 6.6
 Tested up to:      7.1
@@ -10,7 +11,7 @@ Requires PHP:      7.4
 License:           GNU General Public License v2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:       voltas-theme
-Tags:              block-patterns, custom-logo, custom-menu, editor-style, full-width-template, wide-blocks
+Tags:              accessibility-ready, block-patterns, block-styles, translation-ready, rtl-language-support, custom-logo, custom-menu, editor-style, full-width-template, wide-blocks
 Update URI:        https://github.com/voltarae/volta-theme
 */
 

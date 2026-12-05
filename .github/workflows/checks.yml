@@ -1,0 +1,42 @@
+# Runs on every push and pull request: catches broken PHP or JavaScript before a release.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: [ '7.4', '8.3' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: none
+
+      - name: PHP syntax
+        run: find themes -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: JavaScript syntax
+        run: find themes -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: JSON files are valid
+        run: find themes -name '*.json' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
+
+      - name: Translation file is up to date
+        if: matrix.php == '8.3'
+        run: |
+          python3 tools/make-pot.py
+          if ! git diff --quiet -- themes/*/languages; then
+            echo "::error::Run python3 tools/make-pot.py and commit the .pot file."
+            git diff --stat
+            exit 1
+          fi

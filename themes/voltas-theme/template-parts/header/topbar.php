@@ -15,7 +15,7 @@ if ( ! volta_option( 'show_topbar' ) || ! ( $volta_phone || $volta_email || $vol
 	return;
 }
 ?>
-<div class="v-topbar">
+<aside class="v-topbar" aria-label="<?php esc_attr_e( 'Contact details', 'voltas-theme' ); ?>">
 	<div class="v-topbar__inner">
 		<?php if ( $volta_email && is_email( $volta_email ) ) : ?>
 			<a href="<?php echo esc_url( 'mailto:' . antispambot( $volta_email ) ); ?>"><?php volta_icon( 'mail' ); ?><?php echo esc_html( antispambot( $volta_email ) ); ?></a>
@@ -28,4 +28,4 @@ if ( ! volta_option( 'show_topbar' ) || ! ( $volta_phone || $volta_email || $vol
 		<?php endif; ?>
 		<?php do_action( 'volta_topbar_end' ); ?>
 	</div>
-</div>
+</aside>

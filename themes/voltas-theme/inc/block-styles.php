@@ -21,6 +21,12 @@ function volta_register_block_styles() {
 			array( 'core/image', 'offset-shadow', __( 'Offset shadow', 'voltas-theme' ) ),
 			array( 'core/group', 'feature', __( 'Feature (left rule)', 'voltas-theme' ) ),
 			array( 'core/group', 'notch', __( 'Arrow notch on top', 'voltas-theme' ) ),
+			array( 'core/group', 'section-plain', __( 'Section: plain', 'voltas-theme' ) ),
+			array( 'core/group', 'section-light', __( 'Section: light', 'voltas-theme' ) ),
+			array( 'core/group', 'section-dark', __( 'Section: dark', 'voltas-theme' ) ),
+			array( 'core/group', 'section-brand', __( 'Section: brand colour', 'voltas-theme' ) ),
+			array( 'core/columns', 'section-light', __( 'Section: light', 'voltas-theme' ) ),
+			array( 'core/columns', 'section-dark', __( 'Section: dark', 'voltas-theme' ) ),
 		)
 	);
 	foreach ( $styles as $style ) {

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "voltas-theme/slider",
+	"title": "Slider",
+	"category": "design",
+	"icon": "slides",
+	"description": "An accessible slideshow of images or whole sections. Works with a keyboard, a screen reader and touch; never moves on its own unless you turn autoplay on.",
+	"keywords": [ "carousel", "slideshow", "gallery", "testimonials" ],
+	"textdomain": "voltas-theme",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"perView": { "type": "number", "default": 1 },
+		"autoplay": { "type": "boolean", "default": false },
+		"interval": { "type": "number", "default": 7 },
+		"showDots": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true, "margin": [ "top", "bottom" ] }
+	},
+	"editorScript": "volta-editor-blocks",
+	"style": "volta-slider",
+	"viewScript": "volta-slider"
+}

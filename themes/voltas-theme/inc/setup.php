@@ -34,7 +34,7 @@ function volta_setup() {
 		)
 	);
 
-	// Same location slugs Divi used, so menu assignments carry over when switching from Divi.
+	// Common location slug, so menu assignments often carry over when switching themes.
 	register_nav_menus(
 		array(
 			'primary-menu' => __( 'Primary menu (header)', 'voltas-theme' ),
@@ -63,10 +63,11 @@ function volta_asset_version( $child = false ) {
 function volta_enqueue_assets() {
 	wp_enqueue_style( 'volta-main', VOLTA_THEME_URI . '/assets/css/main.css', array(), VOLTA_THEME_VERSION );
 	wp_enqueue_style( 'volta-blocks', VOLTA_THEME_URI . '/assets/css/blocks.css', array( 'volta-main' ), VOLTA_THEME_VERSION );
+	wp_enqueue_style( 'volta-forms', VOLTA_THEME_URI . '/assets/css/forms.css', array( 'volta-main' ), VOLTA_THEME_VERSION );
 
 	// A child theme's style.css loads last, so it can override anything above.
 	if ( is_child_theme() ) {
-		wp_enqueue_style( 'volta-child', get_stylesheet_uri(), array( 'volta-main', 'volta-blocks' ), volta_asset_version( true ) );
+		wp_enqueue_style( 'volta-child', get_stylesheet_uri(), array( 'volta-main', 'volta-blocks', 'volta-forms' ), volta_asset_version( true ) );
 	}
 
 	wp_enqueue_script(

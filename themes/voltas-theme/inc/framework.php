@@ -5,7 +5,7 @@
  * Child themes change behaviour with filters instead of copying parent files:
  *
  *   add_filter( 'volta_features', function ( $features ) {
- *       $features['divi-cleanup'] = true;
+ *       $features['builder-cleanup'] = true;
  *       return $features;
  *   } );
  *
@@ -19,9 +19,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * - topbar:          contact bar above the header (can also be hidden in the Customizer).
  * - footer-contact:  contact section at the top of the footer.
- * - divi-cleanup:    strip leftover [et_pb_*] shortcodes and list pages that still have them.
+ * - builder-cleanup: moving off a page builder: hide its leftover shortcodes and list pages to rebuild.
  * - patterns:        the framework's block patterns.
  * - child-generator: the "New child theme" screen.
+ * - client-guide:    Dashboard > Editing your site, a plain-words guide for the site's editors.
  *
  * @return array<string,bool>
  */
@@ -31,9 +32,10 @@ function volta_features() {
 		array(
 			'topbar'          => true,
 			'footer-contact'  => true,
-			'divi-cleanup'    => false,
+			'builder-cleanup' => false,
 			'patterns'        => true,
 			'child-generator' => true,
+			'client-guide'    => true,
 		)
 	);
 }
@@ -83,6 +85,7 @@ function volta_layout_defaults() {
 		array(
 			'header_layout' => 'centered', // centered | inline.
 			'sticky_header' => false,
+			'show_credit'   => true,  // "Website by Volta Rae" in the footer.
 		)
 	);
 }

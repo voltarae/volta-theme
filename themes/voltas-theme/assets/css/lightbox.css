@@ -1,0 +1,126 @@
+/*
+ * Accessible lightbox (assets/js/lightbox.js). Loaded only on pages that use it.
+ */
+
+/* The image itself becomes a button: no button look, but a clear focus ring. */
+.v-lightbox-trigger {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	cursor: zoom-in;
+	position: relative;
+}
+.v-lightbox-trigger img { display: block; width: 100%; height: auto; }
+.wp-block-image .v-lightbox-trigger { width: auto; display: inline-block; }
+.wp-block-gallery .wp-block-image .v-lightbox-trigger { display: flex; width: 100%; height: 100%; }
+.wp-block-gallery .wp-block-image .v-lightbox-trigger img { height: 100%; object-fit: cover; }
+.v-lightbox a[aria-haspopup="dialog"] { cursor: zoom-in; }
+.v-lightbox-trigger:focus-visible,
+.v-lightbox a[aria-haspopup="dialog"]:focus-visible {
+	outline: 3px solid var(--v-focus-color, #0d0d0d);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px #fff;
+}
+/* Small magnifier hint, shown on hover and focus so it isn't only a mouse cue. */
+.v-lightbox-trigger::after {
+	content: "";
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zM10 7H9v2H7v1h2v2h1v-2h2V9h-2z'/%3E%3C/svg%3E") center / 20px no-repeat;
+	opacity: 0;
+	transition: opacity 0.15s;
+	pointer-events: none;
+}
+.v-lightbox-trigger:hover::after,
+.v-lightbox-trigger:focus-visible::after { opacity: 1; }
+
+/* Viewer */
+dialog.v-lightbox {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: rgba(10, 12, 15, 0.94);
+	color: #fff;
+}
+dialog.v-lightbox::backdrop { background: rgba(10, 12, 15, 0.94); }
+dialog.v-lightbox[open] { display: flex; animation: v-lightbox-in 0.18s ease-out; }
+@keyframes v-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+html.v-lightbox-open { overflow: hidden; }
+
+.v-lightbox__frame {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 64px 72px 24px;
+}
+.v-lightbox__figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-height: 100%; min-height: 0; }
+.v-lightbox__img {
+	display: block;
+	max-width: 100%;
+	max-height: calc(100vh - 170px);
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+.v-lightbox__caption { margin-top: 0.75rem; max-width: 60ch; text-align: center; font-size: 1rem; line-height: 1.5; color: #fff; }
+.v-lightbox__count { position: absolute; top: 18px; left: 20px; margin: 0; font-size: 0.95rem; color: #fff; }
+.v-lightbox__count:empty { display: none; }
+
+.v-lightbox__btn {
+	position: absolute;
+	width: 48px;
+	height: 48px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	cursor: pointer;
+}
+.v-lightbox__btn svg { width: 26px; height: 26px; fill: currentColor; }
+.v-lightbox__btn:hover { background: #fff; color: #111; }
+.v-lightbox__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #111; }
+.v-lightbox__btn[hidden] { display: none; }
+.v-lightbox__close { top: 10px; right: 12px; }
+.v-lightbox__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.v-lightbox__next { right: 12px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 600px) {
+	.v-lightbox__frame { padding: 64px 12px 84px; }
+	.v-lightbox__prev,
+	.v-lightbox__next { top: auto; bottom: 16px; transform: none; }
+	.v-lightbox__prev { left: calc(50% - 60px); }
+	.v-lightbox__next { right: calc(50% - 60px); }
+}
+
+/* Windows high contrast: keep buttons visible. */
+@media (forced-colors: active) {
+	.v-lightbox__btn { border-color: ButtonText; forced-color-adjust: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	dialog.v-lightbox[open] { animation: none; }
+	.v-lightbox-trigger::after { transition: none; }
+}

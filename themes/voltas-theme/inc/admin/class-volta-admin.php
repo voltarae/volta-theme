@@ -373,8 +373,26 @@ final class Volta_Admin {
 				<li><?php esc_html_e( 'Header, footer and spacing details: override the --v-* tokens in the child style.css.', 'voltas-theme' ); ?></li>
 				<li><?php esc_html_e( 'Bigger changes: copy one file from template-parts/ into the child theme, or use the volta_* hooks listed in the README.', 'voltas-theme' ); ?></li>
 			</ul>
+			<h2><?php esc_html_e( 'Design tools in the editor', 'voltas-theme' ); ?></h2>
+			<ul>
+				<li><?php esc_html_e( 'Slider block: accessible carousel for images, covers or whole sections. Autoplay is off by default and never runs for visitors who ask for reduced motion.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Lightbox: turn on "Enlarge images on click" on any Image or Gallery block.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Responsive panel on layout blocks: hide per screen size, stack columns on tablets, reverse the order when stacked.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Section styles on Group and Columns (plain, light, dark, brand colour) and patterns under Patterns > Site sections.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Forms from Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable and Ninja Forms pick up the theme\'s accessible field styles.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Site editors get Dashboard > Editing your site, a plain-words guide.', 'voltas-theme' ); ?></li>
+			</ul>
 			<h2><?php esc_html_e( 'Private repository', 'voltas-theme' ); ?></h2>
 			<p><?php esc_html_e( 'Add a read-only fine-grained GitHub token to wp-config.php:', 'voltas-theme' ); ?> <code>define( 'VOLTA_GITHUB_TOKEN', 'github_pat_…' );</code></p>
+			<p class="volta-credit-line">
+				<?php
+				printf(
+					/* translators: %s: Volta Rae, linked to voltarae.com. */
+					esc_html__( 'Volta\'s Theme is made by %s: accessible, lightweight WordPress sites. Get in touch for a site of your own.', 'voltas-theme' ),
+					'<a href="https://voltarae.com/" target="_blank" rel="noopener">Volta Rae<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'voltas-theme' ) . '</span></a>'
+				);
+				?>
+			</p>
 		</div>
 		<?php
 	}

@@ -85,3 +85,60 @@ function volta_posted_on() {
 		esc_html( get_the_date() )
 	);
 }
+
+/**
+ * Breadcrumbs from the site's SEO plugin, when it has them turned on.
+ *
+ * The theme adds no breadcrumbs or schema of its own, so it never doubles up with
+ * Yoast SEO, Rank Math, SEOPress or All in One SEO. Skipped on the front page.
+ * Child themes can replace the output with the volta_breadcrumbs filter.
+ */
+function volta_breadcrumbs() {
+	if ( is_front_page() ) {
+		return;
+	}
+	$html = '';
+	ob_start();
+	if ( function_exists( 'yoast_breadcrumb' ) ) {
+		yoast_breadcrumb( '', '' );
+	} elseif ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
+		rank_math_the_breadcrumbs();
+	} elseif ( function_exists( 'seopress_display_breadcrumbs' ) ) {
+		seopress_display_breadcrumbs();
+	} elseif ( function_exists( 'aioseo_breadcrumbs' ) ) {
+		aioseo_breadcrumbs();
+	}
+	$html = trim( (string) ob_get_clean() );
+	$html = (string) apply_filters( 'volta_breadcrumbs', $html );
+	if ( '' === $html ) {
+		return;
+	}
+	// Plugins vary: some print their own <nav>, some only links. Give it a landmark either way.
+	if ( false === stripos( $html, '<nav' ) ) {
+		$html = '<nav class="v-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'voltas-theme' ) . '">' . $html . '</nav>';
+	} else {
+		$html = '<div class="v-breadcrumbs">' . $html . '</div>';
+	}
+	echo wp_kses_post( $html );
+}
+
+/**
+ * Optional credit in the footer: "Website by Volta Rae".
+ *
+ * On by default; switch it off in Customizer > Site details & layout > Header & footer,
+ * or change the wording/link with the volta_credit filter (return '' to remove it).
+ */
+function volta_credit() {
+	if ( ! volta_option( 'show_credit' ) ) {
+		return;
+	}
+	$html = sprintf(
+		/* translators: %s: designer name linked to their website. */
+		esc_html__( 'Website by %s', 'voltas-theme' ),
+		'<a href="https://voltarae.com/">Volta Rae</a>'
+	);
+	$html = (string) apply_filters( 'volta_credit', $html );
+	if ( '' !== $html ) {
+		echo '<p class="v-credit">' . wp_kses_post( $html ) . '</p>';
+	}
+}

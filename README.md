@@ -1,17 +1,64 @@
-# Volta's WordPress Theme
+# Volta's Theme
 
-Public parent theme for Volta Rae's client sites. Client child themes are kept private
-and are not in this repository; each one has `Template: voltas-theme` and `Update URI: false`
-and is uploaded to its site by hand. Every release builds `voltas-theme.zip`.
+An accessible-first, lightweight WordPress theme by **[Volta Rae](https://voltarae.com/)**.
+Free to use under the GPL. If you'd like a site built on it, or help with yours,
+[get in touch with Volta](https://voltarae.com/).
+
+Each site is a small child theme on top of this parent. Client child themes are kept private
+and are not in this repository; each one has `Template: voltas-theme` and `Update URI: false`.
+Every release builds `voltas-theme.zip`.
+
+## What you get
+
+- **The block editor, no page builder.** Pages stay fast and small, and the content keeps
+  working if the theme is ever switched off: every setting is saved as a class name.
+- **Design tools in the editor**
+  - **Slider** block: images, covers or whole sections, 1–4 per view.
+  - **Lightbox**: "Enlarge images on click" on any Image or Gallery.
+  - **Responsive panel** on layout blocks: hide on phones, tablets or desktops; stack columns
+    on tablets; reverse the order when stacked.
+  - **Section styles** for Group and Columns: plain, light, dark, brand colour.
+  - **Patterns** (Patterns → Site sections): hero, hero slider, features, services, image and
+    text, team, testimonials, stats, pricing, FAQ, gallery, call to action, page header,
+    accessibility statement.
+- **Forms**: Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable and Ninja Forms
+  get the same accessible look (visible labels, 44px fields, focus rings, errors shown with an
+  icon and words, not colour alone). Pair them with a honeypot or Cloudflare Turnstile.
+- **SEO plugins**: no duplicate titles or schema from the theme; Yoast, Rank Math, SEOPress
+  or All in One SEO breadcrumbs show above page titles when turned on in the plugin.
+- **Privacy**: no third-party scripts, fonts or CDNs. The optional footer map is the only
+  outside content, and it's off by default.
+- **Translation ready** (`languages/voltas-theme.pot`) with right-to-left support.
+- **Editing your site** under Dashboard: a plain-words guide for the people who run the site.
+- **Safe updates** from this repository's GitHub releases (below).
+
+## Accessibility
+
+The theme aims at **WCAG 2.2 AA** and is checked with axe on every pattern.
+
+- Skip link; landmarks; one H1 per page; headings in order in every pattern.
+- A strong focus ring everywhere (3px, with a contrasting halo), light on dark sections;
+  Windows high-contrast mode respected.
+- Targets at least 44×44px: slider and lightbox buttons, form fields, accordion headings.
+- **Slider** follows the WAI-ARIA carousel pattern: real buttons before the slides, "1 of 3"
+  slide labels, off-screen slides hidden from keyboard and screen readers, arrow keys,
+  swipe. Autoplay is off by default; when on it has a pause button, stops on hover or
+  keyboard focus, and never plays for visitors who ask for reduced motion.
+- **Lightbox** uses the browser's own dialog: each photo is a button named after its alt
+  text, focus moves in and back out, Escape closes, "Image 2 of 8" and the caption are read
+  out. Without JavaScript the photos are plain images.
+- **Accordions** use the native Details block, so they work with every keyboard and screen
+  reader without scripts.
+- Motion is turned off for visitors who ask for reduced motion.
+- The responsive "reverse order" switch only changes the visual order; the editor explains
+  when that's safe to use.
+
+The **Accessibility statement** pattern gives each site a starting page; fill in the
+`[Fill in: …]` parts.
 
 ---
 
-## Volta's Theme
-
-A lightweight WordPress parent theme and framework for building many client sites, each as
-a small child theme. It replaces page builders like Divi with the block editor, ships no
-third-party scripts or fonts, and updates every site from this repository's GitHub releases
-with a **Safe Update** flow:
+## Safe Update
 
 1. UpdraftPlus full backup
 2. Health check of the live site (home, a few pages, the 404 page, the Dashboard)
@@ -83,9 +130,13 @@ Patterns, block styles, header and footer all use these, so recolouring a site i
 
 | Filter | Use |
 |---|---|
-| `volta_features` | `topbar`, `footer-contact`, `divi-cleanup`, `patterns`, `child-generator` on/off |
+| `volta_features` | `topbar`, `footer-contact`, `builder-cleanup`, `patterns`, `child-generator`, `client-guide` on/off |
 | `volta_business_defaults` | Default phone, email, address, footer heading… (editable in the Customizer) |
-| `volta_layout_defaults` | `header_layout` (`centered`/`inline`), `sticky_header` |
+| `volta_layout_defaults` | `header_layout` (`centered`/`inline`), `sticky_header`, `show_credit` |
+| `volta_credit` | Footer credit HTML ("Website by Volta Rae"); return `''` to remove it |
+| `volta_breadcrumbs` | Breadcrumb HTML from the SEO plugin |
+| `volta_help_sections` | Add notes to Dashboard → Editing your site |
+| `volta_builder_shortcode_prefixes` | Old page builder shortcodes hidden by `builder-cleanup` |
 | `volta_block_styles` | Add or remove block style variations |
 | `volta_icons` | Add inline SVG icons for `volta_icon()` |
 | `volta_pattern_category_label` | Name of the pattern category in the inserter |
@@ -106,7 +157,8 @@ Copy any file from `template-parts/` into the child theme at the same path to re
 ### Block styles and helpers
 
 `is-style-checklist` (List), `is-style-offset-shadow` (Image), `is-style-feature` and
-`is-style-notch` (Group), `.v-center` (text that stays centred in every WordPress version),
+`is-style-notch` (Group), `is-style-section-plain|light|dark|brand` (Group; light and dark on
+Columns too), `.v-card`, `.v-quote`, `.v-price`, `.v-stat-number`, `.v-center` (text that stays centred in every WordPress version),
 `.v-team` (team photo grid). Page template **Full width, no title** for pages that start
 with their own hero.
 
@@ -130,6 +182,14 @@ new version's handlers.
 
 `inc/admin/release-workflow.yml` is a copy of `.github/workflows/release.yml` that the child
 theme generator puts into new child themes; keep the two in sync.
+
+## Development
+
+- `python3 tools/make-pot.py` refreshes `languages/voltas-theme.pot` after changing text.
+- The **Checks** workflow runs on every push: PHP syntax on 7.4 and 8.3, JavaScript and JSON
+  syntax, and that the translation file is up to date.
+- Editor scripts have no build step (plain `wp.*` globals) in `assets/js/editor/blocks.js`.
+  Block metadata is in `blocks/`. Front-end scripts load only on pages that use them.
 
 ## Requirements
 

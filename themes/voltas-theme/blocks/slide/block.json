@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "voltas-theme/slide",
+	"title": "Slide",
+	"category": "design",
+	"icon": "format-image",
+	"description": "One slide. Put any blocks inside: an image, a cover, text, a quote.",
+	"parent": [ "voltas-theme/slider" ],
+	"textdomain": "voltas-theme",
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true },
+		"layout": { "allowSwitching": false, "default": { "type": "constrained" } }
+	},
+	"editorScript": "volta-editor-blocks"
+}

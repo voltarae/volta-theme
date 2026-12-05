@@ -1,0 +1,1197 @@
+# Copyright (C) 2026 Volta Rae
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Volta's Theme 2.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: voltas-theme\n"
+
+#: 404.php:14
+msgid "We couldn’t find that page"
+msgstr ""
+
+#: 404.php:15
+msgid "The page may have moved. Try the menu above, search below, or head back to the home page."
+msgstr ""
+
+#: 404.php:17
+msgid "Go to the home page"
+msgstr ""
+
+#. translators:%s: number of comments.
+#: comments.php:19
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: header.php:25
+msgid "Skip to content"
+msgstr ""
+
+#. translators:%s: search query.
+#: index.php:26
+#, php-format
+msgid "Search results for \"%s\""
+msgstr ""
+
+#: index.php:41
+msgid "Newer"
+msgstr ""
+
+#: index.php:42
+msgid "Older"
+msgstr ""
+
+#: patterns/accessibility-statement.php
+msgctxt "Pattern title"
+msgid "Accessibility statement"
+msgstr ""
+
+#: patterns/call-to-action.php
+msgctxt "Pattern title"
+msgid "Call to action (dark band)"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern title"
+msgid "Questions and answers (accordion)"
+msgstr ""
+
+#: patterns/features.php
+msgctxt "Pattern title"
+msgid "Three features"
+msgstr ""
+
+#: patterns/gallery.php
+msgctxt "Pattern title"
+msgid "Photo gallery (enlarges on click)"
+msgstr ""
+
+#: patterns/hero.php
+msgctxt "Pattern title"
+msgid "Hero with photo"
+msgstr ""
+
+#: patterns/image-and-text.php
+msgctxt "Pattern title"
+msgid "Image beside text"
+msgstr ""
+
+#: patterns/page-header.php
+msgctxt "Pattern title"
+msgid "Page header (text + photo)"
+msgstr ""
+
+#: patterns/pricing.php
+msgctxt "Pattern title"
+msgid "Pricing (three plans)"
+msgstr ""
+
+#: patterns/services-grid.php
+msgctxt "Pattern title"
+msgid "Services grid (2 × 2)"
+msgstr ""
+
+#: patterns/slider-hero.php
+msgctxt "Pattern title"
+msgid "Hero slider (photos with text)"
+msgstr ""
+
+#: patterns/stats.php
+msgctxt "Pattern title"
+msgid "Numbers that matter"
+msgstr ""
+
+#: patterns/team.php
+msgctxt "Pattern title"
+msgid "Team members"
+msgstr ""
+
+#: patterns/testimonials.php
+msgctxt "Pattern title"
+msgid "Testimonials (slider)"
+msgstr ""
+
+#: patterns/text-section.php
+msgctxt "Pattern title"
+msgid "Text section"
+msgstr ""
+
+#: assets/js/editor/blocks.js:25
+msgid "Slide heading"
+msgstr ""
+
+#: assets/js/editor/blocks.js:26
+msgid "Slide text, or replace these with an image or a cover."
+msgstr ""
+
+#: assets/js/editor/blocks.js:54
+msgid "Slider"
+msgstr ""
+
+#: assets/js/editor/blocks.js:56
+msgid "Name for screen readers"
+msgstr ""
+
+#: assets/js/editor/blocks.js:57
+msgid "Says what the slides are, e.g. \"Client testimonials\". Required for accessibility."
+msgstr ""
+
+#: assets/js/editor/blocks.js:62
+msgid "Slides shown at once (large screens)"
+msgstr ""
+
+#: assets/js/editor/blocks.js:63
+msgid "Phones always show one; tablets at most two."
+msgstr ""
+
+#: assets/js/editor/blocks.js:70
+msgid "Show slide dots"
+msgstr ""
+
+#: assets/js/editor/blocks.js:75
+msgid "Play automatically"
+msgstr ""
+
+#: assets/js/editor/blocks.js:76
+msgid "Off is best for accessibility. When on, a pause button is always shown, it stops on hover or keyboard focus, and it never plays for visitors who ask for reduced motion."
+msgstr ""
+
+#: assets/js/editor/blocks.js:81
+msgid "Seconds per slide"
+msgstr ""
+
+#: assets/js/editor/blocks.js:92
+msgid "Give this slider a name for screen readers in the block settings."
+msgstr ""
+
+#: assets/js/editor/blocks.js:185
+msgid "Put columns under each other on"
+msgstr ""
+
+#: assets/js/editor/blocks.js:188
+msgid "Phones (WordPress default)"
+msgstr ""
+
+#: assets/js/editor/blocks.js:189
+msgid "Tablets and phones"
+msgstr ""
+
+#: assets/js/editor/blocks.js:191
+msgid "To never stack, turn off \"Stack on mobile\" in the Columns settings."
+msgstr ""
+
+#: assets/js/editor/blocks.js:196
+msgid "Reverse the order when stacked"
+msgstr ""
+
+#: assets/js/editor/blocks.js:197
+msgid "Only visual: screen readers and keyboards still follow the editor order, so use it for image-and-text pairs, not for steps."
+msgstr ""
+
+#: assets/js/editor/blocks.js:212
+msgid "Responsive"
+msgstr ""
+
+#: assets/js/editor/blocks.js:213
+msgid "Hide on phones (under 600px)"
+msgstr ""
+
+#: assets/js/editor/blocks.js:214
+msgid "Hide on tablets (600–1023px)"
+msgstr ""
+
+#: assets/js/editor/blocks.js:215
+msgid "Hide on desktops (1024px and up)"
+msgstr ""
+
+#: assets/js/editor/blocks.js:216
+msgid "Hidden blocks are hidden from screen readers too at that size, so only hide things people can also find elsewhere."
+msgstr ""
+
+#: assets/js/editor/blocks.js:245
+msgid "Lightbox"
+msgstr ""
+
+#: assets/js/editor/blocks.js:247
+msgid "Enlarge images on click (accessible lightbox)"
+msgstr ""
+
+#: assets/js/editor/blocks.js:249
+msgid "Opens a full-size viewer with next/previous, keyboard arrows, Escape to close, and each image's alt text and caption. Set the gallery's \"Link to\" to None."
+msgstr ""
+
+#: assets/js/editor/blocks.js:250
+msgid "Set \"Link to\" to None. Don't also turn on WordPress's own \"Expand on click\"."
+msgstr ""
+
+#: template-parts/content-none.php:11
+msgid "Nothing found"
+msgstr ""
+
+#: template-parts/content-none.php:12
+msgid "Try a different search."
+msgstr ""
+
+#: template-parts/header/navigation.php:14
+msgid "Main"
+msgstr ""
+
+#: template-parts/header/navigation.php:17
+msgid "Menu"
+msgstr ""
+
+#: template-parts/header/topbar.php:18 inc/customizer.php:49
+msgid "Contact details"
+msgstr ""
+
+#: template-parts/footer/bottom.php:22
+msgid "Footer"
+msgstr ""
+
+#: template-parts/footer/contact.php:42
+msgid "Get directions"
+msgstr ""
+
+#. translators:%s: Volta Rae, linked to voltarae.com.
+#: template-parts/footer/contact.php:42 inc/admin/class-volta-admin.php:392 inc/admin/class-volta-help.php:148
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: template-parts/footer/contact.php:53
+msgid "Map to our office"
+msgstr ""
+
+#: inc/block-styles.php:20
+msgid "Check marks"
+msgstr ""
+
+#: inc/block-styles.php:21
+msgid "Offset shadow"
+msgstr ""
+
+#: inc/block-styles.php:22
+msgid "Feature (left rule)"
+msgstr ""
+
+#: inc/block-styles.php:23
+msgid "Arrow notch on top"
+msgstr ""
+
+#: inc/block-styles.php:24
+msgid "Section: plain"
+msgstr ""
+
+#: inc/block-styles.php:25 inc/block-styles.php:28
+msgid "Section: light"
+msgstr ""
+
+#: inc/block-styles.php:26 inc/block-styles.php:29
+msgid "Section: dark"
+msgstr ""
+
+#: inc/block-styles.php:27
+msgid "Section: brand colour"
+msgstr ""
+
+#: inc/block-styles.php:44
+msgid "Site sections"
+msgstr ""
+
+#: inc/blocks.php:41 inc/blocks.php:70
+msgid "of"
+msgstr ""
+
+#: inc/blocks.php:42
+msgid "Previous slide"
+msgstr ""
+
+#: inc/blocks.php:43
+msgid "Next slide"
+msgstr ""
+
+#: inc/blocks.php:44
+msgid "Go to slide"
+msgstr ""
+
+#: inc/blocks.php:45
+msgid "Stop slide show"
+msgstr ""
+
+#: inc/blocks.php:46
+msgid "Start slide show"
+msgstr ""
+
+#: inc/blocks.php:65
+msgid "Image viewer"
+msgstr ""
+
+#: inc/blocks.php:66
+msgid "Previous image"
+msgstr ""
+
+#: inc/blocks.php:67
+msgid "Next image"
+msgstr ""
+
+#: inc/blocks.php:68
+msgid "Close"
+msgstr ""
+
+#: inc/blocks.php:69
+msgid "Image"
+msgstr ""
+
+#: inc/blocks.php:71
+msgid "Enlarge image"
+msgstr ""
+
+#: inc/builder-cleanup.php:87
+msgid "These pages still contain old page builder code and need rebuilding with blocks:"
+msgstr ""
+
+#: inc/builder-cleanup.php:93
+msgid "(no title)"
+msgstr ""
+
+#: inc/customizer.php:42
+msgid "Site details & layout"
+msgstr ""
+
+#: inc/customizer.php:50
+msgid "Shown in the top bar and the footer on every page."
+msgstr ""
+
+#: inc/customizer.php:57
+msgid "Header & footer"
+msgstr ""
+
+#: inc/customizer.php:63 inc/admin/class-volta-child-generator.php:101
+msgid "Phone"
+msgstr ""
+
+#: inc/customizer.php:64 inc/admin/class-volta-child-generator.php:102
+msgid "Email"
+msgstr ""
+
+#: inc/customizer.php:65 inc/admin/class-volta-child-generator.php:103
+msgid "Address line 1"
+msgstr ""
+
+#: inc/customizer.php:66 inc/admin/class-volta-child-generator.php:104
+msgid "Address line 2"
+msgstr ""
+
+#: inc/customizer.php:67 inc/admin/class-volta-child-generator.php:105
+msgid "Short location for the top bar"
+msgstr ""
+
+#: inc/customizer.php:68
+msgid "Footer heading"
+msgstr ""
+
+#: inc/customizer.php:69
+msgid "Copyright name (blank uses the site title)"
+msgstr ""
+
+#: inc/customizer.php:70
+msgid "Show the contact bar above the header"
+msgstr ""
+
+#: inc/customizer.php:71
+msgid "Keep the header at the top while scrolling"
+msgstr ""
+
+#: inc/customizer.php:72
+msgid "Show \"Website by Volta Rae\" in the footer"
+msgstr ""
+
+#: inc/customizer.php:73
+msgid "Show an embedded Google map in the footer (loads content from Google; review your cookie notice first)"
+msgstr ""
+
+#: inc/customizer.php:108 inc/admin/class-volta-child-generator.php:75
+msgid "Header layout"
+msgstr ""
+
+#: inc/customizer.php:113 inc/admin/class-volta-child-generator.php:77
+msgid "Logo centred above the menu"
+msgstr ""
+
+#: inc/customizer.php:114 inc/admin/class-volta-child-generator.php:78
+msgid "Logo left, menu right"
+msgstr ""
+
+#: inc/framework.php:70
+msgid "Get in touch"
+msgstr ""
+
+#: inc/setup.php:40
+msgid "Primary menu (header)"
+msgstr ""
+
+#: inc/setup.php:41
+msgid "Footer menu (bottom bar)"
+msgstr ""
+
+#: inc/template-tags.php:118
+msgid "Breadcrumb"
+msgstr ""
+
+#. translators:%s: designer name linked to their website.
+#: inc/template-tags.php:137
+#, php-format
+msgid "Website by %s"
+msgstr ""
+
+#. Theme Name of the theme
+#: inc/admin/class-volta-admin.php:64 inc/admin/class-volta-admin.php:68 inc/admin/class-volta-admin.php:168 style.css
+msgid "Volta's Theme"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:89
+msgid "Checking everything is ready"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:90
+msgid "Backing up with UpdraftPlus"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:91
+msgid "Checking the site before updating"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:92
+msgid "Installing the update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:93
+msgid "Checking the site for errors"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:94
+msgid "Rolling back to the previous version"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:95
+msgid "Backing up the updated site"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:96
+msgid "Done"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:97
+msgid "Skipped"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:98
+msgid "Run Safe Update now? Keep this tab open until it finishes."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:99
+msgid "Start anyway?"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:100
+msgid "Keep waiting"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:101
+msgid "I made a backup myself, continue"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:102
+msgid "Continue without this backup"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:103
+msgid "Cancel the update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:104
+msgid "Update finished. The site passed every check and both backups are done."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:105
+msgid "Update finished and the site passed every check."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:106
+msgid "The update caused errors, so the previous version was put back. Nothing else changed."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:107
+msgid "The update stopped."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:108
+msgid "Update cancelled. Nothing was changed."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:109
+msgid "An update is running. Leaving now can leave it half done."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:110
+msgid "Tick at least one theme to update."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:111
+msgid "Already failing before the update (not caused by it):"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:112
+msgid "New errors after the update:"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:113
+msgid "The server did not answer properly."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:124
+msgid "You are not allowed to update themes."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:146
+msgid "Theme updates from GitHub are ready. Safe Update backs up with UpdraftPlus, installs, checks the site for errors, rolls back if anything broke, then backs up again."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:148
+msgid "Open Safe Update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:157
+msgid "Updates"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:160
+msgid "New child theme"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:162
+msgid "Guide"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:199
+msgid "Checked GitHub for new releases."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:203
+msgid "The update guard is not installed yet (it is added to wp-content/mu-plugins on the first admin visit). If this message stays, check that WordPress can write to wp-content."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:207
+msgid "Themes that update from GitHub"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:209
+msgid "No installed theme has a GitHub \"Update URI\" header."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:213
+msgid "Update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:214 inc/admin/class-volta-child-generator.php:65
+msgid "Theme"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:215
+msgid "Installed"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:216
+msgid "Latest release"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:217
+msgid "Status"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:229
+msgid "active"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:242
+msgid "Update available"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:244
+msgid "Up to date"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:249
+msgid "What's new"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:260
+msgid "Check for updates now"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:267
+msgid "Safe Update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:269
+msgid "Full backup with UpdraftPlus (database, themes, plugins, uploads)"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:270
+msgid "Check the home page, a few pages, the 404 page and the Dashboard"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:271
+msgid "Save a rollback copy of the theme and install the update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:272
+msgid "Check the same pages again, plus the PHP error log"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:273
+msgid "If anything new broke: put the previous version back automatically"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:274
+msgid "Full backup of the updated site"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:279
+msgid "Back up with UpdraftPlus before and after"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:282
+msgid "UpdraftPlus is not active, so backups are off. The rollback copy and error checks still run."
+msgstr ""
+
+#. translators:%s: time ago.
+#: inc/admin/class-volta-admin.php:287
+#, php-format
+msgid "Last UpdraftPlus backup: %s ago."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:292
+msgid "Run Safe Update"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:311
+msgid "Updated"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:312
+msgid "Rolled back"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:313
+msgid "Stopped"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:314
+msgid "Cancelled"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:318
+msgid "History"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:320
+msgid "When"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:320
+msgid "What"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:320
+msgid "Result"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:328
+msgid "Steps"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:347
+msgid "Rolled back automatically after a fatal error"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:362
+msgid "How updates reach your sites"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:364
+msgid "Change the theme in its GitHub repository and push."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:365
+msgid "On GitHub, open Releases > Draft a new release, create a tag with a higher version (for example v1.2.0), write what changed, and publish."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:366
+msgid "The repository's GitHub Action builds the theme zip with that version and attaches it to the release (about a minute)."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:367
+msgid "Each site sees the update within 30 minutes (or press \"Check for updates now\"), and you run Safe Update there."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:369
+msgid "Building a new site"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:371
+msgid "Install this theme, then use \"New child theme\" to create the site's own theme with its colours and contact details."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:372
+msgid "Colours: the child theme.json palette (primary, secondary, accent, surface, base, contrast). Every pattern and component follows them."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:373
+msgid "Header, footer and spacing details: override the --v-* tokens in the child style.css."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:374
+msgid "Bigger changes: copy one file from template-parts/ into the child theme, or use the volta_* hooks listed in the README."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:376
+msgid "Design tools in the editor"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:378
+msgid "Slider block: accessible carousel for images, covers or whole sections. Autoplay is off by default and never runs for visitors who ask for reduced motion."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:379
+msgid "Lightbox: turn on \"Enlarge images on click\" on any Image or Gallery block."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:380
+msgid "Responsive panel on layout blocks: hide per screen size, stack columns on tablets, reverse the order when stacked."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:381
+msgid "Section styles on Group and Columns (plain, light, dark, brand colour) and patterns under Patterns > Site sections."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:382
+msgid "Forms from Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable and Ninja Forms pick up the theme's accessible field styles."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:383
+msgid "Site editors get Dashboard > Editing your site, a plain-words guide."
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:385
+msgid "Private repository"
+msgstr ""
+
+#: inc/admin/class-volta-admin.php:386
+msgid "Add a read-only fine-grained GitHub token to wp-config.php:"
+msgstr ""
+
+#. translators:%s: Volta Rae, linked to voltarae.com.
+#: inc/admin/class-volta-admin.php:391
+#, php-format
+msgid "Volta's Theme is made by %s: accessible, lightweight WordPress sites. Get in touch for a site of your own."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:33
+msgid "Primary (brand dark)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:34
+msgid "Secondary (brand mid)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:35
+msgid "Accent (dark, behind light text)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:36
+msgid "Surface (light sections)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:37
+msgid "Base (page background)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:38
+msgid "Contrast (body text)"
+msgstr ""
+
+#. translators:%s: theme name.
+#: inc/admin/class-volta-child-generator.php:56
+#, php-format
+msgid "%s was created."
+msgstr ""
+
+#. translators:%s: theme name.
+#: inc/admin/class-volta-child-generator.php:58
+msgid "Preview and activate it under Appearance > Themes."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:67
+msgid "Theme name"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:68
+msgid "Client Name"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:69
+msgid "Folder name"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:70
+msgid "Lowercase letters, numbers and hyphens. Leave blank to make it from the name."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:71
+msgid "Description"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:73
+msgid "GitHub repository for this theme (optional)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:74
+msgid "Fill this in if the child theme gets its own repository and releases, so it updates the same way as the parent. Leave blank to never update it from anywhere."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:80
+msgid "Headings font"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:82
+msgid "System sans-serif"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:83
+msgid "System serif"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:85
+msgid "Options"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:86
+msgid "Moving off a page builder: hide its leftover shortcodes and list pages that still need rebuilding"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:89
+msgid "Colours"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:99
+msgid "Contact details (shown in the top bar and footer)"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:109
+msgid "Create on this site"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:110
+msgid "Download as zip"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:131
+msgid "You are not allowed to add themes."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:140
+msgid "Give the theme a name."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:143
+msgid "That folder name belongs to the parent theme."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:154
+msgid "The repository should look like owner/repo."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:184
+msgid "A theme with that folder name already exists on this site."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:188
+msgid "WordPress cannot write to the themes folder here. Use \"Download as zip\" and upload it instead."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:207
+msgid "This server cannot make zip files. Use \"Create on this site\" instead."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:44 inc/admin/class-volta-help.php:45 inc/admin/class-volta-help.php:58 inc/admin/class-volta-help.php:133
+msgid "Editing your site"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:60
+msgid "How to change text and photos, add a page, use the slider, gallery and sections, and keep the site accessible."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:61
+msgid "Open the guide"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:74
+msgid "Change text or a photo"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:76
+msgid "Go to Pages, hover over the page and choose Edit. Click the text and type; click a photo and choose Replace."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:77
+msgid "Press Save (top right). Your changes are live straight away. Revisions in the right-hand panel lets you go back to an earlier version."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:81
+msgid "Add a new page"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:83
+msgid "Pages > Add New. Press the + button (top left), open Patterns > Site sections, and pick ready-made sections: hero, services, testimonials, FAQ, pricing, gallery and more."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:84
+msgid "To put it in the menu: Appearance > Menus, tick the page and press Add to Menu, then Save Menu."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:88
+msgid "Sections, columns and phones"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:90
+msgid "Select a Group and open Styles in the right-hand panel: Section light, dark or brand colour gives it the site's colours and spacing in one click."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:91
+msgid "The Responsive panel can hide a block on phones, tablets or desktops, and choose when columns go under each other. Use Preview (top right) > Mobile to check."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:95
+msgid "Slider, gallery and FAQ"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:97
+msgid "Slider: give it a name for screen readers in its settings (for example \"Client testimonials\"). Each slide can hold anything: a photo, a cover with text, a quote."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:98
+msgid "Gallery: turn on \"Enlarge images on click\" in its Lightbox panel. Visitors can then open each photo full size and move through them with the arrow keys."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:99
+msgid "FAQ: use the Details block, one per question. It opens and closes for everyone, keyboard and screen reader users included."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:103
+msgid "Keep it accessible"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:105
+msgid "Every photo that tells something needs Alternative text: one sentence saying what it shows. Purely decorative photos can have it left empty."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:106
+msgid "Use headings in order (Heading 2 for sections, Heading 3 inside them), not bold text, so people can jump around the page."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:107
+msgid "Link text should say where it goes (\"See our services\"), not \"click here\". Videos need captions."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:108
+msgid "Use the site's colours from the palette; they were chosen to be readable together."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:112
+msgid "Contact details and footer"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:114
+msgid "Appearance > Customize > Site details & layout holds the phone, email, address and footer options shown on every page."
+msgstr ""
+
+#: inc/admin/class-volta-help.php:118
+msgid "Updates and backups"
+msgstr ""
+
+#: inc/admin/class-volta-help.php:120
+msgid "Your web designer looks after theme updates, which back the site up first. If something looks wrong after a change, get in touch rather than undoing things by hand."
+msgstr ""
+
+#. translators:%s: Volta Rae, linked to voltarae.com.
+#: inc/admin/class-volta-help.php:147
+#, php-format
+msgid "Need a hand, a new page or a new feature? This site is built on Volta's Theme by %s."
+msgstr ""
+
+#: inc/updates/class-volta-github-updater.php:172
+msgid "No published release found, or the token cannot read this repository."
+msgstr ""
+
+#: inc/updates/class-volta-github-updater.php:173
+msgid "No published release found. If the repository is private, add VOLTA_GITHUB_TOKEN to wp-config.php."
+msgstr ""
+
+#: inc/updates/class-volta-github-updater.php:175
+msgid "GitHub rate limit reached. Try again in a few minutes."
+msgstr ""
+
+#. translators:%d: HTTP status code.
+#: inc/updates/class-volta-github-updater.php:178
+#, php-format
+msgid "GitHub answered with HTTP %d."
+msgstr ""
+
+#. translators:%s: zip file name.
+#: inc/updates/class-volta-github-updater.php:232
+#, php-format
+msgid "The latest release has no %s attached yet."
+msgstr ""
+
+#: inc/updates/class-volta-github-updater.php:335
+msgid "GitHub did not return a download link for the release asset."
+msgstr ""
+
+#: inc/updates/class-volta-github-updater.php:369
+msgid "Could not rename the downloaded theme folder."
+msgstr ""
+
+#: inc/updates/class-volta-guard-installer.php:88
+msgid "Could not create wp-content/mu-plugins."
+msgstr ""
+
+#: inc/updates/class-volta-guard-installer.php:93
+msgid "Could not write wp-content/mu-plugins/volta-update-guard.php. Check folder permissions."
+msgstr ""
+
+#. translators:%s: reason.
+#: inc/updates/class-volta-guard-installer.php:137
+#, php-format
+msgid "Update stopped: a rollback copy of the current theme could not be saved (%s)."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:92
+msgid "Your session expired. Reload the page."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:100
+msgid "This update is no longer active. Reload the page."
+msgstr ""
+
+#. translators:%s: time.
+#: inc/updates/class-volta-safe-update.php:132
+#, php-format
+msgid "Another update started at %s and has not finished. Start anyway only if that one was abandoned."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:142
+msgid "WordPress cannot write to the themes folder directly on this host (it would ask for FTP details). One-click updates need direct file access: ask the host to fix file ownership, or set FS_METHOD to \"direct\" in wp-config.php if they confirm it is safe."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:147
+msgid "The update guard could not be loaded."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:151
+msgid "UpdraftPlus is not active. Activate it, or untick the backup option."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:179
+msgid "No updates to install. Use \"Check for updates\" to refresh."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:223
+msgid "UpdraftPlus is not active."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:241
+msgid "No backup was started."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:273
+msgid "The update guard is not loaded."
+msgstr ""
+
+#: inc/updates/class-volta-safe-update.php:320
+msgid "WordPress did not install the update (it may already be up to date)."
+msgstr ""
+
+#. translators:1: theme, 2: expected version, 3: installed version.
+#: inc/updates/class-volta-safe-update.php:323
+#, php-format
+msgid "%1$s: expected version %2$s but found %3$s after installing."
+msgstr ""
+
+#: inc/updates/class-volta-updraft.php:107
+msgid "Backup finished."
+msgstr ""
+
+#. translators:%s: error text from UpdraftPlus.
+#: inc/updates/class-volta-updraft.php:114
+#, php-format
+msgid "UpdraftPlus reported a problem: %s"
+msgstr ""
+
+#. translators:%s: error text from UpdraftPlus.
+#: inc/updates/class-volta-updraft.php:114
+msgid "UpdraftPlus reported that the backup did not finish."
+msgstr ""
+
+#. translators:%s: UpdraftPlus job stage.
+#: inc/updates/class-volta-updraft.php:130
+#, php-format
+msgid "Backing up (%s)…"
+msgstr ""
+
+#. translators:%s: UpdraftPlus job stage.
+#: inc/updates/class-volta-updraft.php:130 inc/updates/class-volta-updraft.php:151
+msgid "Backing up…"
+msgstr ""
+
+#: inc/updates/class-volta-updraft.php:139
+msgid "The backup has not started after 3 minutes. WP-Cron may be disabled or blocked on this host."
+msgstr ""
+
+#: inc/updates/class-volta-updraft.php:144
+msgid "Waiting for UpdraftPlus to start…"
+msgstr ""
+
+#: inc/updates/guard/volta-update-guard.php:710
+msgid "A theme update was rolled back automatically."
+msgstr ""
+
+#. translators:%s: theme folder names.
+#: inc/updates/guard/volta-update-guard.php:714
+#, php-format
+msgid "The site hit a fatal error right after updating, so the previous version of %s was put back."
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Accessible-first, lightweight WordPress theme by Volta Rae. Build each site as a child theme with block patterns, section styles, an accessible slider and image lightbox, responsive column controls and form plugin styling. Safe one-click updates from GitHub with UpdraftPlus backups, health checks and automatic rollback. No page builder, no third-party scripts or fonts."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Volta Rae"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://voltarae.com/"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/voltarae/volta-theme"
+msgstr ""

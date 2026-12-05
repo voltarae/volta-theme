@@ -20,11 +20,11 @@ add_filter(
 		return array_merge(
 			$defaults,
 			array(
-				'phone' => '',
-				'email' => '',
-				'address_line1' => '',
-				'address_line2' => '',
-				'topbar_city' => '',
+				'phone' => '303-908-5682',
+				'email' => 'team@firesidelawfirm.com',
+				'address_line1' => '6901 S. Pierce Street, Suite 350',
+				'address_line2' => 'Littleton, CO 80128',
+				'topbar_city' => 'Littleton, CO',
 			)
 		);
 	}

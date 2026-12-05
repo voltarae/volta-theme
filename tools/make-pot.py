@@ -41,7 +41,7 @@ def add(key, ref, comment=None):
 
 
 for dirpath, dirs, files in os.walk(root):
-    dirs[:] = [d for d in dirs if d not in ('node_modules', 'vendor', '.git')]
+    dirs[:] = sorted(d for d in dirs if d not in ('node_modules', 'vendor', '.git'))
     for f in sorted(files):
         if not f.endswith(('.php', '.js')):
             continue

@@ -1,0 +1,45 @@
+# Builds one zip per theme in themes/ and attaches them all to each published release.
+#
+# Release: GitHub > Releases > Draft a new release > tag higher than the last (v2.1.0)
+# > write what changed > Publish. Every theme's style.css Version is stamped from the tag,
+# so each site sees the update for the theme(s) it has installed.
+name: Release theme zips
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: find themes -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Build zips
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"; VERSION="${VERSION#V}"
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+(\.[0-9]+){1,3}([-.][0-9A-Za-z.]+)?$'; then
+            echo "::error::The release tag must look like v1.2.3 (got $GITHUB_REF_NAME)"; exit 1
+          fi
+          mkdir -p build
+          for dir in themes/*/; do
+            SLUG=$(basename "$dir")
+            [ -f "$dir/style.css" ] || continue
+            mkdir -p "build/$SLUG"
+            rsync -a --exclude=README.md --exclude=.distignore --exclude=.github "$dir" "build/$SLUG/"
+            sed -i -E "s/^Version:[[:space:]]*.*/Version:           $VERSION/" "build/$SLUG/style.css"
+            (cd build && zip -rq "$SLUG.zip" "$SLUG")
+            echo "Built $SLUG.zip version $VERSION"
+          done
+
+      - name: Attach zips to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" build/*.zip --clobber

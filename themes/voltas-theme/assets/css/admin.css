@@ -1,0 +1,36 @@
+/* Appearance > Volta's Theme */
+.volta-admin .volta-version { font-size: 13px; font-weight: 400; color: #646970; margin-left: 6px; }
+.volta-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 4px 20px 20px; margin: 20px 0; max-width: 980px; }
+.volta-card h2 { margin-top: 1em; }
+.volta-themes .check-column { width: 2.2em; padding: 10px 0 0 10px; }
+.volta-themes td, .volta-themes th { vertical-align: top; }
+.volta-pill { display: inline-block; background: #e7f0f9; color: #135e96; border-radius: 10px; padding: 0 8px; font-size: 11px; line-height: 18px; vertical-align: middle; }
+.volta-status--ok { color: #007017; }
+.volta-status--update { color: #996800; font-weight: 600; }
+.volta-status--warn { color: #b32d2e; }
+.volta-notes { white-space: pre-wrap; background: #f6f7f7; border-left: 3px solid #c3c4c7; padding: 8px 12px; margin-top: 6px; max-height: 260px; overflow: auto; }
+.volta-notes-row td { padding-top: 0; }
+.volta-inline-form { margin-top: 14px; }
+.volta-plan { margin-left: 1.4em; color: #3c434a; }
+.volta-progress { margin-top: 16px; }
+.volta-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.volta-steps li { position: relative; padding: 8px 0 8px 34px; border-bottom: 1px solid #f0f0f1; }
+.volta-steps li::before { position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: 700; font-size: 12px; background: #dcdcde; color: #50575e; content: "·"; }
+.volta-steps li.is-running::before { content: ""; border: 3px solid #c3c4c7; border-top-color: #2271b1; width: 16px; height: 16px; animation: volta-spin 0.9s linear infinite; background: transparent; }
+.volta-steps li.is-done::before { content: "✓"; background: #00a32a; color: #fff; }
+.volta-steps li.is-warning::before { content: "!"; background: #dba617; color: #fff; }
+.volta-steps li.is-error::before { content: "×"; background: #d63638; color: #fff; }
+.volta-steps li.is-skipped { color: #8c8f94; }
+.volta-steps li.is-skipped::before { content: "–"; }
+.volta-step-label { font-weight: 600; }
+.volta-step-detail { display: block; color: #646970; font-size: 12px; margin-top: 2px; }
+.volta-choices .button { margin-right: 8px; margin-top: 6px; }
+.volta-result-heading { font-weight: 600; margin-bottom: 0; }
+.volta-result-list { list-style: disc; margin-left: 2em; }
+.volta-steps-log { font-family: monospace; font-size: 12px; margin: 6px 0 0; }
+.volta-guide li { margin-bottom: 6px; }
+.volta-gen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; max-width: 760px; }
+.volta-gen-grid label { display: block; font-weight: 600; margin-bottom: 4px; }
+.volta-gen-grid input[type="color"] { width: 100%; height: 40px; padding: 2px; }
+@keyframes volta-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .volta-steps li.is-running::before { animation: none; } }

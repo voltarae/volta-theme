@@ -1,0 +1,53 @@
+# Builds the theme zip and attaches it to each published GitHub release.
+#
+# Release a new version: GitHub > Releases > Draft a new release > choose a tag such
+# as v1.2.0 (higher than the last one) > write what changed > Publish release.
+#
+# The zip is named after the theme folder (the "Text Domain" in style.css) and its
+# style.css Version is stamped from the tag, so sites see exactly the tag's version.
+name: Release theme zip
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Build zip
+        id: build
+        run: |
+          set -euo pipefail
+          SLUG=$(sed -n 's/^Text Domain:[[:space:]]*//p' style.css | head -1 | tr -d '\r ')
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION#V}"
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+(\.[0-9]+){1,3}([-.][0-9A-Za-z.]+)?$'; then
+            echo "::error::The release tag must look like v1.2.3 (got $GITHUB_REF_NAME)"
+            exit 1
+          fi
+          mkdir -p "build/$SLUG"
+          if [ -f .distignore ]; then
+            rsync -a --exclude-from=.distignore --exclude=build ./ "build/$SLUG/"
+          else
+            rsync -a --exclude=.git --exclude=.github --exclude=build ./ "build/$SLUG/"
+          fi
+          sed -i -E "s/^Version:[[:space:]]*.*/Version:           $VERSION/" "build/$SLUG/style.css"
+          grep -q "^Version:           $VERSION" "build/$SLUG/style.css"
+          (cd build && zip -rq "$SLUG.zip" "$SLUG")
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "Built $SLUG.zip version $VERSION"
+
+      - name: Attach zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "build/${{ steps.build.outputs.slug }}.zip" --clobber

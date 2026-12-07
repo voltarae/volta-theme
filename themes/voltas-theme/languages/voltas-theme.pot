@@ -147,14 +147,14 @@ msgid "Enlarge images on click (accessible lightbox)"
 msgstr ""
 
 #: assets/js/editor/blocks.js:250
-msgid "Opens a full-size viewer with next/previous, keyboard arrows, Escape to close, and each image's alt text and caption. Set the gallery's \"Link to\" to None."
+msgid "Opens a full-size viewer with next/previous, arrow keys, swiping and Escape to close. Each image's button is named from its title in the Media Library (keep titles short, like \"Star cookies\"); its alt text stays the full description. Set the gallery's \"Link to\" to None."
 msgstr ""
 
 #: assets/js/editor/blocks.js:251
-msgid "Set \"Link to\" to None. Don't also turn on WordPress's own \"Expand on click\"."
+msgid "The button is named from the image's title in the Media Library. Set \"Link to\" to None. Don't also turn on WordPress's own \"Expand on click\"."
 msgstr ""
 
-#: assets/js/editor/blocks.js:268
+#: assets/js/editor/blocks.js:268 assets/js/editor/blocks.js:307 assets/js/editor/blocks.js:318
 msgid "None"
 msgstr ""
 
@@ -187,71 +187,147 @@ msgid "Zigzag"
 msgstr ""
 
 #: assets/js/editor/blocks.js:278 inc/colors.php:27
-msgid "Base (page background)"
+msgid "Background"
 msgstr ""
 
 #: assets/js/editor/blocks.js:279 inc/colors.php:26
-msgid "Surface (light sections)"
+msgid "Surface"
 msgstr ""
 
-#: assets/js/editor/blocks.js:280
+#: assets/js/editor/blocks.js:280 inc/colors.php:23
 msgid "Primary"
 msgstr ""
 
-#: assets/js/editor/blocks.js:281
+#: assets/js/editor/blocks.js:281 inc/colors.php:24
 msgid "Secondary"
 msgstr ""
 
-#: assets/js/editor/blocks.js:282
+#: assets/js/editor/blocks.js:282 inc/colors.php:25
 msgid "Accent"
 msgstr ""
 
-#: assets/js/editor/blocks.js:283
-msgid "Contrast"
+#: assets/js/editor/blocks.js:283 inc/colors.php:28
+msgid "Text"
 msgstr ""
 
-#: assets/js/editor/blocks.js:330
-msgid "Section shapes"
+#: assets/js/editor/blocks.js:300
+msgid "Normal"
 msgstr ""
 
-#: assets/js/editor/blocks.js:331
-msgid "A shaped edge where this section meets the one above or below. Give the section a background colour first, then pick the colour of its neighbour so they blend."
+#: assets/js/editor/blocks.js:301
+msgid "Narrow (600px)"
 msgstr ""
 
-#: assets/js/editor/blocks.js:332
-msgid "Top edge"
+#: assets/js/editor/blocks.js:302
+msgid "Wide"
 msgstr ""
 
-#: assets/js/editor/blocks.js:333
-msgid "Colour of the section above"
+#: assets/js/editor/blocks.js:303
+msgid "Edge to edge"
 msgstr ""
 
-#: assets/js/editor/blocks.js:334
-msgid "Bottom edge"
+#: assets/js/editor/blocks.js:306
+msgid "As set in Styles"
 msgstr ""
 
-#: assets/js/editor/blocks.js:335
-msgid "Colour of the section below"
+#: assets/js/editor/blocks.js:308
+msgid "Compact"
 msgstr ""
 
-#: assets/js/editor/blocks.js:338
+#: assets/js/editor/blocks.js:309
+msgid "Comfortable"
+msgstr ""
+
+#: assets/js/editor/blocks.js:310
+msgid "Spacious"
+msgstr ""
+
+#: assets/js/editor/blocks.js:313
+msgid "Fits the content"
+msgstr ""
+
+#: assets/js/editor/blocks.js:314
+msgid "Half the screen"
+msgstr ""
+
+#: assets/js/editor/blocks.js:315
+msgid "The whole screen"
+msgstr ""
+
+#: assets/js/editor/blocks.js:319
+msgid "Soft"
+msgstr ""
+
+#: assets/js/editor/blocks.js:320
+msgid "Lifted"
+msgstr ""
+
+#: assets/js/editor/blocks.js:366
+msgid "Content width"
+msgstr ""
+
+#: assets/js/editor/blocks.js:366
+msgid "How wide the text and blocks inside can go."
+msgstr ""
+
+#: assets/js/editor/blocks.js:367
+msgid "Space above and below"
+msgstr ""
+
+#: assets/js/editor/blocks.js:368
 msgid "Height"
 msgstr ""
 
-#: assets/js/editor/blocks.js:341
+#: assets/js/editor/blocks.js:369
+msgid "Shadow"
+msgstr ""
+
+#: assets/js/editor/blocks.js:372
+msgid "Shaped edges"
+msgstr ""
+
+#: assets/js/editor/blocks.js:373
+msgid "Top edge"
+msgstr ""
+
+#: assets/js/editor/blocks.js:374
+msgid "Colour above"
+msgstr ""
+
+#: assets/js/editor/blocks.js:375
+msgid "Bottom edge"
+msgstr ""
+
+#: assets/js/editor/blocks.js:376
+msgid "Colour below"
+msgstr ""
+
+#: assets/js/editor/blocks.js:379
+msgid "Shape height"
+msgstr ""
+
+#: assets/js/editor/blocks.js:383
 msgid "Small"
 msgstr ""
 
-#: assets/js/editor/blocks.js:342
+#: assets/js/editor/blocks.js:384
 msgid "Medium"
 msgstr ""
 
-#: assets/js/editor/blocks.js:343
+#: assets/js/editor/blocks.js:385
 msgid "Large"
 msgstr ""
 
-#: assets/js/editor/blocks.js:349
+#: assets/js/editor/blocks.js:391
 msgid "Mirror left to right"
+msgstr ""
+
+#: assets/js/editor/blocks.js:395
+msgid "Pick the colour of the section next to this one so the shape blends into it."
+msgstr ""
+
+#: assets/js/editor/blocks.js:406
+msgid "Section"
 msgstr ""
 
 #: inc/block-styles.php:20
@@ -338,6 +414,16 @@ msgstr ""
 msgid "Enlarge image"
 msgstr ""
 
+#. translators:followed by the image's title, e.g. "Enlarge: Star cookies".
+#: inc/blocks.php:73
+msgid "Enlarge:"
+msgstr ""
+
+#. translators:followed by the image's title, e.g. "Enlarge: Star cookies".
+#: inc/blocks.php:74
+msgid "This image could not be loaded."
+msgstr ""
+
 #: inc/branding.php:210
 msgid "Help with your site"
 msgstr ""
@@ -381,7 +467,7 @@ msgstr ""
 msgid "Use the site's logo and colours on the log-in page, instead of WordPress's"
 msgstr ""
 
-#: inc/branding.php:318 inc/admin/class-volta-setup-wizard.php:303
+#: inc/branding.php:318 inc/admin/class-volta-setup-wizard.php:331
 msgid "Logo"
 msgstr ""
 
@@ -437,19 +523,19 @@ msgstr ""
 msgid "Shown in a \"Help with your site\" box on the Dashboard, so the people editing the site know who to ask. Leave it all blank to hide the box."
 msgstr ""
 
-#: inc/branding.php:346 inc/admin/class-volta-child-generator.php:119
+#: inc/branding.php:346 inc/admin/class-volta-child-generator.php:116
 msgid "Name or company"
 msgstr ""
 
-#: inc/branding.php:347 inc/customizer.php:64 inc/admin/class-volta-child-generator.php:120 inc/admin/class-volta-child-generator.php:127 inc/admin/class-volta-setup-wizard.php:373
+#: inc/branding.php:347 inc/customizer.php:64 inc/admin/class-volta-child-generator.php:117 inc/admin/class-volta-child-generator.php:124 inc/admin/class-volta-setup-wizard.php:411
 msgid "Email"
 msgstr ""
 
-#: inc/branding.php:348 inc/customizer.php:63 inc/admin/class-volta-child-generator.php:126 inc/admin/class-volta-setup-wizard.php:372
+#: inc/branding.php:348 inc/customizer.php:63 inc/admin/class-volta-child-generator.php:123 inc/admin/class-volta-setup-wizard.php:410
 msgid "Phone"
 msgstr ""
 
-#: inc/branding.php:349 inc/admin/class-volta-child-generator.php:121
+#: inc/branding.php:349 inc/admin/class-volta-child-generator.php:118
 msgid "Website"
 msgstr ""
 
@@ -501,8 +587,7 @@ msgstr ""
 msgid "See the log-in page"
 msgstr ""
 
-#. translators:%s: Volta Rae, linked to voltarae.com.
-#: inc/branding.php:381 inc/admin/class-volta-admin.php:419 inc/admin/class-volta-help.php:148 template-parts/footer/contact.php:42
+#: inc/branding.php:381 inc/framework.php:69 template-parts/footer/contact.php:42
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -516,22 +601,6 @@ msgstr ""
 
 #: inc/builder-cleanup.php:93
 msgid "(no title)"
-msgstr ""
-
-#: inc/colors.php:23
-msgid "Primary (brand dark)"
-msgstr ""
-
-#: inc/colors.php:24
-msgid "Secondary (brand mid)"
-msgstr ""
-
-#: inc/colors.php:25
-msgid "Accent (dark, behind light text)"
-msgstr ""
-
-#: inc/colors.php:28
-msgid "Contrast (body text)"
 msgstr ""
 
 #: inc/colors.php:47
@@ -600,15 +669,15 @@ msgstr ""
 msgid "Header & footer"
 msgstr ""
 
-#: inc/customizer.php:65 inc/admin/class-volta-child-generator.php:128
+#: inc/customizer.php:65 inc/admin/class-volta-child-generator.php:125
 msgid "Address line 1"
 msgstr ""
 
-#: inc/customizer.php:66 inc/admin/class-volta-child-generator.php:129
+#: inc/customizer.php:66 inc/admin/class-volta-child-generator.php:126
 msgid "Address line 2"
 msgstr ""
 
-#: inc/customizer.php:67 inc/admin/class-volta-child-generator.php:130
+#: inc/customizer.php:67 inc/admin/class-volta-child-generator.php:127
 msgid "Short location for the top bar"
 msgstr ""
 
@@ -624,7 +693,7 @@ msgstr ""
 msgid "Copyright line ({year} and {name} are filled in)"
 msgstr ""
 
-#: inc/customizer.php:71 inc/admin/class-volta-setup-wizard.php:386
+#: inc/customizer.php:71 inc/admin/class-volta-setup-wizard.php:424
 msgid "Show the contact bar above the header"
 msgstr ""
 
@@ -640,20 +709,20 @@ msgstr ""
 msgid "Header layout"
 msgstr ""
 
-#: inc/customizer.php:114 inc/admin/class-volta-child-generator.php:76 inc/admin/class-volta-setup-wizard.php:346
+#: inc/customizer.php:114 inc/admin/class-volta-child-generator.php:76
 msgid "Logo centred above the menu"
 msgstr ""
 
-#: inc/customizer.php:115 inc/admin/class-volta-child-generator.php:77
+#: inc/customizer.php:115 inc/admin/class-volta-child-generator.php:77 inc/admin/class-volta-setup-wizard.php:374
 msgid "Logo left, menu right"
 msgstr ""
 
-#: inc/framework.php:76 patterns/hero-wave.php:25
+#: inc/framework.php:100 patterns/hero-wave.php:25
 msgid "Get in touch"
 msgstr ""
 
 #. translators:{year} and {name} are filled in; keep them as they are.
-#: inc/framework.php:80
+#: inc/framework.php:104
 msgid "&copy; {year} {name}"
 msgstr ""
 
@@ -663,6 +732,74 @@ msgstr ""
 
 #: inc/setup.php:41
 msgid "Footer menu (bottom bar)"
+msgstr ""
+
+#: inc/style-options.php:21
+msgid "As the theme sets it"
+msgstr ""
+
+#: inc/style-options.php:22
+msgid "Square corners"
+msgstr ""
+
+#: inc/style-options.php:23
+msgid "Rounded corners"
+msgstr ""
+
+#: inc/style-options.php:24
+msgid "Pill"
+msgstr ""
+
+#: inc/style-options.php:94
+msgid "Site style"
+msgstr ""
+
+#: inc/style-options.php:95
+msgid "Page widths, a boxed layout and the shape of buttons. Leave a width empty to keep the theme's."
+msgstr ""
+
+#: inc/style-options.php:114
+msgid "Site width (pixels)"
+msgstr ""
+
+#: inc/style-options.php:115
+msgid "The widest sections, header and footer. Usually 1100 to 1400."
+msgstr ""
+
+#: inc/style-options.php:129
+msgid "Text width (pixels)"
+msgstr ""
+
+#: inc/style-options.php:130
+msgid "Paragraphs read best at 650 to 800."
+msgstr ""
+
+#: inc/style-options.php:144
+msgid "Layout"
+msgstr ""
+
+#: inc/style-options.php:147
+msgid "Wide: sections run to the edges of the screen"
+msgstr ""
+
+#: inc/style-options.php:148
+msgid "Boxed: the site sits in a box on a coloured background"
+msgstr ""
+
+#: inc/style-options.php:160 inc/admin/class-volta-setup-wizard.php:389
+msgid "Buttons"
+msgstr ""
+
+#: inc/style-options.php:169
+msgid "Button text"
+msgstr ""
+
+#: inc/style-options.php:172
+msgid "CAPITALS (the theme's look)"
+msgstr ""
+
+#: inc/style-options.php:173
+msgid "Normal case"
 msgstr ""
 
 #: inc/template-tags.php:130
@@ -676,378 +813,378 @@ msgid "Website by %s"
 msgstr ""
 
 #. Theme Name of the theme
-#: inc/admin/class-volta-admin.php:64 inc/admin/class-volta-admin.php:68 inc/admin/class-volta-admin.php:189 style.css
+#: inc/admin/class-volta-admin.php:64 inc/admin/class-volta-admin.php:68 inc/admin/class-volta-admin.php:194 style.css
 msgid "Volta's Theme"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:87
+#: inc/admin/class-volta-admin.php:92 inc/admin/class-volta-setup-wizard.php:336
 msgid "Choose a logo"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:88
+#: inc/admin/class-volta-admin.php:93
 msgid "Use this image"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:106
+#: inc/admin/class-volta-admin.php:111
 msgid "Checking everything is ready"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:107
+#: inc/admin/class-volta-admin.php:112
 msgid "Backing up with UpdraftPlus"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:108
+#: inc/admin/class-volta-admin.php:113
 msgid "Checking the site before updating"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:109
+#: inc/admin/class-volta-admin.php:114
 msgid "Installing the update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:110
+#: inc/admin/class-volta-admin.php:115
 msgid "Checking the site for errors"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:111
+#: inc/admin/class-volta-admin.php:116
 msgid "Rolling back to the previous version"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:112
+#: inc/admin/class-volta-admin.php:117
 msgid "Backing up the updated site"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:113 inc/admin/class-volta-setup-wizard.php:43
+#: inc/admin/class-volta-admin.php:118 inc/admin/class-volta-setup-wizard.php:43
 msgid "Done"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:114
+#: inc/admin/class-volta-admin.php:119
 msgid "Skipped"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:115
+#: inc/admin/class-volta-admin.php:120
 msgid "Run Safe Update now? Keep this tab open until it finishes."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:116
+#: inc/admin/class-volta-admin.php:121
 msgid "Start anyway?"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:117
+#: inc/admin/class-volta-admin.php:122
 msgid "Keep waiting"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:118
+#: inc/admin/class-volta-admin.php:123
 msgid "I made a backup myself, continue"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:119
+#: inc/admin/class-volta-admin.php:124
 msgid "Continue without this backup"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:120
+#: inc/admin/class-volta-admin.php:125
 msgid "Cancel the update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:121
+#: inc/admin/class-volta-admin.php:126
 msgid "Update finished. The site passed every check and both backups are done."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:122
+#: inc/admin/class-volta-admin.php:127
 msgid "Update finished and the site passed every check."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:123
+#: inc/admin/class-volta-admin.php:128
 msgid "The update caused errors, so the previous version was put back. Nothing else changed."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:124
+#: inc/admin/class-volta-admin.php:129
 msgid "The update stopped."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:125
+#: inc/admin/class-volta-admin.php:130
 msgid "Update cancelled. Nothing was changed."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:126
+#: inc/admin/class-volta-admin.php:131
 msgid "An update is running. Leaving now can leave it half done."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:127
+#: inc/admin/class-volta-admin.php:132
 msgid "Tick at least one theme to update."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:128
+#: inc/admin/class-volta-admin.php:133
 msgid "Already failing before the update (not caused by it):"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:129
+#: inc/admin/class-volta-admin.php:134
 msgid "New errors after the update:"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:130
+#: inc/admin/class-volta-admin.php:135
 msgid "The server did not answer properly."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:141
+#: inc/admin/class-volta-admin.php:146
 msgid "You are not allowed to update themes."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:163
+#: inc/admin/class-volta-admin.php:168
 msgid "Theme updates from GitHub are ready. Safe Update backs up with UpdraftPlus, installs, checks the site for errors, rolls back if anything broke, then backs up again."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:165
+#: inc/admin/class-volta-admin.php:170
 msgid "Open Safe Update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:175
+#: inc/admin/class-volta-admin.php:180
 msgid "Set up"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:177 inc/admin/class-volta-setup-wizard.php:42 inc/admin/class-volta-setup-wizard.php:582
+#: inc/admin/class-volta-admin.php:182 inc/admin/class-volta-setup-wizard.php:42 inc/admin/class-volta-setup-wizard.php:640
 msgid "Branding"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:178
+#: inc/admin/class-volta-admin.php:183
 msgid "Updates"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:180
+#: inc/admin/class-volta-admin.php:185
 msgid "New child theme"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:182
+#: inc/admin/class-volta-admin.php:187
 msgid "Guide"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:224
+#: inc/admin/class-volta-admin.php:229
 msgid "Checked GitHub for new releases."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:228
+#: inc/admin/class-volta-admin.php:233
 msgid "The update guard is not installed yet (it is added to wp-content/mu-plugins on the first admin visit). If this message stays, check that WordPress can write to wp-content."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:232
+#: inc/admin/class-volta-admin.php:237
 msgid "Themes that update from GitHub"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:234
+#: inc/admin/class-volta-admin.php:239
 msgid "No installed theme has a GitHub \"Update URI\" header."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:238
+#: inc/admin/class-volta-admin.php:243
 msgid "Update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:239 inc/admin/class-volta-child-generator.php:64
+#: inc/admin/class-volta-admin.php:244 inc/admin/class-volta-child-generator.php:64
 msgid "Theme"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:240
+#: inc/admin/class-volta-admin.php:245
 msgid "Installed"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:241
+#: inc/admin/class-volta-admin.php:246
 msgid "Latest release"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:242
+#: inc/admin/class-volta-admin.php:247
 msgid "Status"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:254
+#: inc/admin/class-volta-admin.php:259
 msgid "active"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:267
+#: inc/admin/class-volta-admin.php:272
 msgid "Update available"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:269
+#: inc/admin/class-volta-admin.php:274
 msgid "Up to date"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:274
+#: inc/admin/class-volta-admin.php:279
 msgid "What's new"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:285
+#: inc/admin/class-volta-admin.php:290
 msgid "Check for updates now"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:292
+#: inc/admin/class-volta-admin.php:297
 msgid "Safe Update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:294
+#: inc/admin/class-volta-admin.php:299
 msgid "Full backup with UpdraftPlus (database, themes, plugins, uploads)"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:295
+#: inc/admin/class-volta-admin.php:300
 msgid "Check the home page, a few pages, the 404 page and the Dashboard"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:296
+#: inc/admin/class-volta-admin.php:301
 msgid "Save a rollback copy of the theme and install the update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:297
+#: inc/admin/class-volta-admin.php:302
 msgid "Check the same pages again, plus the PHP error log"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:298
+#: inc/admin/class-volta-admin.php:303
 msgid "If anything new broke: put the previous version back automatically"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:299
+#: inc/admin/class-volta-admin.php:304
 msgid "Full backup of the updated site"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:304
+#: inc/admin/class-volta-admin.php:309
 msgid "Back up with UpdraftPlus before and after"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:307
+#: inc/admin/class-volta-admin.php:312
 msgid "UpdraftPlus is not active, so backups are off. The rollback copy and error checks still run."
 msgstr ""
 
 #. translators:%s: time ago.
-#: inc/admin/class-volta-admin.php:312
+#: inc/admin/class-volta-admin.php:317
 #, php-format
 msgid "Last UpdraftPlus backup: %s ago."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:317
+#: inc/admin/class-volta-admin.php:322
 msgid "Run Safe Update"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:336
+#: inc/admin/class-volta-admin.php:341
 msgid "Updated"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:337
+#: inc/admin/class-volta-admin.php:342
 msgid "Rolled back"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:338
+#: inc/admin/class-volta-admin.php:343
 msgid "Stopped"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:339
+#: inc/admin/class-volta-admin.php:344
 msgid "Cancelled"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:343
+#: inc/admin/class-volta-admin.php:348
 msgid "History"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:345
+#: inc/admin/class-volta-admin.php:350
 msgid "When"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:345
+#: inc/admin/class-volta-admin.php:350
 msgid "What"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:345
+#: inc/admin/class-volta-admin.php:350
 msgid "Result"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:353
+#: inc/admin/class-volta-admin.php:358
 msgid "Steps"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:372
+#: inc/admin/class-volta-admin.php:377
 msgid "Rolled back automatically after a fatal error"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:387
+#: inc/admin/class-volta-admin.php:392
 msgid "How updates reach your sites"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:389
+#: inc/admin/class-volta-admin.php:394
 msgid "Change the theme in its GitHub repository and push."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:390
+#: inc/admin/class-volta-admin.php:395
 msgid "On GitHub, open Releases > Draft a new release, create a tag with a higher version (for example v1.2.0), write what changed, and publish."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:391
+#: inc/admin/class-volta-admin.php:396
 msgid "The repository's GitHub Action builds the theme zip with that version and attaches it to the release (about a minute)."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:392
+#: inc/admin/class-volta-admin.php:397
 msgid "Each site sees the update within 30 minutes (or press \"Check for updates now\"), and you run Safe Update there."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:394
+#: inc/admin/class-volta-admin.php:399
 msgid "Building a new site"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:396
+#: inc/admin/class-volta-admin.php:401
 msgid "Install this theme, then use \"New child theme\" to create the site's own theme with its colours and contact details."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:397
+#: inc/admin/class-volta-admin.php:402
 msgid "Colours: the child theme.json palette (primary, secondary, accent, surface, base, contrast). Every pattern and component follows them."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:398
+#: inc/admin/class-volta-admin.php:403
 msgid "Header, footer and spacing details: override the --v-* tokens in the child style.css."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:399
+#: inc/admin/class-volta-admin.php:404
 msgid "Bigger changes: copy one file from template-parts/ into the child theme, or use the volta_* hooks listed in the README."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:401
+#: inc/admin/class-volta-admin.php:406
 msgid "Design tools in the editor"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:403
+#: inc/admin/class-volta-admin.php:408
 msgid "Slider block: accessible carousel for images, covers or whole sections. Autoplay is off by default and never runs for visitors who ask for reduced motion."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:404
+#: inc/admin/class-volta-admin.php:409
 msgid "Lightbox: turn on \"Enlarge images on click\" on any Image or Gallery block."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:405
+#: inc/admin/class-volta-admin.php:410
 msgid "Responsive panel on layout blocks: hide per screen size, stack columns on tablets, reverse the order when stacked."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:406
+#: inc/admin/class-volta-admin.php:411
 msgid "Section shapes on Group and Cover blocks: waves, curves, arches, slants, arrows and zigzags along the top or bottom edge."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:407
+#: inc/admin/class-volta-admin.php:412
 msgid "Page templates: Full width, no title; Full width, with title; Blank canvas (no header or footer)."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:408
+#: inc/admin/class-volta-admin.php:413
 msgid "Section styles on Group and Columns (plain, light, dark, brand colour) and patterns under Patterns > Site sections."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:409
+#: inc/admin/class-volta-admin.php:414
 msgid "Forms from Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable and Ninja Forms pick up the theme's accessible field styles."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:410
+#: inc/admin/class-volta-admin.php:415
 msgid "Site editors get Dashboard > Editing your site, a plain-words guide."
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:412
+#: inc/admin/class-volta-admin.php:417
 msgid "Private repository"
 msgstr ""
 
-#: inc/admin/class-volta-admin.php:413
+#: inc/admin/class-volta-admin.php:418
 msgid "Add a read-only fine-grained GitHub token to wp-config.php:"
 msgstr ""
 
-#. translators:%s: Volta Rae, linked to voltarae.com.
-#: inc/admin/class-volta-admin.php:418
+#. translators:%s: Volta Rae and her email address, linked.
+#: inc/admin/class-volta-admin.php:423
 #, php-format
 msgid "Volta's Theme is made by %s: accessible, lightweight WordPress sites. Get in touch for a site of your own."
 msgstr ""
@@ -1111,63 +1248,71 @@ msgstr ""
 msgid "Moving off a page builder: hide its leftover shortcodes and list pages that still need rebuilding"
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:89 inc/admin/class-volta-setup-wizard.php:315
+#: inc/admin/class-volta-child-generator.php:89 inc/admin/class-volta-setup-wizard.php:344
 msgid "Colours"
 msgstr ""
 
 #: inc/admin/class-volta-child-generator.php:90
-msgid "Start from a ready-made scheme, then change any colour. They are written into the new theme's theme.json."
+msgid "Written into the new theme's theme.json. Fine-tune any colour below."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:104 inc/admin/class-volta-setup-wizard.php:331
-msgid "My own colours"
+#: inc/admin/class-volta-child-generator.php:96 inc/admin/class-volta-setup-wizard.php:351
+msgid "Custom"
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:116
+#: inc/admin/class-volta-child-generator.php:100 inc/admin/class-volta-setup-wizard.php:355
+msgid "Fine-tune each colour"
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:109 inc/admin/class-volta-setup-wizard.php:364
+msgid "Changing a colour switches to Custom. Keep primary and accent dark, background and surface light."
+msgstr ""
+
+#: inc/admin/class-volta-child-generator.php:113
 msgid "Who looks after the site"
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:117
+#: inc/admin/class-volta-child-generator.php:114
 msgid "Shown on the site's Dashboard in a \"Help with your site\" box. Leave blank to hide it."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:124
+#: inc/admin/class-volta-child-generator.php:121
 msgid "Contact details (shown in the top bar and footer)"
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:134
+#: inc/admin/class-volta-child-generator.php:131
 msgid "Create on this site"
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:135
+#: inc/admin/class-volta-child-generator.php:132
 msgid "Download as zip"
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:156
+#: inc/admin/class-volta-child-generator.php:153
 msgid "You are not allowed to add themes."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:165
+#: inc/admin/class-volta-child-generator.php:162
 msgid "Give the theme a name."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:168
+#: inc/admin/class-volta-child-generator.php:165
 msgid "That folder name belongs to the parent theme."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:179
+#: inc/admin/class-volta-child-generator.php:176
 msgid "The repository should look like owner/repo."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:214
+#: inc/admin/class-volta-child-generator.php:211
 msgid "A theme with that folder name already exists on this site."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:218
+#: inc/admin/class-volta-child-generator.php:215
 msgid "WordPress cannot write to the themes folder here. Use \"Download as zip\" and upload it instead."
 msgstr ""
 
-#: inc/admin/class-volta-child-generator.php:237
+#: inc/admin/class-volta-child-generator.php:234
 msgid "This server cannot make zip files. Use \"Create on this site\" instead."
 msgstr ""
 
@@ -1271,7 +1416,7 @@ msgstr ""
 msgid "Your web designer looks after theme updates, which back the site up first. If something looks wrong after a change, get in touch rather than undoing things by hand."
 msgstr ""
 
-#. translators:%s: Volta Rae, linked to voltarae.com.
+#. translators:%s: Volta Rae and her email address, linked.
 #: inc/admin/class-volta-help.php:147
 #, php-format
 msgid "Need a hand, a new page or a new feature? This site is built on Volta's Theme by %s."
@@ -1313,348 +1458,360 @@ msgstr ""
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:174 inc/admin/class-volta-setup-wizard.php:600
+#: inc/admin/class-volta-setup-wizard.php:174 inc/admin/class-volta-setup-wizard.php:658
 msgid "Only administrators can run the setup."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:202
+#: inc/admin/class-volta-setup-wizard.php:211
+msgid "Set up your site"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:213
+msgid "Setup progress"
+msgstr ""
+
+#. translators:1: step number, 2: number of steps.
+#: inc/admin/class-volta-setup-wizard.php:213 inc/admin/class-volta-setup-wizard.php:247
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:217
+msgid "Setup steps"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:226
 msgid "(done)"
 msgstr ""
 
-#. translators:1: step number, 2: number of steps, 3: step name.
-#: inc/admin/class-volta-setup-wizard.php:223
-#, php-format
-msgid "Step %1$d of %2$d: %3$s"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:228
+#: inc/admin/class-volta-setup-wizard.php:253
 msgid "Save and continue"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:230
+#: inc/admin/class-volta-setup-wizard.php:255
 msgid "Back"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:232
+#: inc/admin/class-volta-setup-wizard.php:257
 msgid "Skip this step"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:263
-msgid "The basics people see in search results and browser tabs."
+#: inc/admin/class-volta-setup-wizard.php:290
+msgid "What people see in search results and browser tabs."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:265
+#: inc/admin/class-volta-setup-wizard.php:292
 msgid "Site name"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:266
+#: inc/admin/class-volta-setup-wizard.php:293
 msgid "Your business or project name."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:267
+#: inc/admin/class-volta-setup-wizard.php:294
 msgid "Tagline"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:268
+#: inc/admin/class-volta-setup-wizard.php:295
 msgid "A short line about what you do, for example \"Tax and bookkeeping for small businesses in Denver\". Leave it blank if you don't want one."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:269
+#: inc/admin/class-volta-setup-wizard.php:296
 msgid "Time zone"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:270
+#: inc/admin/class-volta-setup-wizard.php:297
 msgid "Pick the city nearest you, so posts and forms show the right time."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:308
-msgid "Choose or upload a logo"
+#: inc/admin/class-volta-setup-wizard.php:337
+msgid "Remove"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:309
-msgid "Remove the logo"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:311
-msgid "A PNG or SVG with a see-through background works best, at least 300 pixels wide. With no logo, the site name is shown as text."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:316
-msgid "Every ready-made scheme is checked for readable contrast. You can fine-tune any colour later."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:319
-msgid "The theme's own colours"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:341
-msgid "Your own colours are used when \"My own colours\" is picked. Keep the primary and accent dark, and the base and surface light."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:344
-msgid "Header"
+#: inc/admin/class-volta-setup-wizard.php:338
+msgid "PNG or SVG, see-through background, 300px wide or more. No logo? Your site name is shown instead."
 msgstr ""
 
 #: inc/admin/class-volta-setup-wizard.php:347
-msgid "Logo on the left, menu on the right"
+msgid "Default"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:374
+#: inc/admin/class-volta-setup-wizard.php:369
+msgid "Header"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:373
+msgid "Logo centred, menu below"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:412
 msgid "Street address"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:375
+#: inc/admin/class-volta-setup-wizard.php:413
 msgid "City, state and postcode"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:376
+#: inc/admin/class-volta-setup-wizard.php:414
 msgid "Short location for the top bar (for example \"Denver, CO\")"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:379
-msgid "Shown in the bar above the header and in the footer of every page. Leave out anything you don't want public."
+#: inc/admin/class-volta-setup-wizard.php:417
+msgid "Shown above the header and in the footer of every page. Leave out anything you don't want public."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:385
+#: inc/admin/class-volta-setup-wizard.php:423
 msgid "Top bar"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:401
+#: inc/admin/class-volta-setup-wizard.php:439
 msgid "Home"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:404
+#: inc/admin/class-volta-setup-wizard.php:442
 msgid "Your front page: a welcome, what you offer, a story, kind words and a call to action."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:407
+#: inc/admin/class-volta-setup-wizard.php:445
 msgid "About"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:410
+#: inc/admin/class-volta-setup-wizard.php:448
 msgid "Who you are, and the people behind it."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:413
+#: inc/admin/class-volta-setup-wizard.php:451
 msgid "Services"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:416
+#: inc/admin/class-volta-setup-wizard.php:454
 msgid "What you do, with common questions."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:419
+#: inc/admin/class-volta-setup-wizard.php:457
 msgid "Contact"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:422
+#: inc/admin/class-volta-setup-wizard.php:460
 msgid "Your contact details, with a place for a form."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:425
+#: inc/admin/class-volta-setup-wizard.php:463
 msgid "News"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:428
+#: inc/admin/class-volta-setup-wizard.php:466
 msgid "Where your blog posts are listed."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:431
+#: inc/admin/class-volta-setup-wizard.php:469
 msgid "Accessibility"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:434
+#: inc/admin/class-volta-setup-wizard.php:472
 msgid "An accessibility statement to fill in. Linked from the footer."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:456
-msgid "Starter pages with sample sections from the theme. Replace the sample words and pictures with your own; the layout is ready."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:458
-msgid "Pages to make"
-msgstr ""
-
-#. translators:%s: link to the existing page.
-#: inc/admin/class-volta-setup-wizard.php:471
-#, php-format
-msgid "You already have this page (%s), so it is kept as it is."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:478
-msgid "Publishing"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:480
-msgid "Publish them now, so the site has pages and menus straight away"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:481
-msgid "Save them as drafts to finish first (menus are made once they're published)"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:483
-msgid "Menus and front page"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:485
-msgid "Make the main menu and the footer menu from these pages"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:486
-msgid "Use Home as the front page and News for blog posts"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:499
-msgid "WordPress starts with a few settings and samples most sites change. Untick anything you want to keep."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:501
-msgid "Web addresses"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:502
-msgid "Use readable addresses, like example.com/about/ instead of example.com/?p=12"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:504
-msgid "Already done."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:506
-msgid "This site already uses its own address pattern. Changing it can break links people have saved, so only tick this on a new site."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:509
-msgid "Samples"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:512
-msgid "Move WordPress's \"Hello world!\" post and \"Sample Page\" to the Trash"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:513
-msgid "Only if they haven't been edited. You can bring them back from the Trash for 30 days."
-msgstr ""
-
 #: inc/admin/class-volta-setup-wizard.php:515
-msgid "No unchanged samples left."
+msgid "Ready-made pages with sample sections. Swap in your own words and photos; the layout is done."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:518
-msgid "Comments"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:519
-msgid "Turn comments off on new posts and pages (most business sites don't use them, and it stops comment spam)"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:520
-msgid "Search engines"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:522
-msgid "Let Google and other search engines list the site"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:523
-msgid "Ask them not to, while I'm still building it"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:524
-msgid "Remember to switch this back when the site goes live (Settings > Reading)."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:554
-msgid "Put the site's own name and look on the log-in page and the Dashboard. These are also under Appearance > Volta's Theme > Branding."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:569
-msgid "Your site is set up"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:570
-msgid "Next, replace the sample words and pictures on each page with your own. Everything here can be changed again at any time."
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:572
-msgid "View your site"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:574
-msgid "Edit the home page"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:577
-msgid "Where to find things"
-msgstr ""
-
-#: inc/admin/class-volta-setup-wizard.php:579
+#: inc/admin/class-volta-setup-wizard.php:517 inc/admin/class-volta-setup-wizard.php:637
 msgid "Pages"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:579
+#. translators:%s: link to the existing page.
+#: inc/admin/class-volta-setup-wizard.php:524
+#, php-format
+msgid "You already have <a href=\"%s\">this page</a>; it stays as it is."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:532
+msgid "When they're made"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:536
+msgid "Publish them"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:536
+msgid "Pages and menus appear straight away."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:540
+msgid "Keep as drafts"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:540
+msgid "Finish them first; menus come once published."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:546
+msgid "Make the menus"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:546
+msgid "A main menu in the header and a footer menu, from these pages."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:547
+msgid "Set the front page"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:547
+msgid "Home opens first; News lists your blog posts."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:560
+msgid "Already done."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:561
+msgid "This site has its own address pattern; changing it can break saved links. Only tick this on a new site."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:561
+msgid "example.com/about/ instead of example.com/?p=12."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:563
+msgid "WordPress starts with a few things most sites change. Untick anything to keep it."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:566
+msgid "Readable web addresses"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:567
+msgid "Remove the sample post and page"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:567
+msgid "\"Hello world!\" and \"Sample Page\" go to the Trash, only if unedited. Restorable for 30 days."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:567
+msgid "Nothing left to remove."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:568
+msgid "Turn comments off"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:568
+msgid "On new posts and pages. Most business sites don't use them, and it stops comment spam."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:572
+msgid "Search engines"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:576
+msgid "Show in search results"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:576
+msgid "For a site that's ready."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:580
+msgid "Hide while I build"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:580
+msgid "Switch back in Settings > Reading at launch."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:611
+msgid "Your name and look on the log-in page and the Dashboard. Change it later under Branding."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:626
+msgid "All done"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:627
+msgid "Your site is set up"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:628
+msgid "Next, replace the sample words and pictures on each page with your own. Everything here can be changed again at any time."
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:630
+msgid "View your site"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:632
+msgid "Edit the home page"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:635
+msgid "Where to find things"
+msgstr ""
+
+#: inc/admin/class-volta-setup-wizard.php:637
 msgid "edit any page; add sections from the + button, under Patterns > Site sections."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:580
+#: inc/admin/class-volta-setup-wizard.php:638
 msgid "Appearance > Menus"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:580
+#: inc/admin/class-volta-setup-wizard.php:638
 msgid "add, remove or reorder menu items."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:581
+#: inc/admin/class-volta-setup-wizard.php:639
 msgid "Appearance > Customize"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:581
+#: inc/admin/class-volta-setup-wizard.php:639
 msgid "contact details, header and footer, with a live preview."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:582
+#: inc/admin/class-volta-setup-wizard.php:640
 msgid "log-in page, Dashboard and copyright line."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:584
+#: inc/admin/class-volta-setup-wizard.php:642
 msgid "Dashboard > Editing your site"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:584
+#: inc/admin/class-volta-setup-wizard.php:642
 msgid "a plain-words guide to editing pages, pictures and menus."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:587
+#: inc/admin/class-volta-setup-wizard.php:645
 msgid "Run the setup again"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:694
+#: inc/admin/class-volta-setup-wizard.php:755
 msgid "Your colours are saved. Pick darker or lighter colours so everyone can read the site, or use \"Skip this step\" to keep them."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:744
+#: inc/admin/class-volta-setup-wizard.php:805
 msgid "We'd love to hear from you."
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:746
+#: inc/admin/class-volta-setup-wizard.php:807
 msgid "[Fill in: add your contact form here. In the editor, press + and search for your form plugin's block.]"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:836
+#: inc/admin/class-volta-setup-wizard.php:897
 msgid "Main menu"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:837
+#: inc/admin/class-volta-setup-wizard.php:898
 msgid "Footer menu"
 msgstr ""
 
-#: inc/admin/class-volta-setup-wizard.php:839
+#: inc/admin/class-volta-setup-wizard.php:900
 msgid "Your Privacy Policy page is still a draft. Once you've filled it in and published it, add it to the footer menu under Appearance > Menus."
 msgstr ""
 
 #. translators:%d: number of pages.
-#: inc/admin/class-volta-setup-wizard.php:844
+#: inc/admin/class-volta-setup-wizard.php:905
 #, php-format
 msgid "%d page made."
 msgid_plural "%d pages made."

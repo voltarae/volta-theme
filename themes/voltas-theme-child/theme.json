@@ -4,13 +4,48 @@
 	"settings": {
 		"color": {
 			"palette": [
-				{ "slug": "primary", "name": "Primary (brand dark)", "color": "#0E5560" },
-				{ "slug": "secondary", "name": "Secondary (brand mid)", "color": "#7FB8BF" },
-				{ "slug": "accent", "name": "Accent (dark, behind light text)", "color": "#2D5C63" },
-				{ "slug": "surface", "name": "Surface (light sections)", "color": "#EDF5F5" },
-				{ "slug": "base", "name": "Base (page background)", "color": "#FFFFFF" },
-				{ "slug": "contrast", "name": "Contrast (body text)", "color": "#13262A" }
+				{ "slug": "primary", "name": "Starla teal", "color": "#0B5D59" },
+				{ "slug": "secondary", "name": "Cookie gold", "color": "#F6C35A" },
+				{ "slug": "accent", "name": "Rocket rust", "color": "#9A3B1B" },
+				{ "slug": "surface", "name": "Moon cream", "color": "#FFF4E0" },
+				{ "slug": "base", "name": "White", "color": "#FFFFFF" },
+				{ "slug": "contrast", "name": "Night sky", "color": "#0B2725" }
 			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "System sans",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+				},
+				{
+					"slug": "serif",
+					"name": "System serif",
+					"fontFamily": "Georgia, \"Times New Roman\", Times, serif"
+				},
+				{
+					"slug": "display",
+					"name": "Bebas Neue",
+					"fontFamily": "\"Bebas Neue\", Impact, \"Arial Narrow\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Bebas Neue",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/bebas-neue-latin-400-normal.woff2" ]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"h1": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "400", "letterSpacing": "0.02em", "lineHeight": "1" } },
+			"h2": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "400", "letterSpacing": "0.02em", "lineHeight": "1.05" } },
+			"h3": { "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "400", "letterSpacing": "0.03em", "lineHeight": "1.1" } }
 		}
 	}
 }

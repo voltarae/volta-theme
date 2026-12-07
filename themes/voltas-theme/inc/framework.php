@@ -47,6 +47,30 @@ function volta_features() {
 }
 
 /**
+ * Who makes Volta's Theme: used in the credit lines and as the generator's starting support contact.
+ *
+ * @return array{name:string,url:string,email:string}
+ */
+function volta_author() {
+	return array(
+		'name'  => 'Volta Rae',
+		'url'   => 'https://voltarae.com/',
+		'email' => 'info@voltarae.com',
+	);
+}
+
+/**
+ * "Volta Rae (info@voltarae.com)", both linked, for credit lines in the admin.
+ *
+ * @return string HTML.
+ */
+function volta_author_links() {
+	$a = volta_author();
+	return '<a href="' . esc_url( $a['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $a['name'] ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'voltas-theme' ) . '</span></a>'
+		. ' (<a href="' . esc_url( 'mailto:' . $a['email'] ) . '">' . esc_html( $a['email'] ) . '</a>)';
+}
+
+/**
  * Is a framework feature on?
  *
  * @param string $name Feature name.
@@ -94,6 +118,11 @@ function volta_layout_defaults() {
 			'header_layout' => 'centered', // centered | inline.
 			'sticky_header' => false,
 			'show_credit'   => true,  // "Website by Volta Rae" in the footer.
+			'site_width'    => '',    // Pixels; blank keeps theme.json's wideSize.
+			'content_width' => '',    // Pixels; blank keeps theme.json's contentSize.
+			'site_layout'   => 'wide', // wide | boxed.
+			'button_shape'  => '',    // '' | square | rounded | pill.
+			'button_case'   => '',    // '' (capitals) | normal.
 		)
 	);
 }

@@ -4,7 +4,7 @@
  * - Slider and Slide blocks
  * - Responsive controls (hide per screen size, stacking) on layout blocks
  * - Lightbox switch on Image and Gallery blocks
- * - Section shapes (dividers) on Group and Cover blocks
+ * - Section panel on Group and Cover: content width, spacing, height, shadow, shaped edges
  *
  * Every saved setting is a class name or a data attribute, so content keeps working
  * (and stays readable) even if the theme is switched off.
@@ -247,8 +247,8 @@
 						el( c.ToggleControl, {
 							label: __( 'Enlarge images on click (accessible lightbox)', 'voltas-theme' ),
 							help: props.name === 'core/gallery'
-								? __( 'Opens a full-size viewer with next/previous, keyboard arrows, Escape to close, and each image\'s alt text and caption. Set the gallery\'s "Link to" to None.', 'voltas-theme' )
-								: __( 'Set "Link to" to None. Don\'t also turn on WordPress\'s own "Expand on click".', 'voltas-theme' ),
+								? __( 'Opens a full-size viewer with next/previous, arrow keys, swiping and Escape to close. Each image\'s button is named from its title in the Media Library (keep titles short, like "Star cookies"); its alt text stays the full description. Set the gallery\'s "Link to" to None.', 'voltas-theme' )
+								: __( 'The button is named from the image\'s title in the Media Library. Set "Link to" to None. Don\'t also turn on WordPress\'s own "Expand on click".', 'voltas-theme' ),
 							checked: hasClass( cls, 'v-lightbox' ),
 							onChange: function ( on ) { props.setAttributes( { className: setClass( cls, 'v-lightbox', on ) } ); },
 						} )
@@ -275,12 +275,12 @@
 		{ label: __( 'Zigzag', 'voltas-theme' ), value: 'zigzag' },
 	];
 	var SHAPE_COLORS = [
-		{ label: __( 'Base (page background)', 'voltas-theme' ), value: '' },
-		{ label: __( 'Surface (light sections)', 'voltas-theme' ), value: 'surface' },
+		{ label: __( 'Background', 'voltas-theme' ), value: '' },
+		{ label: __( 'Surface', 'voltas-theme' ), value: 'surface' },
 		{ label: __( 'Primary', 'voltas-theme' ), value: 'primary' },
 		{ label: __( 'Secondary', 'voltas-theme' ), value: 'secondary' },
 		{ label: __( 'Accent', 'voltas-theme' ), value: 'accent' },
-		{ label: __( 'Contrast', 'voltas-theme' ), value: 'contrast' },
+		{ label: __( 'Text', 'voltas-theme' ), value: 'contrast' },
 	];
 
 	function current( cls, prefix, list ) {
@@ -296,28 +296,104 @@
 		return list.filter( function ( o ) { return o.value; } ).map( function ( o ) { return prefix + o.value; } );
 	}
 
-	var withDividers = wp.compose.createHigherOrderComponent( function ( BlockEdit ) {
+	var INNER = [
+		{ label: __( 'Normal', 'voltas-theme' ), value: '' },
+		{ label: __( 'Narrow (600px)', 'voltas-theme' ), value: 'v-inner-narrow' },
+		{ label: __( 'Wide', 'voltas-theme' ), value: 'v-inner-wide' },
+		{ label: __( 'Edge to edge', 'voltas-theme' ), value: 'v-inner-full' },
+	];
+	var PAD = [
+		{ label: __( 'As set in Styles', 'voltas-theme' ), value: '' },
+		{ label: __( 'None', 'voltas-theme' ), value: 'v-pad-none' },
+		{ label: __( 'Compact', 'voltas-theme' ), value: 'v-pad-sm' },
+		{ label: __( 'Comfortable', 'voltas-theme' ), value: 'v-pad-md' },
+		{ label: __( 'Spacious', 'voltas-theme' ), value: 'v-pad-lg' },
+	];
+	var MINH = [
+		{ label: __( 'Fits the content', 'voltas-theme' ), value: '' },
+		{ label: __( 'Half the screen', 'voltas-theme' ), value: 'v-minh-half' },
+		{ label: __( 'The whole screen', 'voltas-theme' ), value: 'v-minh-screen' },
+	];
+	var SHADOW = [
+		{ label: __( 'None', 'voltas-theme' ), value: '' },
+		{ label: __( 'Soft', 'voltas-theme' ), value: 'v-shadow-soft' },
+		{ label: __( 'Lifted', 'voltas-theme' ), value: 'v-shadow-lifted' },
+	];
+
+	function chosen( cls, list ) {
+		for ( var i = 0; i < list.length; i++ ) {
+			if ( list[ i ].value && hasClass( cls, list[ i ].value ) ) {
+				return list[ i ].value;
+			}
+		}
+		return '';
+	}
+
+	var withSection = wp.compose.createHigherOrderComponent( function ( BlockEdit ) {
 		return function ( props ) {
-			if ( ! cfg.dividers || ( props.name !== 'core/group' && props.name !== 'core/cover' ) ) {
+			if ( props.name !== 'core/group' && props.name !== 'core/cover' ) {
 				return el( BlockEdit, props );
 			}
 			var cls = props.attributes.className;
 			var set = function ( next ) {
 				props.setAttributes( { className: next } );
 			};
-			var pick = function ( key, label, prefix, list, help ) {
+			var option = function ( key, label, list, help ) {
 				return el( c.SelectControl, {
 					key: key,
 					label: label,
 					help: help,
+					value: chosen( cls, list ),
+					options: list,
+					__nextHasNoMarginBottom: true,
+					onChange: function ( v ) { set( swapClass( cls, list.map( function ( o ) { return o.value; } ).filter( Boolean ), v ) ); },
+				} );
+			};
+			var pick = function ( key, label, prefix, list ) {
+				return el( c.SelectControl, {
+					key: key,
+					label: label,
 					value: current( cls, prefix, list ),
 					options: list,
+					__nextHasNoMarginBottom: true,
 					onChange: function ( v ) { set( swapClass( cls, tokens( prefix, list ), v ? prefix + v : '' ) ); },
 				} );
 			};
 			var top = current( cls, 'v-div-top-', SHAPES );
 			var bottom = current( cls, 'v-div-bottom-', SHAPES );
 			var size = hasClass( cls, 'v-div-sm' ) ? 'v-div-sm' : ( hasClass( cls, 'v-div-lg' ) ? 'v-div-lg' : '' );
+			var layout = [
+				option( 'inner', __( 'Content width', 'voltas-theme' ), INNER, __( 'How wide the text and blocks inside can go.', 'voltas-theme' ) ),
+				option( 'pad', __( 'Space above and below', 'voltas-theme' ), PAD ),
+				props.name === 'core/group' && option( 'minh', __( 'Height', 'voltas-theme' ), MINH ),
+				option( 'shadow', __( 'Shadow', 'voltas-theme' ), SHADOW ),
+			];
+			var shapes = cfg.dividers ? [
+				el( 'h3', { key: 'shapes-h', className: 'v-panel-heading' }, __( 'Shaped edges', 'voltas-theme' ) ),
+				pick( 'top', __( 'Top edge', 'voltas-theme' ), 'v-div-top-', SHAPES ),
+				top && pick( 'topc', __( 'Colour above', 'voltas-theme' ), 'v-div-c-top-', SHAPE_COLORS ),
+				pick( 'bottom', __( 'Bottom edge', 'voltas-theme' ), 'v-div-bottom-', SHAPES ),
+				bottom && pick( 'bottomc', __( 'Colour below', 'voltas-theme' ), 'v-div-c-bottom-', SHAPE_COLORS ),
+				( top || bottom ) && el( c.SelectControl, {
+					key: 'size',
+					label: __( 'Shape height', 'voltas-theme' ),
+					value: size,
+					__nextHasNoMarginBottom: true,
+					options: [
+						{ label: __( 'Small', 'voltas-theme' ), value: 'v-div-sm' },
+						{ label: __( 'Medium', 'voltas-theme' ), value: '' },
+						{ label: __( 'Large', 'voltas-theme' ), value: 'v-div-lg' },
+					],
+					onChange: function ( v ) { set( swapClass( cls, [ 'v-div-sm', 'v-div-lg' ], v ) ); },
+				} ),
+				( top || bottom ) && el( c.ToggleControl, {
+					key: 'flip',
+					label: __( 'Mirror left to right', 'voltas-theme' ),
+					checked: hasClass( cls, 'v-div-flip' ),
+					onChange: function ( on ) { set( setClass( cls, 'v-div-flip', on ) ); },
+				} ),
+				el( 'p', { key: 'shapes-help', className: 'components-base-control__help' }, __( 'Pick the colour of the section next to this one so the shape blends into it.', 'voltas-theme' ) ),
+			] : [];
 			return el(
 				Fragment,
 				null,
@@ -327,34 +403,13 @@
 					null,
 					el(
 						c.PanelBody,
-						{ title: __( 'Section shapes', 'voltas-theme' ), initialOpen: !! ( top || bottom ) },
-						el( 'p', { className: 'components-base-control__help' }, __( 'A shaped edge where this section meets the one above or below. Give the section a background colour first, then pick the colour of its neighbour so they blend.', 'voltas-theme' ) ),
-						pick( 'top', __( 'Top edge', 'voltas-theme' ), 'v-div-top-', SHAPES ),
-						top && pick( 'topc', __( 'Colour of the section above', 'voltas-theme' ), 'v-div-c-top-', SHAPE_COLORS ),
-						pick( 'bottom', __( 'Bottom edge', 'voltas-theme' ), 'v-div-bottom-', SHAPES ),
-						bottom && pick( 'bottomc', __( 'Colour of the section below', 'voltas-theme' ), 'v-div-c-bottom-', SHAPE_COLORS ),
-						( top || bottom ) && el( c.SelectControl, {
-							key: 'size',
-							label: __( 'Height', 'voltas-theme' ),
-							value: size,
-							options: [
-								{ label: __( 'Small', 'voltas-theme' ), value: 'v-div-sm' },
-								{ label: __( 'Medium', 'voltas-theme' ), value: '' },
-								{ label: __( 'Large', 'voltas-theme' ), value: 'v-div-lg' },
-							],
-							onChange: function ( v ) { set( swapClass( cls, [ 'v-div-sm', 'v-div-lg' ], v ) ); },
-						} ),
-						( top || bottom ) && el( c.ToggleControl, {
-							key: 'flip',
-							label: __( 'Mirror left to right', 'voltas-theme' ),
-							checked: hasClass( cls, 'v-div-flip' ),
-							onChange: function ( on ) { set( setClass( cls, 'v-div-flip', on ) ); },
-						} )
+						{ title: __( 'Section', 'voltas-theme' ), initialOpen: false, className: 'v-section-panel' },
+						el( 'div', { className: 'v-panel-stack' }, layout, shapes )
 					)
 				)
 			);
 		};
-	}, 'withVoltaDividers' );
+	}, 'withVoltaSection' );
 
-	wp.hooks.addFilter( 'editor.BlockEdit', 'voltas-theme/dividers', withDividers );
+	wp.hooks.addFilter( 'editor.BlockEdit', 'voltas-theme/section', withSection );
 }( window.wp ) );

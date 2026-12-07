@@ -10,12 +10,12 @@
 			"defaultDuotone": false,
 			"custom": true,
 			"palette": [
-				{ "slug": "primary", "name": "Primary (brand dark)", "color": "#1F3A5F" },
-				{ "slug": "secondary", "name": "Secondary (brand mid)", "color": "#8A9BB0" },
-				{ "slug": "accent", "name": "Accent (dark, use behind light text)", "color": "#4A5A6E" },
-				{ "slug": "surface", "name": "Surface (light sections)", "color": "#F2F0EB" },
-				{ "slug": "base", "name": "Base (page background)", "color": "#FFFFFF" },
-				{ "slug": "contrast", "name": "Contrast (body text)", "color": "#1C232B" }
+				{ "slug": "primary", "name": "Primary", "color": "#1F3A5F" },
+				{ "slug": "secondary", "name": "Secondary", "color": "#8A9BB0" },
+				{ "slug": "accent", "name": "Accent", "color": "#4A5A6E" },
+				{ "slug": "surface", "name": "Surface", "color": "#F2F0EB" },
+				{ "slug": "base", "name": "Background", "color": "#FFFFFF" },
+				{ "slug": "contrast", "name": "Text", "color": "#1C232B" }
 			],
 			"gradients": [
 				{

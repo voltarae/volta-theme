@@ -20,12 +20,12 @@ defined( 'ABSPATH' ) || exit;
  */
 function volta_palette_slugs() {
 	return array(
-		'primary'   => __( 'Primary (brand dark)', 'voltas-theme' ),
-		'secondary' => __( 'Secondary (brand mid)', 'voltas-theme' ),
-		'accent'    => __( 'Accent (dark, behind light text)', 'voltas-theme' ),
-		'surface'   => __( 'Surface (light sections)', 'voltas-theme' ),
-		'base'      => __( 'Base (page background)', 'voltas-theme' ),
-		'contrast'  => __( 'Contrast (body text)', 'voltas-theme' ),
+		'primary'   => __( 'Primary', 'voltas-theme' ),
+		'secondary' => __( 'Secondary', 'voltas-theme' ),
+		'accent'    => __( 'Accent', 'voltas-theme' ),
+		'surface'   => __( 'Surface', 'voltas-theme' ),
+		'base'      => __( 'Background', 'voltas-theme' ),
+		'contrast'  => __( 'Text', 'voltas-theme' ),
 	);
 }
 
@@ -184,4 +184,32 @@ function volta_palette_warnings( $c ) {
 		}
 	}
 	return $out;
+}
+
+/**
+ * A colour scheme to pick: a small picture of a page in those colours, with its name.
+ * Used by the setup wizard and the child theme maker.
+ *
+ * @param string               $value  Radio value.
+ * @param string               $label  Name.
+ * @param array<string,string> $c      Palette.
+ * @param string               $chosen The chosen value.
+ */
+function volta_scheme_tile( $value, $label, $c, $chosen ) {
+	$c  = array_merge( array_fill_keys( array_keys( volta_palette_slugs() ), '#FFFFFF' ), (array) $c );
+	$id = 'vw-scheme-' . sanitize_html_class( $value );
+	?>
+	<div class="vw-tile">
+		<input type="radio" class="vw-tile__input" name="scheme" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $value, $chosen ); ?>>
+		<label for="<?php echo esc_attr( $id ); ?>" class="vw-tile__label">
+			<span class="vw-mini" aria-hidden="true" style="<?php echo esc_attr( sprintf( '--p:%s;--s:%s;--a:%s;--su:%s;--b:%s;--c:%s', $c['primary'], $c['secondary'], $c['accent'], $c['surface'], $c['base'], $c['contrast'] ) ); ?>">
+				<span class="vw-mini__bar"></span>
+				<span class="vw-mini__hero"><span class="vw-mini__h"></span><span class="vw-mini__btn"></span></span>
+				<span class="vw-mini__body"><span></span><span></span><span></span></span>
+				<span class="vw-mini__foot"></span>
+			</span>
+			<span class="vw-tile__name"><?php echo esc_html( $label ); ?></span>
+		</label>
+	</div>
+	<?php
 }

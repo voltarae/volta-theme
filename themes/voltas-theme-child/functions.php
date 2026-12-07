@@ -1,6 +1,6 @@
 <?php
 /**
- * Volta's Theme Child: a starting point for your own site.
+ * Starla's Snack Shack: the example child theme for Volta's Theme.
  *
  * Everything here is optional. Each block changes one thing with a filter from Volta's Theme,
  * so you never copy the parent's files and its updates keep working. Most site owners never
@@ -18,10 +18,10 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'volta_business_defaults',
 	function ( $defaults ) {
-		// $defaults['phone']         = '303-555-0100';
+		// $defaults['phone']         = '555-0100';
 		// $defaults['email']         = 'hello@example.com';
-		// $defaults['address_line1'] = '12 Main Street';
-		// $defaults['address_line2'] = 'Denver, CO 80202';
+		// $defaults['address_line1'] = 'Dock 3, Orbit Lane';
+		// $defaults['address_line2'] = 'Moon Base One';
 		// $defaults['copyright_text'] = '&copy; {year} {name}. All rights reserved.';
 		return $defaults;
 	}
@@ -48,6 +48,8 @@ add_filter(
 	'volta_layout_defaults',
 	function ( $defaults ) {
 		$defaults['header_layout'] = 'inline';
+		$defaults['button_shape']  = 'square'; // square | rounded | pill.
+		$defaults['button_case']   = 'normal'; // Buttons in sentence case, not capitals.
 		// $defaults['sticky_header'] = true;
 		// $defaults['show_credit']   = false; // "Website by Volta Rae" in the footer.
 		return $defaults;

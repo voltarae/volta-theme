@@ -1,0 +1,37 @@
+# Publishes the demo site (demo/, Starla's Snack Shack) to GitHub Pages:
+# https://voltarae.github.io/volta-theme/
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# The demo is a static copy of a real WordPress running the theme. To refresh it after a theme
+# change, rebuild it (tools/demo/README.md) and push; this runs on every push that changes demo/.
+name: Demo site
+
+on:
+  push:
+    branches: [main]
+    paths: ['demo/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo
+      - id: deployment
+        uses: actions/deploy-pages@v4

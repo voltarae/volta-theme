@@ -58,7 +58,7 @@ final class Volta_Child_Generator {
 			</p></div>
 		<?php endif; ?>
 
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="volta-card">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="volta-card vw-form">
 			<input type="hidden" name="action" value="volta_generate_child">
 			<?php wp_nonce_field( 'volta_generate_child' ); ?>
 			<h2><?php esc_html_e( 'Theme', 'voltas-theme' ); ?></h2>
@@ -85,40 +85,37 @@ final class Volta_Child_Generator {
 					<td><label><input type="checkbox" name="builder_cleanup" value="1"> <?php esc_html_e( 'Moving off a page builder: hide its leftover shortcodes and list pages that still need rebuilding', 'voltas-theme' ); ?></label></td></tr>
 			</table>
 
-			<fieldset class="volta-schemes">
+			<fieldset class="vw-section">
 				<legend><h2><?php esc_html_e( 'Colours', 'voltas-theme' ); ?></h2></legend>
-				<p><?php esc_html_e( 'Start from a ready-made scheme, then change any colour. They are written into the new theme\'s theme.json.', 'voltas-theme' ); ?></p>
-				<?php foreach ( volta_color_schemes() as $key => $scheme ) : ?>
-					<label class="volta-scheme">
-						<input type="radio" name="scheme" value="<?php echo esc_attr( $key ); ?>" <?php checked( 'navy', $key ); ?>>
-						<span class="volta-scheme__name"><?php echo esc_html( $scheme['name'] ); ?></span>
-						<span class="volta-swatches" aria-hidden="true">
-							<?php foreach ( $scheme['colors'] as $hex ) : ?>
-								<span style="background:<?php echo esc_attr( $hex ); ?>"></span>
-							<?php endforeach; ?>
-						</span>
-					</label>
-				<?php endforeach; ?>
-				<label class="volta-scheme">
-					<input type="radio" name="scheme" value="custom">
-					<span class="volta-scheme__name"><?php esc_html_e( 'My own colours', 'voltas-theme' ); ?></span>
-				</label>
-				<div class="volta-gen-grid volta-custom-colors">
-					<?php foreach ( self::palette_fields() as $slug => $field ) : ?>
-						<div>
-							<label for="vs-c-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $field[0] ); ?></label>
-							<input type="color" id="vs-c-<?php echo esc_attr( $slug ); ?>" name="color[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( $field[1] ) ); ?>">
-						</div>
-					<?php endforeach; ?>
+				<p class="vw-help"><?php esc_html_e( 'Written into the new theme\'s theme.json. Fine-tune any colour below.', 'voltas-theme' ); ?></p>
+				<div class="vw-tiles">
+					<?php
+					foreach ( volta_color_schemes() as $key => $scheme ) {
+						volta_scheme_tile( $key, $scheme['name'], $scheme['colors'], 'navy' );
+					}
+					volta_scheme_tile( 'custom', __( 'Custom', 'voltas-theme' ), wp_list_pluck( self::palette_fields(), 1 ), 'navy' );
+					?>
 				</div>
+				<details class="vw-details">
+					<summary><?php esc_html_e( 'Fine-tune each colour', 'voltas-theme' ); ?></summary>
+					<div class="volta-custom-colors vw-colors">
+						<?php foreach ( self::palette_fields() as $slug => $field ) : ?>
+							<div class="vw-color">
+								<input type="color" id="vs-c-<?php echo esc_attr( $slug ); ?>" name="color[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( $field[1] ) ); ?>">
+								<label for="vs-c-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $field[0] ); ?></label>
+							</div>
+						<?php endforeach; ?>
+					</div>
+					<p class="vw-help"><?php esc_html_e( 'Changing a colour switches to Custom. Keep primary and accent dark, background and surface light.', 'voltas-theme' ); ?></p>
+				</details>
 			</fieldset>
 
 			<h2><?php esc_html_e( 'Who looks after the site', 'voltas-theme' ); ?></h2>
 			<p><?php esc_html_e( 'Shown on the site\'s Dashboard in a "Help with your site" box. Leave blank to hide it.', 'voltas-theme' ); ?></p>
 			<table class="form-table" role="presentation">
-				<tr><th><label for="vg-sname"><?php esc_html_e( 'Name or company', 'voltas-theme' ); ?></label></th><td><input id="vg-sname" name="support_name" class="regular-text" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>"></td></tr>
-				<tr><th><label for="vg-semail"><?php esc_html_e( 'Email', 'voltas-theme' ); ?></label></th><td><input id="vg-semail" name="support_email" type="email" class="regular-text" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>"></td></tr>
-				<tr><th><label for="vg-surl"><?php esc_html_e( 'Website', 'voltas-theme' ); ?></label></th><td><input id="vg-surl" name="support_url" type="url" class="regular-text"></td></tr>
+				<tr><th><label for="vg-sname"><?php esc_html_e( 'Name or company', 'voltas-theme' ); ?></label></th><td><input id="vg-sname" name="support_name" class="regular-text" value="<?php echo esc_attr( volta_author()['name'] ); ?>"></td></tr>
+				<tr><th><label for="vg-semail"><?php esc_html_e( 'Email', 'voltas-theme' ); ?></label></th><td><input id="vg-semail" name="support_email" type="email" class="regular-text" value="<?php echo esc_attr( volta_author()['email'] ); ?>"></td></tr>
+				<tr><th><label for="vg-surl"><?php esc_html_e( 'Website', 'voltas-theme' ); ?></label></th><td><input id="vg-surl" name="support_url" type="url" class="regular-text" value="<?php echo esc_attr( volta_author()['url'] ); ?>"></td></tr>
 			</table>
 
 			<h2><?php esc_html_e( 'Contact details (shown in the top bar and footer)', 'voltas-theme' ); ?></h2>
@@ -130,9 +127,9 @@ final class Volta_Child_Generator {
 				<tr><th><label for="vg-city"><?php esc_html_e( 'Short location for the top bar', 'voltas-theme' ); ?></label></th><td><input id="vg-city" name="topbar_city" class="regular-text"></td></tr>
 			</table>
 
-			<p>
-				<button class="button button-primary" name="mode" value="install"><?php esc_html_e( 'Create on this site', 'voltas-theme' ); ?></button>
-				<button class="button" name="mode" value="zip"><?php esc_html_e( 'Download as zip', 'voltas-theme' ); ?></button>
+			<p class="vw-actions">
+				<button class="vw-button vw-button--primary" name="mode" value="install"><?php esc_html_e( 'Create on this site', 'voltas-theme' ); ?></button>
+				<button class="vw-button" name="mode" value="zip"><?php esc_html_e( 'Download as zip', 'voltas-theme' ); ?></button>
 			</p>
 		</form>
 		<?php

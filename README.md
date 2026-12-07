@@ -3,9 +3,11 @@
 An accessible-first, lightweight WordPress theme by **[Volta Rae](https://voltarae.com/)**, with a
 setup wizard, so a new site goes from fresh install to finished pages in a few minutes.
 Free to use under the GPL. If you'd like a site built on it, or help with yours,
-[get in touch with Volta](https://voltarae.com/).
+get in touch with Volta at [info@voltarae.com](mailto:info@voltarae.com).
 
-![A site made with the setup wizard and the starter child theme](docs/screenshots/home.png)
+**[See the demo site](https://voltarae.github.io/volta-theme/)**: Starla's Snack Shack, the example child theme.
+
+![Starla's Snack Shack, the example site made with Volta's Theme](docs/screenshots/home.png)
 
 ## Install
 
@@ -23,8 +25,9 @@ Most people never touch a file: everything below is a setting.
 - **Setup wizard** (Appearance → Volta's Theme → Set up), six short steps that can each be
   skipped or redone:
   1. Site name, tagline and time zone.
-  2. Logo, one of six colour schemes (every one checked for readable contrast) or your own
-     colours, with a warning if a pair is hard to read, and the header layout.
+  2. Logo, one of six colour schemes shown as little page previews (every one checked for
+     readable contrast) or your own colours, with a warning if a pair is hard to read, the
+     header layout and the button shape.
   3. Contact details for the top bar and footer.
   4. Starter pages built from the theme's sections (Home, About, Services, Contact, News,
      Accessibility), with the main and footer menus and the front page set.
@@ -38,6 +41,12 @@ Most people never touch a file: everything below is a setting.
 - **Section shapes**: waves, layered waves, curves, arches, slants, arrows and zigzags on the
   top or bottom edge of any Group or Cover block, in any palette colour, three heights,
   mirrored if you like. Pure CSS: no images, no scripts, nothing for screen readers to trip on.
+- **Section panel** on every Group and Cover block (Avada calls these containers): content
+  width (narrow, normal, wide, edge to edge), space above and below, height (half or full
+  screen, content centred; Group only, Cover has its own), a soft or lifted shadow, and the
+  shaped edges above.
+- **Site style** (Appearance → Customize → Site style): site width, content width, wide or
+  boxed layout, button shape (square, rounded, pill) and capitals or normal case on buttons.
 - **Page templates**: *Full width, no title*, *Full width, with title* (sections with a
   background run edge to edge, text stays a readable width) and *Blank canvas* (no header or
   footer, for landing pages). All three work on posts too.
@@ -45,7 +54,10 @@ Most people never touch a file: everything below is a setting.
   working if the theme is ever switched off: every setting is saved as a class name.
 - **Design tools in the editor**
   - **Slider** block: images, covers or whole sections, 1–4 per view.
-  - **Lightbox**: "Enlarge images on click" on any Image or Gallery.
+  - **Lightbox**: "Enlarge images on click" on any Image or Gallery. Each picture becomes a
+    button named from its short **Media Library title** ("Enlarge: Cosmo Cookie"), never from
+    its alt text, which stays the long description of the picture. The viewer is a native
+    dialog: keyboard, swipe, Home/End, a counter, a loading state, and focus back where you were.
   - **Responsive panel** on layout blocks: hide on phones, tablets or desktops; stack columns
     on tablets; reverse the order when stacked.
   - **Section styles** for Group and Columns: plain, light, dark, brand colour.
@@ -70,6 +82,33 @@ Most people never touch a file: everything below is a setting.
 | Branded log-in page | Dashboard with "Help with your site" |
 |---|---|
 | ![Log-in page in the site's colours](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+## Coming from Avada
+
+Avada does everything through its own builder and a 1,000-option panel. Volta's Theme gets the
+same everyday results from WordPress's own block editor plus a few small, accessible extras, so
+pages stay light (the demo's home page is about 14 KB of HTML and 19 KB of CSS and script,
+compressed) and keep their content if the theme is ever switched off.
+
+| Avada | Volta's Theme |
+|---|---|
+| Site width, content width | Customize → Site style: site width and content width in pixels |
+| Wide or boxed layout | Customize → Site style: wide or boxed |
+| Container padding, width, min height, centring | Section panel: space above and below, content width, height (content centred) |
+| Container background colour, gradient, image, video, parallax | Group and Cover blocks (colour, gradient, image, video, fixed background) |
+| Section separators | Shaped edges: wave, layered waves, curve, arch, slant, arrow, zigzag; any palette colour, three heights, mirrored |
+| Box shadow on containers | Section panel: soft or lifted shadow |
+| Hide on mobile / tablet / desktop | Responsive panel: hide per device, stack columns on tablets, reverse order |
+| Global colour palette | Six palette colours in theme.json, six ready-made schemes in the setup, contrast checked |
+| Button styles | Button shape (square, rounded, pill), capitals or not; fill or outline per button |
+| Typography, Google Fonts | Fonts in theme.json, loaded from the theme itself (no Google requests); Appearance → Fonts uploads more |
+| Header layouts, sticky header, top bar | Logo centred or left, sticky header, contact top bar |
+| Page title bar, breadcrumbs | *Full width, with title* template; breadcrumbs from Yoast, Rank Math, SEOPress or AIOSEO |
+| Avada Slider / Revolution Slider | Slider block (accessible carousel, no autoplay unless asked, pause button) |
+| Lightbox | Accessible lightbox on any Image or Gallery |
+| Avada Forms | Your form plugin, styled to match (six supported) |
+| Footer widgets, copyright | Contact column, copyright line with {year} and {name}, footer menu |
+| Not in Volta's Theme | Mega menus, portfolio post types, WooCommerce styling, a drag-and-drop builder. Use the block editor and a plugin if a site truly needs one. |
 
 ## Accessibility
 
@@ -139,11 +178,16 @@ repositories.
 
 ## Child themes
 
-### The starter child theme
+### The example child theme: Starla's Snack Shack
 
-`themes/voltas-theme-child/` is a finished child theme with a deep teal colour scheme and the
-logo on the left. Every release builds `voltas-theme-child.zip`. It never updates itself
-(`Update URI: false`), so changes made to it are safe.
+`themes/voltas-theme-child/` is **Starla's Snack Shack**, a finished child theme for a pretend
+space-age snack bar run by Starla, the pixel-art star bot from
+[Starmatic](https://github.com/voltarae/starmatic): Starla teal, cookie gold and moon cream,
+Bebas Neue headings (loaded from the theme), square buttons with an 8-bit shadow, and the logo on
+the left. It's what the [demo site](https://voltarae.github.io/volta-theme/) runs. Every release
+builds `voltas-theme-child.zip`. Rename it and change its colours to start your own, or make a
+fresh one with the generator below. It never updates itself (`Update URI: false`), so changes
+made to it are safe. The demo is rebuilt with `tools/demo/` (see its README).
 
 ### How the child theme generator works
 
@@ -178,8 +222,8 @@ A child theme is usually three files:
 
 ### Palette slugs
 
-`primary` (brand dark) · `secondary` (brand mid) · `accent` (dark, behind light text) ·
-`surface` (light sections) · `base` (page background) · `contrast` (body text).
+`primary` (brand, dark) · `secondary` (brand, mid) · `accent` (dark, behind light text) ·
+`surface` (light sections) · `base` (background) · `contrast` (text).
 Patterns, block styles, header and footer all use these, so recolouring a site is a
 `theme.json` change.
 

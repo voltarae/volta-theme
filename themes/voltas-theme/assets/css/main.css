@@ -443,3 +443,27 @@ a:hover { color: var(--v-accent); }
 	body { color: #000; }
 	a { color: #000; }
 }
+
+/* ---------------------------------------------------------------
+   Boxed layout (Customize > Site style): the site sits in a box
+---------------------------------------------------------------- */
+body.v-boxed { background: var(--v-surface); }
+body.v-boxed .v-topbar,
+body.v-boxed .v-header,
+body.v-boxed .v-main,
+body.v-boxed .v-footer {
+	max-width: calc(var(--v-wide) + 2 * var(--v-gutter));
+	margin-left: auto;
+	margin-right: auto;
+}
+body.v-boxed .v-main { background: var(--v-base); }
+body.v-boxed .v-topbar { margin-top: clamp(0px, 2vw, 24px); }
+body.v-boxed .v-footer { margin-bottom: clamp(0px, 2vw, 24px); }
+@media (min-width: 1024px) {
+	body.v-boxed .v-topbar, body.v-boxed .v-header, body.v-boxed .v-main, body.v-boxed .v-footer { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+}
+
+/* A block with its own text colour (a dark section with light text, say) passes it to its headings. */
+.has-text-color :is(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}

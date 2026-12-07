@@ -320,8 +320,8 @@ final class Volta_Branding {
 					<input type="hidden" name="login_logo" value="<?php echo esc_attr( (string) $logo ); ?>" class="volta-media__id">
 					<img src="<?php echo esc_url( (string) $src ); ?>" alt="" class="volta-media__preview" <?php echo $src ? '' : 'hidden'; ?>>
 					<p>
-						<button type="button" class="button volta-media__pick"><?php esc_html_e( 'Choose a logo for the log-in page', 'voltas-theme' ); ?></button>
-						<button type="button" class="button-link volta-media__clear" <?php echo $logo ? '' : 'hidden'; ?>><?php esc_html_e( 'Use the Site Logo instead', 'voltas-theme' ); ?></button>
+						<button type="button" class="vw-button volta-media__pick"><?php esc_html_e( 'Choose a logo for the log-in page', 'voltas-theme' ); ?></button>
+						<button type="button" class="vw-skip volta-media__clear" <?php echo $logo ? '' : 'hidden'; ?>><?php esc_html_e( 'Use the Site Logo instead', 'voltas-theme' ); ?></button>
 					</p>
 					<p class="description"><?php esc_html_e( 'Leave it empty to use the Site Logo. With no logo at all, the site\'s name is shown.', 'voltas-theme' ); ?></p>
 				</td></tr>
@@ -374,13 +374,13 @@ final class Volta_Branding {
 			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Branding is turned off by this site\'s child theme, so these settings are saved but not used.', 'voltas-theme' ) . '</p></div>';
 		}
 		?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="volta-card">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="volta-card vw-form">
 			<input type="hidden" name="action" value="volta_save_branding">
 			<?php wp_nonce_field( 'volta_save_branding' ); ?>
 			<p><?php esc_html_e( 'Put the site\'s own name and look on the log-in page and the Dashboard, and say who to ask for help.', 'voltas-theme' ); ?>
 				<a href="<?php echo esc_url( wp_login_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See the log-in page', 'voltas-theme' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'voltas-theme' ); ?></span></a></p>
 			<?php self::fields(); ?>
-			<p><button class="button button-primary"><?php esc_html_e( 'Save branding', 'voltas-theme' ); ?></button></p>
+			<p class="vw-actions"><button class="vw-button vw-button--primary"><?php esc_html_e( 'Save branding', 'voltas-theme' ); ?></button></p>
 		</form>
 		<?php
 	}

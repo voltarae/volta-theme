@@ -1,0 +1,106 @@
+/* Slider block. Loaded only on pages that use it. */
+.v-slider {
+	--v-per-view: 1;
+	--v-slide-gap: 1.25rem;
+	position: relative;
+}
+.v-slider__track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: calc((100% - (var(--v-pv) - 1) * var(--v-slide-gap)) / var(--v-pv));
+	--v-pv: var(--v-per-view);
+	gap: var(--v-slide-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	-webkit-overflow-scrolling: touch;
+	padding-bottom: 0.5rem;
+}
+@media (max-width: 1023px) { .v-slider__track { --v-pv: min(var(--v-per-view), 2); } }
+@media (max-width: 599px) { .v-slider__track { --v-pv: 1; } }
+.v-slider__track > .v-slide { scroll-snap-align: start; min-width: 0; margin: 0 !important; }
+.v-slide > :first-child { margin-top: 0; }
+.v-slide > :last-child { margin-bottom: 0; }
+.v-slide .wp-block-cover,
+.v-slide .wp-block-image,
+.v-slide .wp-block-image img { width: 100%; }
+
+/* Enhanced: hide the scrollbar once buttons take over (swipe still works). */
+.v-slider.is-ready .v-slider__track { scrollbar-width: none; }
+.v-slider.is-ready .v-slider__track::-webkit-scrollbar { display: none; }
+
+.v-slider__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.5rem;
+	margin-bottom: 0.75rem;
+}
+.v-slider__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: var(--v-base, #fff);
+	color: var(--v-primary, #1f3a5f);
+	cursor: pointer;
+}
+.v-slider__btn svg { width: 24px; height: 24px; fill: currentColor; }
+.v-slider__btn:hover { background: var(--v-primary, #1f3a5f); color: var(--v-base, #fff); }
+.v-slider__dots { display: flex; flex-wrap: wrap; gap: 0; margin-left: auto; }
+.v-slider__dot {
+	position: relative;
+	width: 32px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+.v-slider__dot::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border: 2px solid var(--v-primary, #1f3a5f);
+	border-radius: 50%;
+	background: transparent;
+}
+.v-slider__dot[aria-current="true"]::before { background: var(--v-primary, #1f3a5f); }
+.v-slider__dot[hidden] { display: none; }
+
+/* Dark backgrounds */
+.v-slider.has-background .v-slider__btn,
+.is-style-section-dark .v-slider__btn,
+.is-style-section-brand .v-slider__btn { background: transparent; color: inherit; }
+.v-slider.has-background .v-slider__dot::before,
+.is-style-section-dark .v-slider__dot::before,
+.is-style-section-brand .v-slider__dot::before { border-color: currentColor; }
+.v-slider.has-background .v-slider__dot[aria-current="true"]::before,
+.is-style-section-dark .v-slider__dot[aria-current="true"]::before,
+.is-style-section-brand .v-slider__dot[aria-current="true"]::before { background: currentColor; }
+
+/* Editor */
+.v-slider.is-editing .v-slider__track { overflow-x: auto; scroll-snap-type: none; }
+.v-slider.is-editing .v-slider__track > .block-list-appender { align-self: center; }
+.v-slider__notice { margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; background: #fcf9e8; border-left: 4px solid #dba617; color: #1e1e1e; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.v-slider__track { scroll-behavior: auto; }
+}
+
+/* Full-width sliders: covers and images fill the slide; controls keep off the screen edge. */
+.v-slide > .wp-block-cover,
+.v-slide > .wp-block-image,
+.v-slide > .wp-block-group.alignfull { max-width: none !important; width: 100%; margin-left: 0 !important; margin-right: 0 !important; }
+.v-slider.alignfull .v-slider__controls,
+.v-slider.alignwide .v-slider__controls { padding-left: var(--v-gutter, 1rem); padding-right: var(--v-gutter, 1rem); }

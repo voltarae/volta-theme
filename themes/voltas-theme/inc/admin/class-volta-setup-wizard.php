@@ -186,53 +186,80 @@ final class Volta_Setup_Wizard {
 				}
 			}
 		}
-		$keys = array_keys( $steps );
-		$num  = array_search( $step, $keys, true ) + 1;
+		$keys    = array_keys( $steps );
+		$num     = array_search( $step, $keys, true ) + 1;
+		$total   = count( $steps ) - 1;
+		$palette = array_merge(
+			array(
+				'primary' => '#1F3A5F',
+				'surface' => '#F2F0EB',
+				'base'    => '#FFFFFF',
+			),
+			volta_current_palette()
+		);
+		$logo    = (int) get_theme_mod( 'custom_logo' );
+		$style   = sprintf( '--vw-accent:%s;--vw-accent-text:%s;--vw-soft:%s', $palette['primary'], $palette['base'], $palette['surface'] );
 		?>
-		<div class="volta-setup">
-			<ol class="volta-setup__steps">
-				<?php foreach ( $steps as $key => $label ) : ?>
-					<?php
-					$class = $key === $step ? 'is-current' : ( in_array( $key, $state['done'], true ) ? 'is-done' : '' );
-					?>
-					<li class="<?php echo esc_attr( $class ); ?>">
-						<a href="<?php echo esc_url( self::url( $key ) ); ?>" <?php echo $key === $step ? 'aria-current="step"' : ''; ?>>
-							<?php echo esc_html( $label ); ?>
-							<?php if ( 'is-done' === $class ) : ?>
-								<span class="screen-reader-text"><?php esc_html_e( '(done)', 'voltas-theme' ); ?></span>
-							<?php endif; ?>
-						</a>
-					</li>
-				<?php endforeach; ?>
-			</ol>
-
-			<?php self::messages(); ?>
-
-			<?php if ( 'done' === $step ) : ?>
-				<div class="volta-card">
-					<?php self::render_done(); ?>
+		<div class="vw" style="<?php echo esc_attr( $style ); ?>">
+			<div class="vw-hero">
+				<div class="vw-hero__brand">
+					<?php if ( $logo ) : ?>
+						<?php echo wp_get_attachment_image( $logo, 'medium', false, array( 'class' => 'vw-hero__logo', 'alt' => '' ) ); ?>
+					<?php endif; ?>
+					<p class="vw-hero__site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
 				</div>
-			<?php else : ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="volta-card">
-					<input type="hidden" name="action" value="volta_setup">
-					<input type="hidden" name="step" value="<?php echo esc_attr( $step ); ?>">
-					<?php wp_nonce_field( 'volta_setup_' . $step ); ?>
-					<h2>
-						<?php
-						/* translators: 1: step number, 2: number of steps, 3: step name. */
-						printf( esc_html__( 'Step %1$d of %2$d: %3$s', 'voltas-theme' ), (int) $num, count( $steps ) - 1, esc_html( $steps[ $step ] ) );
-						?>
-					</h2>
-					<?php call_user_func( array( __CLASS__, 'render_' . $step ) ); ?>
-					<p class="volta-setup__actions">
-						<button class="button button-primary button-hero" name="go" value="save"><?php esc_html_e( 'Save and continue', 'voltas-theme' ); ?></button>
-						<?php if ( self::prev( $step ) ) : ?>
-							<a class="button button-hero" href="<?php echo esc_url( self::url( self::prev( $step ) ) ); ?>"><?php esc_html_e( 'Back', 'voltas-theme' ); ?></a>
-						<?php endif; ?>
-						<a class="button-link" href="<?php echo esc_url( self::url( self::next( $step ) ) ); ?>"><?php esc_html_e( 'Skip this step', 'voltas-theme' ); ?></a>
-					</p>
-				</form>
-			<?php endif; ?>
+				<p class="vw-hero__title"><?php esc_html_e( 'Set up your site', 'voltas-theme' ); ?></p>
+				<?php if ( 'done' !== $step ) : ?>
+					<div class="vw-progress" role="progressbar" aria-label="<?php esc_attr_e( 'Setup progress', 'voltas-theme' ); ?>" aria-valuemin="0" aria-valuemax="<?php echo (int) $total; ?>" aria-valuenow="<?php echo (int) $num - 1; ?>" aria-valuetext="<?php echo esc_attr( sprintf( /* translators: 1: step number, 2: number of steps. */ __( 'Step %1$d of %2$d', 'voltas-theme' ), $num, $total ) ); ?>"><span style="width:<?php echo esc_attr( (string) round( ( $num - 1 ) / $total * 100 ) ); ?>%"></span></div>
+				<?php endif; ?>
+			</div>
+			<div class="vw-body">
+				<nav class="vw-nav" aria-label="<?php esc_attr_e( 'Setup steps', 'voltas-theme' ); ?>">
+					<ol class="vw-steps">
+						<?php foreach ( $steps as $key => $label ) : ?>
+							<?php $class = $key === $step ? 'is-current' : ( in_array( $key, $state['done'], true ) ? 'is-done' : '' ); ?>
+							<li class="<?php echo esc_attr( $class ); ?>">
+								<a href="<?php echo esc_url( self::url( $key ) ); ?>" <?php echo $key === $step ? 'aria-current="step"' : ''; ?>>
+									<span class="vw-steps__num" aria-hidden="true"></span>
+									<span><?php echo esc_html( $label ); ?></span>
+									<?php if ( 'is-done' === $class ) : ?>
+										<span class="screen-reader-text"><?php esc_html_e( '(done)', 'voltas-theme' ); ?></span>
+									<?php endif; ?>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+				</nav>
+				<div class="vw-main">
+					<?php self::messages(); ?>
+					<?php if ( 'done' === $step ) : ?>
+						<div class="vw-card">
+							<?php self::render_done(); ?>
+						</div>
+					<?php else : ?>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="vw-card">
+							<input type="hidden" name="action" value="volta_setup">
+							<input type="hidden" name="step" value="<?php echo esc_attr( $step ); ?>">
+							<?php wp_nonce_field( 'volta_setup_' . $step ); ?>
+							<p class="vw-eyebrow">
+								<?php
+								/* translators: 1: step number, 2: number of steps. */
+								printf( esc_html__( 'Step %1$d of %2$d', 'voltas-theme' ), (int) $num, (int) $total );
+								?>
+							</p>
+							<h2 class="vw-title"><?php echo esc_html( $steps[ $step ] ); ?></h2>
+							<?php call_user_func( array( __CLASS__, 'render_' . $step ) ); ?>
+							<div class="vw-actions">
+								<button class="vw-button vw-button--primary" name="go" value="save"><?php esc_html_e( 'Save and continue', 'voltas-theme' ); ?></button>
+								<?php if ( self::prev( $step ) ) : ?>
+									<a class="vw-button" href="<?php echo esc_url( self::url( self::prev( $step ) ) ); ?>"><?php esc_html_e( 'Back', 'voltas-theme' ); ?></a>
+								<?php endif; ?>
+								<a class="vw-skip" href="<?php echo esc_url( self::url( self::next( $step ) ) ); ?>"><?php esc_html_e( 'Skip this step', 'voltas-theme' ); ?></a>
+							</div>
+						</form>
+					<?php endif; ?>
+				</div>
+			</div>
 		</div>
 		<?php
 	}
@@ -260,7 +287,7 @@ final class Volta_Setup_Wizard {
 		$zone = $tz ? $tz : ( $gmt ? 'UTC' . ( $gmt > 0 ? '+' : '' ) . $gmt : 'UTC' );
 		$tag  = (string) get_option( 'blogdescription' );
 		?>
-		<p><?php esc_html_e( 'The basics people see in search results and browser tabs.', 'voltas-theme' ); ?></p>
+		<p class="vw-lead"><?php esc_html_e( 'What people see in search results and browser tabs.', 'voltas-theme' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr><th scope="row"><label for="vs-title"><?php esc_html_e( 'Site name', 'voltas-theme' ); ?></label></th>
 				<td><input id="vs-title" name="blogname" class="regular-text" required value="<?php echo esc_attr( get_option( 'blogname' ) ); ?>"><p class="description"><?php esc_html_e( 'Your business or project name.', 'voltas-theme' ); ?></p></td></tr>
@@ -300,68 +327,79 @@ final class Volta_Setup_Wizard {
 			$chosen = 'custom';
 		}
 		?>
-		<h3><?php esc_html_e( 'Logo', 'voltas-theme' ); ?></h3>
-		<div class="volta-media">
-			<input type="hidden" name="custom_logo" value="<?php echo esc_attr( (string) $logo ); ?>" class="volta-media__id">
-			<img src="<?php echo esc_url( (string) $src ); ?>" alt="" class="volta-media__preview" <?php echo $src ? '' : 'hidden'; ?>>
-			<p>
-				<button type="button" class="button volta-media__pick"><?php esc_html_e( 'Choose or upload a logo', 'voltas-theme' ); ?></button>
-				<button type="button" class="button-link volta-media__clear" <?php echo $logo ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove the logo', 'voltas-theme' ); ?></button>
-			</p>
-			<p class="description"><?php esc_html_e( 'A PNG or SVG with a see-through background works best, at least 300 pixels wide. With no logo, the site name is shown as text.', 'voltas-theme' ); ?></p>
-		</div>
+		<section class="vw-section">
+			<h3><?php esc_html_e( 'Logo', 'voltas-theme' ); ?></h3>
+			<div class="volta-media vw-logo">
+				<input type="hidden" name="custom_logo" value="<?php echo esc_attr( (string) $logo ); ?>" class="volta-media__id">
+				<img src="<?php echo esc_url( (string) $src ); ?>" alt="" class="volta-media__preview" <?php echo $src ? '' : 'hidden'; ?>>
+				<div>
+					<button type="button" class="vw-button volta-media__pick"><?php esc_html_e( 'Choose a logo', 'voltas-theme' ); ?></button>
+					<button type="button" class="vw-skip volta-media__clear" <?php echo $logo ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'voltas-theme' ); ?></button>
+					<p class="vw-help"><?php esc_html_e( 'PNG or SVG, see-through background, 300px wide or more. No logo? Your site name is shown instead.', 'voltas-theme' ); ?></p>
+				</div>
+			</div>
+		</section>
 
-		<fieldset class="volta-schemes">
+		<fieldset class="vw-section">
 			<legend><h3><?php esc_html_e( 'Colours', 'voltas-theme' ); ?></h3></legend>
-			<p><?php esc_html_e( 'Every ready-made scheme is checked for readable contrast. You can fine-tune any colour later.', 'voltas-theme' ); ?></p>
-			<label class="volta-scheme">
-				<input type="radio" name="scheme" value="theme" <?php checked( 'theme', $chosen ); ?>>
-				<span class="volta-scheme__name"><?php esc_html_e( 'The theme\'s own colours', 'voltas-theme' ); ?></span>
-				<?php self::swatches( volta_file_palette() ); ?>
-			</label>
-			<?php foreach ( volta_color_schemes() as $key => $scheme ) : ?>
-				<label class="volta-scheme">
-					<input type="radio" name="scheme" value="<?php echo esc_attr( $key ); ?>" <?php checked( $key, $chosen ); ?>>
-					<span class="volta-scheme__name"><?php echo esc_html( $scheme['name'] ); ?></span>
-					<?php self::swatches( $scheme['colors'] ); ?>
-				</label>
-			<?php endforeach; ?>
-			<label class="volta-scheme">
-				<input type="radio" name="scheme" value="custom" <?php checked( 'custom', $chosen ); ?>>
-				<span class="volta-scheme__name"><?php esc_html_e( 'My own colours', 'voltas-theme' ); ?></span>
-			</label>
-			<div class="volta-gen-grid volta-custom-colors">
-				<?php foreach ( volta_palette_slugs() as $slug => $name ) : ?>
-					<div>
-						<label for="vs-c-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $name ); ?></label>
-						<input type="color" id="vs-c-<?php echo esc_attr( $slug ); ?>" name="color[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( isset( $current[ $slug ] ) ? $current[ $slug ] : '#ffffff' ) ); ?>">
+			<div class="vw-tiles">
+				<?php
+				volta_scheme_tile( 'theme', is_child_theme() ? wp_get_theme()->get( 'Name' ) : __( 'Default', 'voltas-theme' ), volta_file_palette(), $chosen );
+				foreach ( volta_color_schemes() as $key => $scheme ) {
+					volta_scheme_tile( $key, $scheme['name'], $scheme['colors'], $chosen );
+				}
+				volta_scheme_tile( 'custom', __( 'Custom', 'voltas-theme' ), $current, $chosen );
+				?>
+			</div>
+			<details class="vw-details" <?php echo 'custom' === $chosen ? 'open' : ''; ?>>
+				<summary><?php esc_html_e( 'Fine-tune each colour', 'voltas-theme' ); ?></summary>
+				<div class="volta-custom-colors vw-colors">
+					<?php foreach ( volta_palette_slugs() as $slug => $name ) : ?>
+						<div class="vw-color">
+							<input type="color" id="vs-c-<?php echo esc_attr( $slug ); ?>" name="color[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( isset( $current[ $slug ] ) ? $current[ $slug ] : '#ffffff' ) ); ?>">
+							<label for="vs-c-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $name ); ?></label>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<p class="vw-help"><?php esc_html_e( 'Changing a colour switches to Custom. Keep primary and accent dark, background and surface light.', 'voltas-theme' ); ?></p>
+			</details>
+		</fieldset>
+
+		<fieldset class="vw-section">
+			<legend><h3><?php esc_html_e( 'Header', 'voltas-theme' ); ?></h3></legend>
+			<div class="vw-choices">
+				<?php
+				foreach ( array(
+					'centered' => __( 'Logo centred, menu below', 'voltas-theme' ),
+					'inline'   => __( 'Logo left, menu right', 'voltas-theme' ),
+				) as $value => $label ) :
+					?>
+					<div class="vw-tile vw-tile--small">
+						<input type="radio" class="vw-tile__input" name="header_layout" id="vw-header-<?php echo esc_attr( $value ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $value, volta_option( 'header_layout' ) ); ?>>
+						<label for="vw-header-<?php echo esc_attr( $value ); ?>" class="vw-tile__label">
+							<span class="vw-header-pic vw-header-pic--<?php echo esc_attr( $value ); ?>" aria-hidden="true"><span></span><span></span></span>
+							<span class="vw-tile__name"><?php echo esc_html( $label ); ?></span>
+						</label>
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<p class="description"><?php esc_html_e( 'Your own colours are used when "My own colours" is picked. Keep the primary and accent dark, and the base and surface light.', 'voltas-theme' ); ?></p>
 		</fieldset>
 
-		<h3><?php esc_html_e( 'Header', 'voltas-theme' ); ?></h3>
-		<p>
-			<label><input type="radio" name="header_layout" value="centered" <?php checked( 'centered', volta_option( 'header_layout' ) ); ?>> <?php esc_html_e( 'Logo centred above the menu', 'voltas-theme' ); ?></label><br>
-			<label><input type="radio" name="header_layout" value="inline" <?php checked( 'inline', volta_option( 'header_layout' ) ); ?>> <?php esc_html_e( 'Logo on the left, menu on the right', 'voltas-theme' ); ?></label>
-		</p>
+		<fieldset class="vw-section">
+			<legend><h3><?php esc_html_e( 'Buttons', 'voltas-theme' ); ?></h3></legend>
+			<div class="vw-choices">
+				<?php foreach ( array_slice( volta_button_shapes(), 1, null, true ) as $value => $shape ) : ?>
+					<div class="vw-tile vw-tile--small">
+						<input type="radio" class="vw-tile__input" name="button_shape" id="vw-btn-<?php echo esc_attr( $value ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $value, volta_option( 'button_shape' ) ); ?>>
+						<label for="vw-btn-<?php echo esc_attr( $value ); ?>" class="vw-tile__label">
+							<span class="vw-btn-pic" aria-hidden="true" style="border-radius:<?php echo esc_attr( '0' === $shape[1] ? '2px' : $shape[1] ); ?>"></span>
+							<span class="vw-tile__name"><?php echo esc_html( $shape[0] ); ?></span>
+						</label>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
 		<?php
-	}
-
-	/**
-	 * A row of colour swatches.
-	 *
-	 * @param array<string,string> $colors Palette.
-	 */
-	private static function swatches( $colors ) {
-		echo '<span class="volta-swatches" aria-hidden="true">';
-		foreach ( array_keys( volta_palette_slugs() ) as $slug ) {
-			if ( ! empty( $colors[ $slug ] ) ) {
-				printf( '<span style="background:%s"></span>', esc_attr( $colors[ $slug ] ) );
-			}
-		}
-		echo '</span>';
 	}
 
 	/**
@@ -376,7 +414,7 @@ final class Volta_Setup_Wizard {
 			'topbar_city'   => array( __( 'Short location for the top bar (for example "Denver, CO")', 'voltas-theme' ), 'text' ),
 		);
 		?>
-		<p><?php esc_html_e( 'Shown in the bar above the header and in the footer of every page. Leave out anything you don\'t want public.', 'voltas-theme' ); ?></p>
+		<p class="vw-lead"><?php esc_html_e( 'Shown above the header and in the footer of every page. Leave out anything you don\'t want public.', 'voltas-theme' ); ?></p>
 		<table class="form-table" role="presentation">
 			<?php foreach ( $fields as $key => $field ) : ?>
 				<tr><th scope="row"><label for="vs-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field[0] ); ?></label></th>
@@ -449,42 +487,66 @@ final class Volta_Setup_Wizard {
 	}
 
 	/**
+	 * A switch row: checkbox, title and a line of help.
+	 *
+	 * @param string $name    Field name.
+	 * @param string $title   Title.
+	 * @param string $help    Help text.
+	 * @param bool   $checked Checked.
+	 * @param string $value   Value.
+	 * @param bool   $locked  Disabled.
+	 */
+	private static function option_row( $name, $title, $help, $checked, $value = '1', $locked = false ) {
+		$id = 'vw-' . sanitize_html_class( $name . '-' . $value );
+		?>
+		<div class="vw-option<?php echo $locked ? ' is-locked' : ''; ?>">
+			<input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $checked ); ?> <?php disabled( $locked ); ?> aria-describedby="<?php echo esc_attr( $id ); ?>-help">
+			<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></label>
+			<p class="vw-help" id="<?php echo esc_attr( $id ); ?>-help"><?php echo wp_kses( $help, array( 'a' => array( 'href' => array() ) ) ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Step 4: pages and menus.
 	 */
 	private static function render_pages() {
 		?>
-		<p><?php esc_html_e( 'Starter pages with sample sections from the theme. Replace the sample words and pictures with your own; the layout is ready.', 'voltas-theme' ); ?></p>
-		<fieldset>
-			<legend class="screen-reader-text"><?php esc_html_e( 'Pages to make', 'voltas-theme' ); ?></legend>
-			<?php foreach ( self::starter_pages() as $slug => $page ) : ?>
-				<?php $have = self::existing_page( $slug ); ?>
-				<p class="volta-page-choice">
-					<label>
-						<input type="checkbox" name="pages[]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( ! $have ); ?> <?php disabled( (bool) $have ); ?>>
-						<strong><?php echo esc_html( $page['title'] ); ?></strong>
-					</label>
-					<span class="description">
-						<?php echo esc_html( $page['about'] ); ?>
-						<?php if ( $have ) : ?>
-							<?php
-							/* translators: %s: link to the existing page. */
-							printf( esc_html__( 'You already have this page (%s), so it is kept as it is.', 'voltas-theme' ), '<a href="' . esc_url( (string) get_edit_post_link( $have ) ) . '">' . esc_html( get_the_title( $have ) ) . '</a>' );
-							?>
-						<?php endif; ?>
-					</span>
-				</p>
-			<?php endforeach; ?>
+		<p class="vw-lead"><?php esc_html_e( 'Ready-made pages with sample sections. Swap in your own words and photos; the layout is done.', 'voltas-theme' ); ?></p>
+		<fieldset class="vw-section">
+			<legend><h3><?php esc_html_e( 'Pages', 'voltas-theme' ); ?></h3></legend>
+			<div class="vw-options vw-options--grid">
+				<?php
+				foreach ( self::starter_pages() as $slug => $page ) {
+					$have = self::existing_page( $slug );
+					$help = $have
+						/* translators: %s: link to the existing page. */
+						? sprintf( __( 'You already have <a href="%s">this page</a>; it stays as it is.', 'voltas-theme' ), esc_url( (string) get_edit_post_link( $have ) ) )
+						: esc_html( $page['about'] );
+					self::option_row( 'pages[]', $page['title'], $help, ! $have, $slug, (bool) $have );
+				}
+				?>
+			</div>
 		</fieldset>
-		<h3><?php esc_html_e( 'Publishing', 'voltas-theme' ); ?></h3>
-		<p>
-			<label><input type="radio" name="status" value="publish" checked> <?php esc_html_e( 'Publish them now, so the site has pages and menus straight away', 'voltas-theme' ); ?></label><br>
-			<label><input type="radio" name="status" value="draft"> <?php esc_html_e( 'Save them as drafts to finish first (menus are made once they\'re published)', 'voltas-theme' ); ?></label>
-		</p>
-		<h3><?php esc_html_e( 'Menus and front page', 'voltas-theme' ); ?></h3>
-		<p>
-			<label><input type="checkbox" name="menus" value="1" checked> <?php esc_html_e( 'Make the main menu and the footer menu from these pages', 'voltas-theme' ); ?></label><br>
-			<label><input type="checkbox" name="front" value="1" checked> <?php esc_html_e( 'Use Home as the front page and News for blog posts', 'voltas-theme' ); ?></label>
-		</p>
+		<fieldset class="vw-section">
+			<legend><h3><?php esc_html_e( 'When they\'re made', 'voltas-theme' ); ?></h3></legend>
+			<div class="vw-choices">
+				<div class="vw-tile vw-tile--small">
+					<input type="radio" class="vw-tile__input" name="status" id="vw-status-publish" value="publish" checked>
+					<label for="vw-status-publish" class="vw-tile__label"><span class="vw-tile__name"><?php esc_html_e( 'Publish them', 'voltas-theme' ); ?></span><span class="vw-help"><?php esc_html_e( 'Pages and menus appear straight away.', 'voltas-theme' ); ?></span></label>
+				</div>
+				<div class="vw-tile vw-tile--small">
+					<input type="radio" class="vw-tile__input" name="status" id="vw-status-draft" value="draft">
+					<label for="vw-status-draft" class="vw-tile__label"><span class="vw-tile__name"><?php esc_html_e( 'Keep as drafts', 'voltas-theme' ); ?></span><span class="vw-help"><?php esc_html_e( 'Finish them first; menus come once published.', 'voltas-theme' ); ?></span></label>
+				</div>
+			</div>
+		</fieldset>
+		<div class="vw-section vw-options">
+			<?php
+			self::option_row( 'menus', __( 'Make the menus', 'voltas-theme' ), esc_html__( 'A main menu in the header and a footer menu, from these pages.', 'voltas-theme' ), true );
+			self::option_row( 'front', __( 'Set the front page', 'voltas-theme' ), esc_html__( 'Home opens first; News lists your blog posts.', 'voltas-theme' ), true );
+			?>
+		</div>
 		<?php
 	}
 
@@ -493,37 +555,32 @@ final class Volta_Setup_Wizard {
 	 */
 	private static function render_wordpress() {
 		$structure = (string) get_option( 'permalink_structure' );
-		$hello     = self::sample_post();
-		$sample    = self::sample_page();
+		$has_samples = self::sample_post() || self::sample_page();
+		$address_help = '/%postname%/' === $structure
+			? esc_html__( 'Already done.', 'voltas-theme' )
+			: ( '' !== $structure ? esc_html__( 'This site has its own address pattern; changing it can break saved links. Only tick this on a new site.', 'voltas-theme' ) : esc_html__( 'example.com/about/ instead of example.com/?p=12.', 'voltas-theme' ) );
 		?>
-		<p><?php esc_html_e( 'WordPress starts with a few settings and samples most sites change. Untick anything you want to keep.', 'voltas-theme' ); ?></p>
-		<table class="form-table" role="presentation">
-			<tr><th scope="row"><?php esc_html_e( 'Web addresses', 'voltas-theme' ); ?></th>
-				<td><label><input type="checkbox" name="permalinks" value="1" <?php checked( '/%postname%/' !== $structure ); ?>> <?php esc_html_e( 'Use readable addresses, like example.com/about/ instead of example.com/?p=12', 'voltas-theme' ); ?></label>
-					<?php if ( '/%postname%/' === $structure ) : ?>
-						<p class="description"><?php esc_html_e( 'Already done.', 'voltas-theme' ); ?></p>
-					<?php elseif ( '' !== $structure ) : ?>
-						<p class="description"><?php esc_html_e( 'This site already uses its own address pattern. Changing it can break links people have saved, so only tick this on a new site.', 'voltas-theme' ); ?></p>
-					<?php endif; ?>
-				</td></tr>
-			<tr><th scope="row"><?php esc_html_e( 'Samples', 'voltas-theme' ); ?></th>
-				<td>
-					<?php if ( $hello || $sample ) : ?>
-						<label><input type="checkbox" name="samples" value="1" checked> <?php esc_html_e( 'Move WordPress\'s "Hello world!" post and "Sample Page" to the Trash', 'voltas-theme' ); ?></label>
-						<p class="description"><?php esc_html_e( 'Only if they haven\'t been edited. You can bring them back from the Trash for 30 days.', 'voltas-theme' ); ?></p>
-					<?php else : ?>
-						<p><?php esc_html_e( 'No unchanged samples left.', 'voltas-theme' ); ?></p>
-					<?php endif; ?>
-				</td></tr>
-			<tr><th scope="row"><?php esc_html_e( 'Comments', 'voltas-theme' ); ?></th>
-				<td><label><input type="checkbox" name="comments_off" value="1" <?php checked( 'open' === get_option( 'default_comment_status' ) ); ?>> <?php esc_html_e( 'Turn comments off on new posts and pages (most business sites don\'t use them, and it stops comment spam)', 'voltas-theme' ); ?></label></td></tr>
-			<tr><th scope="row"><?php esc_html_e( 'Search engines', 'voltas-theme' ); ?></th>
-				<td>
-					<label><input type="radio" name="blog_public" value="1" <?php checked( '1', (string) get_option( 'blog_public' ) ); ?>> <?php esc_html_e( 'Let Google and other search engines list the site', 'voltas-theme' ); ?></label><br>
-					<label><input type="radio" name="blog_public" value="0" <?php checked( '0', (string) get_option( 'blog_public' ) ); ?>> <?php esc_html_e( 'Ask them not to, while I\'m still building it', 'voltas-theme' ); ?></label>
-					<p class="description"><?php esc_html_e( 'Remember to switch this back when the site goes live (Settings > Reading).', 'voltas-theme' ); ?></p>
-				</td></tr>
-		</table>
+		<p class="vw-lead"><?php esc_html_e( 'WordPress starts with a few things most sites change. Untick anything to keep it.', 'voltas-theme' ); ?></p>
+		<div class="vw-section vw-options">
+			<?php
+			self::option_row( 'permalinks', __( 'Readable web addresses', 'voltas-theme' ), $address_help, '/%postname%/' !== $structure, '1', '/%postname%/' === $structure );
+			self::option_row( 'samples', __( 'Remove the sample post and page', 'voltas-theme' ), $has_samples ? esc_html__( '"Hello world!" and "Sample Page" go to the Trash, only if unedited. Restorable for 30 days.', 'voltas-theme' ) : esc_html__( 'Nothing left to remove.', 'voltas-theme' ), $has_samples, '1', ! $has_samples );
+			self::option_row( 'comments_off', __( 'Turn comments off', 'voltas-theme' ), esc_html__( 'On new posts and pages. Most business sites don\'t use them, and it stops comment spam.', 'voltas-theme' ), 'open' === get_option( 'default_comment_status' ) );
+			?>
+		</div>
+		<fieldset class="vw-section">
+			<legend><h3><?php esc_html_e( 'Search engines', 'voltas-theme' ); ?></h3></legend>
+			<div class="vw-choices">
+				<div class="vw-tile vw-tile--small">
+					<input type="radio" class="vw-tile__input" name="blog_public" id="vw-public-1" value="1" <?php checked( '1', (string) get_option( 'blog_public' ) ); ?>>
+					<label for="vw-public-1" class="vw-tile__label"><span class="vw-tile__name"><?php esc_html_e( 'Show in search results', 'voltas-theme' ); ?></span><span class="vw-help"><?php esc_html_e( 'For a site that\'s ready.', 'voltas-theme' ); ?></span></label>
+				</div>
+				<div class="vw-tile vw-tile--small">
+					<input type="radio" class="vw-tile__input" name="blog_public" id="vw-public-0" value="0" <?php checked( '0', (string) get_option( 'blog_public' ) ); ?>>
+					<label for="vw-public-0" class="vw-tile__label"><span class="vw-tile__name"><?php esc_html_e( 'Hide while I build', 'voltas-theme' ); ?></span><span class="vw-help"><?php esc_html_e( 'Switch back in Settings > Reading at launch.', 'voltas-theme' ); ?></span></label>
+				</div>
+			</div>
+		</fieldset>
 		<?php
 	}
 
@@ -551,7 +608,7 @@ final class Volta_Setup_Wizard {
 	 * Step 6: branding.
 	 */
 	private static function render_branding() {
-		echo '<p>' . esc_html__( 'Put the site\'s own name and look on the log-in page and the Dashboard. These are also under Appearance > Volta\'s Theme > Branding.', 'voltas-theme' ) . '</p>';
+		echo '<p class="vw-lead">' . esc_html__( 'Your name and look on the log-in page and the Dashboard. Change it later under Branding.', 'voltas-theme' ) . '</p>';
 		Volta_Branding::fields();
 	}
 
@@ -566,16 +623,17 @@ final class Volta_Setup_Wizard {
 		}
 		$front = (int) get_option( 'page_on_front' );
 		?>
-		<h2><?php esc_html_e( 'Your site is set up', 'voltas-theme' ); ?></h2>
-		<p><?php esc_html_e( 'Next, replace the sample words and pictures on each page with your own. Everything here can be changed again at any time.', 'voltas-theme' ); ?></p>
-		<p>
-			<a class="button button-primary button-hero" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'View your site', 'voltas-theme' ); ?></a>
+		<p class="vw-eyebrow"><?php esc_html_e( 'All done', 'voltas-theme' ); ?></p>
+		<h2 class="vw-title"><?php esc_html_e( 'Your site is set up', 'voltas-theme' ); ?></h2>
+		<p class="vw-lead"><?php esc_html_e( 'Next, replace the sample words and pictures on each page with your own. Everything here can be changed again at any time.', 'voltas-theme' ); ?></p>
+		<p class="vw-actions">
+			<a class="vw-button vw-button--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'View your site', 'voltas-theme' ); ?></a>
 			<?php if ( $front ) : ?>
-				<a class="button button-hero" href="<?php echo esc_url( (string) get_edit_post_link( $front ) ); ?>"><?php esc_html_e( 'Edit the home page', 'voltas-theme' ); ?></a>
+				<a class="vw-button" href="<?php echo esc_url( (string) get_edit_post_link( $front ) ); ?>"><?php esc_html_e( 'Edit the home page', 'voltas-theme' ); ?></a>
 			<?php endif; ?>
 		</p>
 		<h3><?php esc_html_e( 'Where to find things', 'voltas-theme' ); ?></h3>
-		<ul class="volta-guide">
+		<ul class="vw-links">
 			<li><a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>"><?php esc_html_e( 'Pages', 'voltas-theme' ); ?></a>: <?php esc_html_e( 'edit any page; add sections from the + button, under Patterns > Site sections.', 'voltas-theme' ); ?></li>
 			<li><a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Appearance > Menus', 'voltas-theme' ); ?></a>: <?php esc_html_e( 'add, remove or reorder menu items.', 'voltas-theme' ); ?></li>
 			<li><a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>"><?php esc_html_e( 'Appearance > Customize', 'voltas-theme' ); ?></a>: <?php esc_html_e( 'contact details, header and footer, with a live preview.', 'voltas-theme' ); ?></li>
@@ -660,6 +718,9 @@ final class Volta_Setup_Wizard {
 			set_theme_mod( 'custom_logo', $logo );
 		} else {
 			remove_theme_mod( 'custom_logo' );
+		}
+		if ( isset( $p['button_shape'] ) ) {
+			set_theme_mod( 'volta_button_shape', volta_sanitize_button_shape( $p['button_shape'] ) );
 		}
 		if ( isset( $p['header_layout'] ) ) {
 			set_theme_mod( 'volta_header_layout', 'inline' === $p['header_layout'] ? 'inline' : 'centered' );

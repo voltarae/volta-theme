@@ -1,0 +1,195 @@
+/*
+ * Forms: one accessible look for WordPress's own forms and the common form plugins
+ * (Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable, Ninja Forms).
+ *
+ * - Labels always visible above fields (placeholders are not labels).
+ * - Fields and buttons at least 44px tall, 16px+ text so phones don't zoom.
+ * - Clear focus ring; errors shown with an icon and text, not colour alone.
+ *
+ * Plugin settings that help: Gravity Forms "Output CSS" can stay on (these rules sit on
+ * top of its theme); WPForms "Include Form Styling: Base styling only"; Fluent Forms
+ * "Form styling: default". Use a honeypot or Cloudflare Turnstile, not image CAPTCHAs.
+ */
+
+:root {
+	--v-field-border: #6b7280; /* 4.8:1 on white, meets the 3:1 non-text contrast rule */
+	--v-field-bg: #fff;
+	--v-field-text: var(--v-contrast, #1c232b);
+	--v-error: #b3261e;
+	--v-success: #1e6b35;
+}
+
+/* Shared field look */
+:is(.wpcf7, .gform_wrapper, .wpforms-container, .fluentform, .frm_forms, .nf-form-cont, .comment-form, .search-form, .v-form)
+	:is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="password"], input[type="search"], input[type="date"], input[type="time"], select, textarea) {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--v-field-border) !important;
+	border-radius: var(--v-radius, 3px);
+	background: var(--v-field-bg);
+	color: var(--v-field-text);
+	font: inherit;
+	font-size: max(1rem, 16px);
+	line-height: 1.4;
+	box-shadow: none;
+}
+:is(.wpcf7, .gform_wrapper, .wpforms-container, .fluentform, .frm_forms, .nf-form-cont, .comment-form, .v-form) textarea { min-height: 8rem; }
+:is(.wpcf7, .gform_wrapper, .wpforms-container, .fluentform, .frm_forms, .nf-form-cont, .comment-form, .search-form, .v-form)
+	:is(input, select, textarea):focus-visible {
+	outline: 3px solid var(--v-focus-color, #0d0d0d) !important;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px #fff !important;
+	border-color: var(--v-field-text) !important;
+}
+
+/* Labels and help text */
+:is(.wpcf7, .v-form, .comment-form) label,
+.gform_wrapper .gfield_label,
+.wpforms-container .wpforms-field-label,
+.fluentform .ff-el-input--label label,
+.frm_forms .frm_primary_label,
+.nf-form-cont .nf-field-label label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+	color: var(--v-field-text);
+}
+.gform_wrapper .gfield_description,
+.wpforms-container .wpforms-field-description,
+.frm_forms .frm_description,
+.fluentform .ff-el-help-message { font-size: 0.9rem; color: #4b5563; }
+
+/* Required marker: the word is read out by the plugins; keep the star visible and dark. */
+.gform_wrapper .gfield_required,
+.wpforms-container .wpforms-required-label,
+.fluentform .ff-el-is-required.asterisk-right label::after,
+.frm_forms .frm_required { color: var(--v-error) !important; }
+
+/* Checkboxes and radios: bigger targets */
+:is(.wpcf7, .gform_wrapper, .wpforms-container, .fluentform, .frm_forms, .nf-form-cont, .v-form)
+	:is(input[type="checkbox"], input[type="radio"]) {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-right: 0.5rem;
+	accent-color: var(--v-primary, #1f3a5f);
+	vertical-align: -0.2em;
+}
+
+/* Buttons match theme buttons */
+.wpcf7 .wpcf7-submit,
+.gform_wrapper .gform_button,
+.gform_wrapper .gform_next_button,
+.gform_wrapper .gform_previous_button,
+.wpforms-container .wpforms-submit,
+.fluentform .ff-btn-submit,
+.frm_forms .frm_button_submit,
+.nf-form-cont input[type="submit"],
+.v-form [type="submit"] {
+	min-height: 44px;
+	padding: 0.75em 1.6em !important;
+	border: 2px solid var(--v-primary, #1f3a5f) !important;
+	border-radius: var(--v-radius, 3px) !important;
+	background: var(--v-primary, #1f3a5f) !important;
+	color: var(--v-surface, #f2f0eb) !important;
+	font: inherit;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-size: 0.95rem !important;
+	cursor: pointer;
+}
+:is(.wpcf7 .wpcf7-submit, .gform_wrapper .gform_button, .wpforms-container .wpforms-submit, .fluentform .ff-btn-submit, .frm_forms .frm_button_submit, .nf-form-cont input[type="submit"], .v-form [type="submit"]):hover {
+	background: var(--v-accent, #4a5a6e) !important;
+	border-color: var(--v-accent, #4a5a6e) !important;
+}
+
+/* Errors: red border plus an icon and the message, never colour alone */
+.wpcf7 .wpcf7-not-valid,
+.gform_wrapper .gfield_error :is(input, select, textarea),
+.wpforms-container .wpforms-error:is(input, select, textarea),
+.fluentform .ff-el-is-error :is(input, select, textarea),
+.frm_forms .frm_blank_field :is(input, select, textarea) {
+	border: 2px solid var(--v-error) !important;
+}
+.wpcf7 .wpcf7-not-valid-tip,
+.gform_wrapper .validation_message,
+.gform_wrapper .gfield_validation_message,
+.wpforms-container label.wpforms-error,
+.wpforms-container em.wpforms-error,
+.fluentform .error.text-danger,
+.frm_forms .frm_error,
+.nf-form-cont .nf-error-msg {
+	display: flex !important;
+	gap: 0.4rem;
+	align-items: flex-start;
+	margin-top: 0.35rem;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--v-error) !important;
+	font-size: 0.95rem !important;
+	font-weight: 600;
+	font-style: normal;
+}
+:is(.wpcf7 .wpcf7-not-valid-tip, .gform_wrapper .gfield_validation_message, .wpforms-container label.wpforms-error, .fluentform .error.text-danger, .frm_forms .frm_error, .nf-form-cont .nf-error-msg)::before {
+	content: "!";
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 1.2em;
+	height: 1.2em;
+	margin-top: 0.1em;
+	border-radius: 50%;
+	background: var(--v-error);
+	color: #fff;
+	font-size: 0.85em;
+	line-height: 1;
+}
+
+/* Form-level messages */
+.wpcf7 form .wpcf7-response-output,
+.gform_wrapper .gform_validation_errors,
+.wpforms-container .wpforms-error-container,
+.frm_forms .frm_error_style {
+	margin: 1rem 0;
+	padding: 0.85rem 1rem !important;
+	border: 2px solid var(--v-error) !important;
+	border-left-width: 6px !important;
+	border-radius: var(--v-radius, 3px);
+	background: #fff !important;
+	color: var(--v-field-text) !important;
+	box-shadow: none !important;
+}
+.wpcf7 form.sent .wpcf7-response-output,
+.gform_confirmation_message,
+.wpforms-confirmation-container-full,
+.ff-message-success,
+.frm_message {
+	margin: 1rem 0;
+	padding: 0.85rem 1rem !important;
+	border: 2px solid var(--v-success) !important;
+	border-left-width: 6px !important;
+	background: #fff !important;
+	color: var(--v-field-text) !important;
+}
+
+/* Spacing between fields */
+.wpcf7 p,
+.v-form p { margin: 0 0 1.1rem; }
+
+/* On dark sections keep fields light and labels readable */
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color)
+	:is(.wpcf7 label, .gform_wrapper .gfield_label, .wpforms-container .wpforms-field-label, .fluentform label, .frm_forms .frm_primary_label, .v-form label) {
+	color: inherit;
+}
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color)
+	:is(.wpcf7 .wpcf7-submit, .gform_wrapper .gform_button, .wpforms-container .wpforms-submit, .fluentform .ff-btn-submit, .frm_forms .frm_button_submit, .v-form [type="submit"]) {
+	background: var(--v-surface, #f2f0eb) !important;
+	border-color: var(--v-surface, #f2f0eb) !important;
+	color: var(--v-primary, #1f3a5f) !important;
+}
+
+@media (forced-colors: active) {
+	:is(.wpcf7 .wpcf7-not-valid-tip, .gform_wrapper .gfield_validation_message, .wpforms-container label.wpforms-error)::before { forced-color-adjust: auto; border: 1px solid CanvasText; }
+}

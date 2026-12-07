@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.4.0 — 2026-12-07
+
+Polish, and a demo.
+
+- **Demo site** on GitHub Pages: https://voltarae.github.io/volta-theme/ (Starla's Snack Shack).
+- **Starla's Snack Shack** is the new example child theme (was the plain teal starter): Starla
+  and her snacks in pixel art, Bebas Neue headings, square 8-bit buttons.
+- **Lightbox** rebuilt: buttons named from the picture's Media Library title ("Enlarge: Cosmo
+  Cookie"), never the alt text; a counter and title, loading and "couldn't load" states,
+  Home/End keys, swipe, the next pictures fetched ahead, drawings (SVG) shown large.
+- **Section panel** on Group and Cover: content width, space above and below, height, shadow,
+  with the shaped edges inside it.
+- **Site style** in the Customizer: site width, content width, boxed layout, button shape and
+  case. Button shape is also in the setup.
+- **A fresh look for the setup, Branding and New child theme screens**: the site's own colours,
+  step list, colour schemes as little page previews, larger touch targets.
+- Shorter colour names everywhere (Primary, Secondary, Accent, Surface, Background, Text).
+- Full-width sections keep their text off the screen edges on phones; headings follow a
+  section's text colour.
+- Volta's contact address is info@voltarae.com.
+
 ## 2.3.0 — 2026-12-07
 
 A finished product: set up in minutes, branded throughout.

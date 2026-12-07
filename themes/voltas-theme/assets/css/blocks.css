@@ -150,3 +150,44 @@
 @media (prefers-reduced-motion: reduce) {
 	.wp-block-details > summary::after { transition: none; }
 }
+
+/* ---------------------------------------------------------------
+   Section options (editor: Group and Cover > Section). Class names only,
+   so a section keeps its content if the theme is switched off.
+---------------------------------------------------------------- */
+/* Content width inside the section */
+:is(.v-inner-narrow, .v-inner-wide, .v-inner-full).is-layout-constrained > :not(.alignleft):not(.alignright):not(.alignfull),
+:is(.v-inner-narrow, .v-inner-wide, .v-inner-full) > .wp-block-cover__inner-container > :not(.alignleft):not(.alignright):not(.alignfull) {
+	max-width: var(--v-inner);
+	margin-left: auto;
+	margin-right: auto;
+}
+.v-inner-narrow { --v-inner: min(600px, 100%); }
+.v-inner-wide { --v-inner: var(--wp--style--global--wide-size, 1200px); }
+.v-inner-full { --v-inner: none; }
+.wp-block-cover:is(.v-inner-wide, .v-inner-full) > .wp-block-cover__inner-container { max-width: none; width: 100%; }
+
+/* Space above and below the section's content */
+.v-pad-none { --v-pad-y: 0px; }
+.v-pad-sm { --v-pad-y: var(--wp--preset--spacing--40, 2rem); }
+.v-pad-md { --v-pad-y: var(--wp--preset--spacing--50, 3.5rem); }
+.v-pad-lg { --v-pad-y: var(--wp--preset--spacing--60, 6rem); }
+:is(.v-pad-none, .v-pad-sm, .v-pad-md, .v-pad-lg):not([style*="padding-top"]) { padding-top: var(--v-pad-y); }
+:is(.v-pad-none, .v-pad-sm, .v-pad-md, .v-pad-lg):not([style*="padding-bottom"]) { padding-bottom: var(--v-pad-y); }
+
+/* Minimum height, content centred top to bottom */
+.v-minh-half, .v-minh-screen { display: flex; flex-direction: column; justify-content: center; }
+.v-minh-half { min-height: 50vh; }
+.v-minh-screen { min-height: 100vh; min-height: 100svh; }
+.v-minh-half > *, .v-minh-screen > * { width: 100%; }
+
+/* Shadow, for sections that sit on the page like cards */
+.v-shadow-soft { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08); }
+.v-shadow-lifted { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1), 0 24px 56px rgba(0, 0, 0, 0.16); }
+@media (forced-colors: active) {
+	.v-shadow-soft, .v-shadow-lifted { border: 1px solid CanvasText; }
+}
+
+/* A full-width section keeps its words off the screen edges on phones, unless it sets its own side padding. */
+.wp-block-group.alignfull:not([style*="padding-left"]) { padding-left: var(--v-gutter, 1rem); }
+.wp-block-group.alignfull:not([style*="padding-right"]) { padding-right: var(--v-gutter, 1rem); }

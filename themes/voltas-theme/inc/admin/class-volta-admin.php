@@ -78,6 +78,11 @@ final class Volta_Admin {
 			return;
 		}
 		wp_enqueue_style( 'volta-admin', VOLTA_THEME_URI . '/assets/css/admin.css', array(), VOLTA_THEME_VERSION );
+		$c = volta_current_palette();
+		if ( ! empty( $c['primary'] ) && ! empty( $c['base'] ) && ! empty( $c['surface'] ) ) {
+			// The screens wear the site's own colours.
+			wp_add_inline_style( 'volta-admin', sprintf( '.volta-admin{--vw-accent:%s;--vw-accent-text:%s;--vw-soft:%s}', $c['primary'], $c['base'], $c['surface'] ) );
+		}
 		wp_enqueue_media();
 		wp_enqueue_script( 'volta-admin-setup', VOLTA_THEME_URI . '/assets/js/admin-setup.js', array( 'jquery' ), VOLTA_THEME_VERSION, true );
 		wp_localize_script(
@@ -414,9 +419,9 @@ final class Volta_Admin {
 			<p class="volta-credit-line">
 				<?php
 				printf(
-					/* translators: %s: Volta Rae, linked to voltarae.com. */
+					/* translators: %s: Volta Rae and her email address, linked. */
 					esc_html__( 'Volta\'s Theme is made by %s: accessible, lightweight WordPress sites. Get in touch for a site of your own.', 'voltas-theme' ),
-					'<a href="https://voltarae.com/" target="_blank" rel="noopener">Volta Rae<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'voltas-theme' ) . '</span></a>'
+					wp_kses_post( volta_author_links() )
 				);
 				?>
 			</p>

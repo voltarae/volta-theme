@@ -1,7 +1,7 @@
 /**
  * Volta's Theme: Set up and Branding tabs.
  * - Logo pickers using the WordPress media library.
- * - Colour schemes: picking one fills in the colour boxes; changing a colour picks "My own colours".
+ * - Colour schemes: picking one fills in the colour boxes; changing a colour picks Custom.
  * Without JavaScript the forms still save; only the logo picker needs it.
  */
 ( function ( $ ) {
@@ -35,8 +35,25 @@
 		} );
 	} );
 
+	// Colour schemes: picking one fills in the colour boxes, and the Custom tile's picture
+	// follows the boxes. Changing a colour picks Custom.
+	var VARS = { primary: '--p', secondary: '--s', accent: '--a', surface: '--su', base: '--b', contrast: '--c' };
 	var filling = false;
+	var details = $( '.vw-details' ).has( '.volta-custom-colors' );
+	function paintCustom() {
+		var mini = $( '#vw-scheme-custom' ).next( 'label' ).find( '.vw-mini' );
+		$.each( VARS, function ( slug, name ) {
+			var box = $( '#vs-c-' + slug );
+			if ( box.length && mini.length ) {
+				mini[ 0 ].style.setProperty( name, box.val() );
+			}
+		} );
+	}
 	$( 'input[name="scheme"]' ).on( 'change', function () {
+		if ( this.value === 'custom' ) {
+			details.prop( 'open', true );
+			return;
+		}
 		var colors = this.value === 'theme' ? cfg.theme : ( cfg.schemes || {} )[ this.value ];
 		if ( ! colors ) {
 			return;
@@ -46,10 +63,12 @@
 			$( '#vs-c-' + slug ).val( String( hex ).toLowerCase() );
 		} );
 		filling = false;
+		paintCustom();
 	} );
 	$( '.volta-custom-colors input[type="color"]' ).on( 'input change', function () {
 		if ( ! filling ) {
-			$( 'input[name="scheme"][value="custom"]' ).prop( 'checked', true );
+			$( '#vw-scheme-custom' ).prop( 'checked', true );
 		}
+		paintCustom();
 	} );
 }( window.jQuery ) );

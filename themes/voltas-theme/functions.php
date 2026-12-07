@@ -19,6 +19,7 @@ define( 'VOLTA_THEME_URI', get_template_directory_uri() );
 // Framework.
 require_once VOLTA_THEME_DIR . '/inc/framework.php';
 require_once VOLTA_THEME_DIR . '/inc/colors.php';
+require_once VOLTA_THEME_DIR . '/inc/style-options.php';
 require_once VOLTA_THEME_DIR . '/inc/setup.php';
 require_once VOLTA_THEME_DIR . '/inc/template-tags.php';
 require_once VOLTA_THEME_DIR . '/inc/customizer.php';

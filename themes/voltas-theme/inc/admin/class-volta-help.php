@@ -143,9 +143,9 @@ final class Volta_Help {
 				<p class="volta-credit-line">
 					<?php
 					printf(
-						/* translators: %s: Volta Rae, linked to voltarae.com. */
+						/* translators: %s: Volta Rae and her email address, linked. */
 						esc_html__( 'Need a hand, a new page or a new feature? This site is built on Volta\'s Theme by %s.', 'voltas-theme' ),
-						'<a href="https://voltarae.com/" target="_blank" rel="noopener">Volta Rae<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'voltas-theme' ) . '</span></a>'
+						wp_kses_post( volta_author_links() )
 					);
 					?>
 				</p>

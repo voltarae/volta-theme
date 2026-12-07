@@ -22,8 +22,8 @@
 .v-div-flip::after { transform: scale(-1, -1); }
 
 /* Room for the shape, unless the block sets its own padding. */
-[class*="v-div-top-"]:not([style*="padding-top"]) { padding-top: calc(var(--v-div-h) + 2rem); }
-[class*="v-div-bottom-"]:not([style*="padding-bottom"]) { padding-bottom: calc(var(--v-div-h) + 2rem); }
+[class*="v-div-top-"]:not([style*="padding-top"]) { padding-top: calc(var(--v-div-h) + var(--v-pad-y, 2rem)); }
+[class*="v-div-bottom-"]:not([style*="padding-bottom"]) { padding-bottom: calc(var(--v-div-h) + var(--v-pad-y, 2rem)); }
 
 /* Sections that touch: no gap between them, so the shapes meet. */
 .entry-content > [class*="v-div-bottom-"] + *, .entry-content > * + [class*="v-div-top-"] { margin-top: 0; }

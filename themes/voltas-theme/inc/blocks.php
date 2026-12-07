@@ -83,6 +83,7 @@ add_action( 'init', 'volta_register_blocks' );
  */
 function volta_editor_assets() {
 	wp_enqueue_script( 'volta-editor-blocks' );
+	wp_localize_script( 'volta-editor-blocks', 'voltaEditor', array( 'dividers' => volta_feature( 'dividers' ) ) );
 }
 add_action( 'enqueue_block_editor_assets', 'volta_editor_assets' );
 

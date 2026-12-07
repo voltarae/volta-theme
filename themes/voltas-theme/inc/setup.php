@@ -43,7 +43,11 @@ function volta_setup() {
 	);
 
 	// Paths are relative to the parent theme; WordPress looks in the child theme first.
-	add_editor_style( array( 'assets/css/editor-style.css', 'assets/css/blocks.css' ) );
+	$editor_styles = array( 'assets/css/editor-style.css', 'assets/css/blocks.css' );
+	if ( volta_feature( 'dividers' ) ) {
+		$editor_styles[] = 'assets/css/dividers.css';
+	}
+	add_editor_style( $editor_styles );
 }
 add_action( 'after_setup_theme', 'volta_setup' );
 
@@ -64,6 +68,9 @@ function volta_enqueue_assets() {
 	wp_enqueue_style( 'volta-main', VOLTA_THEME_URI . '/assets/css/main.css', array(), VOLTA_THEME_VERSION );
 	wp_enqueue_style( 'volta-blocks', VOLTA_THEME_URI . '/assets/css/blocks.css', array( 'volta-main' ), VOLTA_THEME_VERSION );
 	wp_enqueue_style( 'volta-forms', VOLTA_THEME_URI . '/assets/css/forms.css', array( 'volta-main' ), VOLTA_THEME_VERSION );
+	if ( volta_feature( 'dividers' ) ) {
+		wp_enqueue_style( 'volta-dividers', VOLTA_THEME_URI . '/assets/css/dividers.css', array( 'volta-blocks' ), VOLTA_THEME_VERSION );
+	}
 
 	// A child theme's style.css loads last, so it can override anything above.
 	if ( is_child_theme() ) {
@@ -94,8 +101,11 @@ add_action( 'wp_enqueue_scripts', 'volta_enqueue_assets' );
  * @return string[]
  */
 function volta_body_classes( $classes ) {
-	if ( is_page_template( 'page-templates/full-width.php' ) ) {
+	if ( is_page_template( array( 'page-templates/full-width.php', 'page-templates/full-width-title.php', 'page-templates/blank-canvas.php' ) ) ) {
 		$classes[] = 'v-template-full';
+	}
+	if ( is_page_template( 'page-templates/blank-canvas.php' ) ) {
+		$classes[] = 'v-template-blank';
 	}
 	if ( volta_option( 'sticky_header' ) ) {
 		$classes[] = 'v-sticky-header';

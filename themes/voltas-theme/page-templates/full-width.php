@@ -1,10 +1,11 @@
 <?php
 /**
  * Template Name: Full width, no title
- * Template Post Type: page
+ * Template Post Type: page, post
  *
  * For pages whose content starts with its own hero or header section
- * (Home, About, Services). Sections set to "Full width" run edge to edge.
+ * (Home, About, Services). Sections set to "Full width", and top-level Group and Cover
+ * blocks with a background colour, run edge to edge; their text stays a readable width.
  *
  * @package VoltasTheme
  */

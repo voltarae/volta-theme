@@ -1,4 +1,6 @@
-# Runs on every push and pull request: catches broken PHP or JavaScript before a release.
+# Runs on every push and pull request: catches broken PHP or JavaScript, unsafe output or
+# input handling (WordPress Coding Standards' security and translation checks), and generated
+# files that are out of date, before a release.
 name: Checks
 
 on:
@@ -20,7 +22,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: none
+          tools: composer
 
       - name: PHP syntax
         run: find themes -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
@@ -40,3 +42,19 @@ jobs:
             git diff --stat
             exit 1
           fi
+
+      - name: Section shapes CSS is up to date
+        if: matrix.php == '8.3'
+        run: |
+          python3 tools/make-dividers.py
+          if ! git diff --quiet -- themes/voltas-theme/assets/css/dividers.css; then
+            echo "::error::Run python3 tools/make-dividers.py and commit dividers.css."
+            exit 1
+          fi
+
+      - name: Coding standards (security, escaping, translations)
+        if: matrix.php == '8.3'
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet "wp-coding-standards/wpcs:^3.1"
+          "$(composer global config bin-dir --absolute --quiet)/phpcs"

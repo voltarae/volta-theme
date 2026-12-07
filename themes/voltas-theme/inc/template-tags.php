@@ -76,6 +76,18 @@ function volta_copyright_name() {
 }
 
 /**
+ * The footer copyright line: the copyright_text setting with {year} and a linked {name}.
+ */
+function volta_copyright_line() {
+	$text = (string) volta_option( 'copyright_text' );
+	$text = '' !== trim( $text ) ? $text : '&copy; {year} {name}';
+	$text = str_replace( array( '&copy;', '(c)', '(C)' ), "\u{00A9}", $text );
+	$link = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( volta_copyright_name() ) . '</a>';
+	$out  = esc_html( str_replace( array( '{year}', '{site}' ), array( wp_date( 'Y' ), get_bloginfo( 'name' ) ), $text ) );
+	echo false !== strpos( $out, '{name}' ) ? str_replace( '{name}', $link, $out ) : $out . ' ' . $link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+}
+
+/**
  * Published date for posts.
  */
 function volta_posted_on() {

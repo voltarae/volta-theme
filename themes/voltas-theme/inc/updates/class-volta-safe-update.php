@@ -27,6 +27,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Safe Update steps.
  */
+// phpcs:disable WordPress.Security.NonceVerification.Missing -- every AJAX handler starts with self::guard_request(), which checks the nonce and capability.
 final class Volta_Safe_Update {
 
 	const RUN_OPTION = 'volta_safe_update_run';

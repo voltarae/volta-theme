@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.3.0 — 2026-12-07
+
+A finished product: set up in minutes, branded throughout.
+
+- **Setup wizard** (Appearance → Volta's Theme → Set up): site name, tagline and time zone; logo,
+  colour scheme and header; contact details; starter pages, menus and front page; WordPress's
+  own defaults (readable addresses, samples to the Trash, comments off, search engines); branding.
+  A Dashboard notice points new sites to it.
+- **Six colour schemes**, all checked for WCAG AA contrast, or your own colours with a warning
+  when a pair is hard to read. Saved colours lay over theme.json without editing a file.
+- **Branding** tab: the site's logo and colours on the log-in page, WordPress menu hidden from
+  the admin bar, WordPress news off the Dashboard, custom Dashboard footer text, a "Help with
+  your site" box, and an editable copyright line (`volta_branding_defaults` filter).
+- **Section shapes**: wave, layered waves, curve, arch, slant, arrow and zigzag dividers on the
+  top or bottom of Group and Cover blocks, in palette colours, three heights, mirrored.
+- **Page templates**: *Full width, with title* and *Blank canvas*; all full-width templates work
+  on posts, and run top-level sections with a background edge to edge.
+- **Starter child theme** (`voltas-theme-child.zip`) with a deep teal scheme.
+- **Hero with a wave** pattern.
+- Child theme generator: colour schemes, and a support contact written into the new theme.
+- Checks workflow: WordPress Coding Standards security, escaping and translation checks.
+
 ## 2.2.0 — 2026-12-05
 
 Design tools, accessible-first.

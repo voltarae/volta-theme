@@ -1,15 +1,46 @@
 # Volta's Theme
 
-An accessible-first, lightweight WordPress theme by **[Volta Rae](https://voltarae.com/)**.
+An accessible-first, lightweight WordPress theme by **[Volta Rae](https://voltarae.com/)**, with a
+setup wizard, so a new site goes from fresh install to finished pages in a few minutes.
 Free to use under the GPL. If you'd like a site built on it, or help with yours,
 [get in touch with Volta](https://voltarae.com/).
 
-Each site is a small child theme on top of this parent. Client child themes are kept private
-and are not in this repository; each one has `Template: voltas-theme` and `Update URI: false`.
-Every release builds `voltas-theme.zip`.
+![A site made with the setup wizard and the starter child theme](docs/screenshots/home.png)
+
+## Install
+
+1. Download **`voltas-theme.zip`** and **`voltas-theme-child.zip`** from the
+   [latest release](https://github.com/voltarae/volta-theme/releases/latest).
+2. In WordPress: **Appearance → Themes → Add New → Upload Theme**. Upload Volta's Theme first,
+   then the child theme, and activate the child theme.
+3. Follow **Appearance → Volta's Theme → Set up**. A notice on the Dashboard points there.
+
+Use the child theme so your own changes are never overwritten when Volta's Theme updates.
+Most people never touch a file: everything below is a setting.
 
 ## What you get
 
+- **Setup wizard** (Appearance → Volta's Theme → Set up), six short steps that can each be
+  skipped or redone:
+  1. Site name, tagline and time zone.
+  2. Logo, one of six colour schemes (every one checked for readable contrast) or your own
+     colours, with a warning if a pair is hard to read, and the header layout.
+  3. Contact details for the top bar and footer.
+  4. Starter pages built from the theme's sections (Home, About, Services, Contact, News,
+     Accessibility), with the main and footer menus and the front page set.
+  5. WordPress's own defaults: readable web addresses, the "Hello world!" post and Sample
+     Page moved to the Trash (only if unedited), comments off, search engine visibility.
+  6. Branding.
+- **Branding** (Appearance → Volta's Theme → Branding): the site's logo and colours on the
+  log-in page, the WordPress menu hidden from the admin bar, WordPress news removed from the
+  Dashboard, your own Dashboard footer text, a **Help with your site** box saying who looks
+  after the site, and the footer's copyright line (`© {year} {name}`).
+- **Section shapes**: waves, layered waves, curves, arches, slants, arrows and zigzags on the
+  top or bottom edge of any Group or Cover block, in any palette colour, three heights,
+  mirrored if you like. Pure CSS: no images, no scripts, nothing for screen readers to trip on.
+- **Page templates**: *Full width, no title*, *Full width, with title* (sections with a
+  background run edge to edge, text stays a readable width) and *Blank canvas* (no header or
+  footer, for landing pages). All three work on posts too.
 - **The block editor, no page builder.** Pages stay fast and small, and the content keeps
   working if the theme is ever switched off: every setting is saved as a class name.
 - **Design tools in the editor**
@@ -18,9 +49,9 @@ Every release builds `voltas-theme.zip`.
   - **Responsive panel** on layout blocks: hide on phones, tablets or desktops; stack columns
     on tablets; reverse the order when stacked.
   - **Section styles** for Group and Columns: plain, light, dark, brand colour.
-  - **Patterns** (Patterns → Site sections): hero, hero slider, features, services, image and
-    text, team, testimonials, stats, pricing, FAQ, gallery, call to action, page header,
-    accessibility statement.
+  - **Patterns** (Patterns → Site sections): hero, hero with a wave, hero slider, features,
+    services, image and text, team, testimonials, stats, pricing, FAQ, gallery, call to action,
+    page header, accessibility statement.
 - **Forms**: Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable and Ninja Forms
   get the same accessible look (visible labels, 44px fields, focus rings, errors shown with an
   icon and words, not colour alone). Pair them with a honeypot or Cloudflare Turnstile.
@@ -31,6 +62,14 @@ Every release builds `voltas-theme.zip`.
 - **Translation ready** (`languages/voltas-theme.pot`) with right-to-left support.
 - **Editing your site** under Dashboard: a plain-words guide for the people who run the site.
 - **Safe updates** from this repository's GitHub releases (below).
+
+| Section shapes | Setup: logo and colours |
+|---|---|
+| ![Section shapes](docs/screenshots/dividers.png) | ![The colours step of the setup](docs/screenshots/setup.png) |
+
+| Branded log-in page | Dashboard with "Help with your site" |
+|---|---|
+| ![Log-in page in the site's colours](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
 
 ## Accessibility
 
@@ -98,11 +137,36 @@ Change the `Update URI:` line in `style.css` (`https://github.com/OWNER/REPO`). 
 with a GitHub Update URI is handled the same way, including child themes with their own
 repositories.
 
-## Building a new site
+## Child themes
 
-**Appearance → Volta's Theme → New child theme**: name, colours, header layout, heading
-font, contact details. It creates the child theme on the site or downloads it as a zip (with
-its own release workflow if you give it a repository).
+### The starter child theme
+
+`themes/voltas-theme-child/` is a finished child theme with a deep teal colour scheme and the
+logo on the left. Every release builds `voltas-theme-child.zip`. It never updates itself
+(`Update URI: false`), so changes made to it are safe.
+
+### How the child theme generator works
+
+**Appearance → Volta's Theme → New child theme** makes a child theme for one site, without
+writing any code:
+
+1. You fill in a form: the theme's name, a colour scheme (or your own colours), the header
+   layout, the headings font, the site's contact details, and who looks after the site.
+2. The generator writes these files from your answers:
+   - `style.css`: the theme's name and `Template: voltas-theme`, which is what makes it a child
+     of Volta's Theme;
+   - `theme.json`: your six colours;
+   - `functions.php`: your contact details, header layout and support contact, as starting
+     values for the theme's filters;
+   - `screenshot.png`: a picture of your colours for the Themes screen;
+   - `README.md`, and with a GitHub repository, a release workflow so it updates like the parent.
+3. **Create on this site** writes the folder into `wp-content/themes/` so you can activate it
+   at once. **Download as zip** gives you the same files to keep in a private repository or
+   upload to another site.
+
+Nothing is copied from the parent: the child only holds what's different, so it keeps working
+through every update of Volta's Theme. Everything it sets is only a starting value; the site
+owner can still change it in the Set up, Branding and Customize screens.
 
 A child theme is usually three files:
 
@@ -130,8 +194,11 @@ Patterns, block styles, header and footer all use these, so recolouring a site i
 
 | Filter | Use |
 |---|---|
-| `volta_features` | `topbar`, `footer-contact`, `builder-cleanup`, `patterns`, `child-generator`, `client-guide` on/off |
-| `volta_business_defaults` | Default phone, email, address, footer heading… (editable in the Customizer) |
+| `volta_features` | `topbar`, `footer-contact`, `builder-cleanup`, `patterns`, `child-generator`, `client-guide`, `branding`, `setup-wizard`, `dividers` on/off |
+| `volta_branding_defaults` | Log-in page, Dashboard tidy-up, admin footer text, support contact (editable under Branding) |
+| `volta_color_schemes` | Add or change the ready-made colour schemes in the setup |
+| `volta_starter_pages` | The pages the setup offers to make, and the patterns each is built from |
+| `volta_business_defaults` | Default phone, email, address, footer heading, copyright line… (editable in the Customizer) |
 | `volta_layout_defaults` | `header_layout` (`centered`/`inline`), `sticky_header`, `show_credit` |
 | `volta_credit` | Footer credit HTML ("Website by Volta Rae"); return `''` to remove it |
 | `volta_breadcrumbs` | Breadcrumb HTML from the SEO plugin |
@@ -159,8 +226,16 @@ Copy any file from `template-parts/` into the child theme at the same path to re
 `is-style-checklist` (List), `is-style-offset-shadow` (Image), `is-style-feature` and
 `is-style-notch` (Group), `is-style-section-plain|light|dark|brand` (Group; light and dark on
 Columns too), `.v-card`, `.v-quote`, `.v-price`, `.v-stat-number`, `.v-center` (text that stays centred in every WordPress version),
-`.v-team` (team photo grid). Page template **Full width, no title** for pages that start
-with their own hero.
+`.v-team` (team photo grid).
+
+Section shapes are classes too: `v-div-top-<shape>` and `v-div-bottom-<shape>` (`wave`,
+`layers`, `curve`, `arch`, `slant`, `triangle`, `zigzag`), `v-div-c-top-<colour>` and
+`v-div-c-bottom-<colour>` for the neighbouring section's colour, `v-div-sm`, `v-div-lg` and
+`v-div-flip`. The shapes are drawn by `tools/make-dividers.py`; run it after changing one.
+
+Colours chosen in the setup are saved in the `volta_palette` option and laid over
+`theme.json` (parent, then child) with the `wp_theme_json_data_theme` filter; colours set in
+the Site Editor still win.
 
 ## How the update pieces fit
 
@@ -186,8 +261,11 @@ theme generator puts into new child themes; keep the two in sync.
 ## Development
 
 - `python3 tools/make-pot.py` refreshes `languages/voltas-theme.pot` after changing text.
+- `python3 tools/make-dividers.py` rebuilds `assets/css/dividers.css` after changing a shape.
 - The **Checks** workflow runs on every push: PHP syntax on 7.4 and 8.3, JavaScript and JSON
-  syntax, and that the translation file is up to date.
+  syntax, WordPress Coding Standards' security, escaping and translation checks
+  (`phpcs.xml.dist`), and that the generated translation and shapes files are up to date.
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 - Editor scripts have no build step (plain `wp.*` globals) in `assets/js/editor/blocks.js`.
   Block metadata is in `blocks/`. Front-end scripts load only on pages that use them.
 

@@ -1,0 +1,28 @@
+/*
+Theme Name:        Volta's Theme Child
+Theme URI:         https://github.com/voltarae/volta-theme
+Description:       A ready-to-use child theme for Volta's Theme, with a deep teal colour scheme. Install Volta's Theme first, then this. Change the colours in theme.json (or with Appearance > Volta's Theme > Set up), and put your own styles here.
+Author:            Volta Rae
+Author URI:        https://voltarae.com/
+Template:          voltas-theme
+Version:           2.3.0
+Requires at least: 6.6
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       voltas-theme-child
+Update URI:        false
+*/
+
+/*
+ * Your own styles. This file loads after Volta's Theme, so anything here wins.
+ *
+ * Colours come from theme.json. Tokens you can change here:
+ *   --v-topbar-bg, --v-topbar-text, --v-header-bg, --v-header-text,
+ *   --v-menu-text, --v-menu-hover, --v-menu-transform, --v-menu-spacing,
+ *   --v-footer-bg, --v-footer-text, --v-footer-bottom-bg, --v-footer-bottom-text,
+ *   --v-logo-max, --v-radius, --v-gutter
+ */
+:root {
+	/* --v-radius: 8px; */
+}

@@ -67,6 +67,7 @@ function volta_customize_register( $wp_customize ) {
 		'topbar_city'    => array( 'volta_business', __( 'Short location for the top bar', 'voltas-theme' ), 'text', 'sanitize_text_field' ),
 		'footer_heading' => array( 'volta_business', __( 'Footer heading', 'voltas-theme' ), 'text', 'sanitize_text_field' ),
 		'copyright_name' => array( 'volta_business', __( 'Copyright name (blank uses the site title)', 'voltas-theme' ), 'text', 'sanitize_text_field' ),
+		'copyright_text' => array( 'volta_business', __( 'Copyright line ({year} and {name} are filled in)', 'voltas-theme' ), 'text', 'sanitize_text_field' ),
 		'show_topbar'    => array( 'volta_layout', __( 'Show the contact bar above the header', 'voltas-theme' ), 'checkbox', 'volta_sanitize_checkbox' ),
 		'sticky_header'  => array( 'volta_layout', __( 'Keep the header at the top while scrolling', 'voltas-theme' ), 'checkbox', 'volta_sanitize_checkbox' ),
 		'show_credit'    => array( 'volta_layout', __( 'Show "Website by Volta Rae" in the footer', 'voltas-theme' ), 'checkbox', 'volta_sanitize_checkbox' ),

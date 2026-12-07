@@ -245,6 +245,16 @@ a:hover { color: var(--v-accent); }
 
 .entry-content { padding-bottom: clamp(2rem, 6vw, 4rem); }
 .v-template-full .entry-content { padding-bottom: 0; }
+.v-entry-header--wide { max-width: var(--v-wide); }
+
+/* Full-width templates: top-level sections with a background run edge to edge; text inside
+   stays a readable width (Group keeps its own content width; Cover text stops at the wide width). */
+.v-template-full .entry-content > :is(.wp-block-group, .wp-block-cover).has-background:not(.alignwide):not(.alignleft):not(.alignright),
+.v-template-full .entry-content > .wp-block-cover:not(.alignwide):not(.alignleft):not(.alignright) {
+	max-width: none; width: 100%; margin-left: 0; margin-right: 0;
+}
+.v-template-full .entry-content > .wp-block-cover > .wp-block-cover__inner-container { max-width: var(--v-wide); margin-left: auto; margin-right: auto; }
+.v-template-full .entry-content > .has-background + .has-background { margin-top: 0; }
 .v-content-area > .entry-content:first-child,
 .v-entry-header + .entry-content { padding-top: 1.5rem; }
 

@@ -78,6 +78,23 @@ final class Volta_Admin {
 			return;
 		}
 		wp_enqueue_style( 'volta-admin', VOLTA_THEME_URI . '/assets/css/admin.css', array(), VOLTA_THEME_VERSION );
+		wp_enqueue_media();
+		wp_enqueue_script( 'volta-admin-setup', VOLTA_THEME_URI . '/assets/js/admin-setup.js', array( 'jquery' ), VOLTA_THEME_VERSION, true );
+		wp_localize_script(
+			'volta-admin-setup',
+			'voltaSetup',
+			array(
+				'pick'    => __( 'Choose a logo', 'voltas-theme' ),
+				'use'     => __( 'Use this image', 'voltas-theme' ),
+				'schemes' => array_map(
+					function ( $scheme ) {
+						return $scheme['colors'];
+					},
+					volta_color_schemes()
+				),
+				'theme'   => volta_file_palette(),
+			)
+		);
 		wp_enqueue_script( 'volta-safe-update', VOLTA_THEME_URI . '/assets/js/safe-update.js', array(), VOLTA_THEME_VERSION, true );
 		wp_localize_script(
 			'volta-safe-update',
@@ -153,16 +170,20 @@ final class Volta_Admin {
 	 * Render the screen.
 	 */
 	public static function render() {
-		$tabs = array(
-			'updates' => __( 'Updates', 'voltas-theme' ),
-		);
+		$tabs = array();
+		if ( Volta_Setup_Wizard::allowed() ) {
+			$tabs['setup'] = __( 'Set up', 'voltas-theme' );
+		}
+		$tabs['branding'] = __( 'Branding', 'voltas-theme' );
+		$tabs['updates']  = __( 'Updates', 'voltas-theme' );
 		if ( volta_feature( 'child-generator' ) && current_user_can( 'install_themes' ) ) {
 			$tabs['child'] = __( 'New child theme', 'voltas-theme' );
 		}
 		$tabs['guide'] = __( 'Guide', 'voltas-theme' );
 
-		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'updates'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$tab = isset( $tabs[ $tab ] ) ? $tab : 'updates';
+		$first = isset( $tabs['setup'] ) && ! Volta_Setup_Wizard::finished() ? 'setup' : 'updates';
+		$tab   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : $first; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab   = isset( $tabs[ $tab ] ) ? $tab : $first;
 		?>
 		<div class="wrap volta-admin">
 			<h1><?php esc_html_e( "Volta's Theme", 'voltas-theme' ); ?> <span class="volta-version"><?php echo esc_html( VOLTA_THEME_VERSION ); ?></span></h1>
@@ -172,7 +193,11 @@ final class Volta_Admin {
 				<?php endforeach; ?>
 			</nav>
 			<?php
-			if ( 'child' === $tab ) {
+			if ( 'setup' === $tab ) {
+				Volta_Setup_Wizard::render();
+			} elseif ( 'branding' === $tab ) {
+				Volta_Branding::render();
+			} elseif ( 'child' === $tab ) {
 				Volta_Child_Generator::render();
 			} elseif ( 'guide' === $tab ) {
 				self::render_guide();
@@ -378,6 +403,8 @@ final class Volta_Admin {
 				<li><?php esc_html_e( 'Slider block: accessible carousel for images, covers or whole sections. Autoplay is off by default and never runs for visitors who ask for reduced motion.', 'voltas-theme' ); ?></li>
 				<li><?php esc_html_e( 'Lightbox: turn on "Enlarge images on click" on any Image or Gallery block.', 'voltas-theme' ); ?></li>
 				<li><?php esc_html_e( 'Responsive panel on layout blocks: hide per screen size, stack columns on tablets, reverse the order when stacked.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Section shapes on Group and Cover blocks: waves, curves, arches, slants, arrows and zigzags along the top or bottom edge.', 'voltas-theme' ); ?></li>
+				<li><?php esc_html_e( 'Page templates: Full width, no title; Full width, with title; Blank canvas (no header or footer).', 'voltas-theme' ); ?></li>
 				<li><?php esc_html_e( 'Section styles on Group and Columns (plain, light, dark, brand colour) and patterns under Patterns > Site sections.', 'voltas-theme' ); ?></li>
 				<li><?php esc_html_e( 'Forms from Gravity Forms, WPForms, Contact Form 7, Fluent Forms, Formidable and Ninja Forms pick up the theme\'s accessible field styles.', 'voltas-theme' ); ?></li>
 				<li><?php esc_html_e( 'Site editors get Dashboard > Editing your site, a plain-words guide.', 'voltas-theme' ); ?></li>

@@ -23,6 +23,9 @@ defined( 'ABSPATH' ) || exit;
  * - patterns:        the framework's block patterns.
  * - child-generator: the "New child theme" screen.
  * - client-guide:    Dashboard > Editing your site, a plain-words guide for the site's editors.
+ * - branding:        the site's logo and colours on the log-in page, a tidier Dashboard, admin footer text.
+ * - setup-wizard:    Appearance > Volta's Theme > Set up, a step-by-step setup for new sites.
+ * - dividers:        shaped section dividers (waves, curves, slants) on Group and Cover blocks.
  *
  * @return array<string,bool>
  */
@@ -36,6 +39,9 @@ function volta_features() {
 			'patterns'        => true,
 			'child-generator' => true,
 			'client-guide'    => true,
+			'branding'        => true,
+			'setup-wizard'    => true,
+			'dividers'        => true,
 		)
 	);
 }
@@ -70,6 +76,8 @@ function volta_business_defaults() {
 			'footer_heading' => __( 'Get in touch', 'voltas-theme' ),
 			'show_map'       => false,
 			'copyright_name' => '',
+			/* translators: {year} and {name} are filled in; keep them as they are. */
+			'copyright_text' => __( '&copy; {year} {name}', 'voltas-theme' ),
 		)
 	);
 }

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="v-footer-bottom">
 	<div class="v-footer-bottom__inner">
-		<p style="margin:0">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( volta_copyright_name() ); ?></a></p>
+		<p style="margin:0"><?php volta_copyright_line(); ?></p>
 		<?php
 		volta_credit();
 		if ( has_nav_menu( 'footer-menu' ) ) {

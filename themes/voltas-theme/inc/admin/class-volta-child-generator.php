@@ -24,19 +24,18 @@ final class Volta_Child_Generator {
 	}
 
 	/**
-	 * Default palette (the parent's).
+	 * Palette fields: name and the parent's default colour.
 	 *
 	 * @return array<string,array{0:string,1:string}>
 	 */
 	private static function palette_fields() {
-		return array(
-			'primary'   => array( __( 'Primary (brand dark)', 'voltas-theme' ), '#1F3A5F' ),
-			'secondary' => array( __( 'Secondary (brand mid)', 'voltas-theme' ), '#8A9BB0' ),
-			'accent'    => array( __( 'Accent (dark, behind light text)', 'voltas-theme' ), '#4A5A6E' ),
-			'surface'   => array( __( 'Surface (light sections)', 'voltas-theme' ), '#F2F0EB' ),
-			'base'      => array( __( 'Base (page background)', 'voltas-theme' ), '#FFFFFF' ),
-			'contrast'  => array( __( 'Contrast (body text)', 'voltas-theme' ), '#1C232B' ),
-		);
+		$navy = volta_color_schemes();
+		$navy = isset( $navy['navy'] ) ? $navy['navy']['colors'] : array();
+		$out  = array();
+		foreach ( volta_palette_slugs() as $slug => $name ) {
+			$out[ $slug ] = array( $name, isset( $navy[ $slug ] ) ? $navy[ $slug ] : '#FFFFFF' );
+		}
+		return $out;
 	}
 
 	/**
@@ -86,15 +85,41 @@ final class Volta_Child_Generator {
 					<td><label><input type="checkbox" name="builder_cleanup" value="1"> <?php esc_html_e( 'Moving off a page builder: hide its leftover shortcodes and list pages that still need rebuilding', 'voltas-theme' ); ?></label></td></tr>
 			</table>
 
-			<h2><?php esc_html_e( 'Colours', 'voltas-theme' ); ?></h2>
-			<div class="volta-gen-grid">
-				<?php foreach ( self::palette_fields() as $slug => $field ) : ?>
-					<div>
-						<label for="vg-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $field[0] ); ?></label>
-						<input type="color" id="vg-<?php echo esc_attr( $slug ); ?>" name="color[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( $field[1] ) ); ?>">
-					</div>
+			<fieldset class="volta-schemes">
+				<legend><h2><?php esc_html_e( 'Colours', 'voltas-theme' ); ?></h2></legend>
+				<p><?php esc_html_e( 'Start from a ready-made scheme, then change any colour. They are written into the new theme\'s theme.json.', 'voltas-theme' ); ?></p>
+				<?php foreach ( volta_color_schemes() as $key => $scheme ) : ?>
+					<label class="volta-scheme">
+						<input type="radio" name="scheme" value="<?php echo esc_attr( $key ); ?>" <?php checked( 'navy', $key ); ?>>
+						<span class="volta-scheme__name"><?php echo esc_html( $scheme['name'] ); ?></span>
+						<span class="volta-swatches" aria-hidden="true">
+							<?php foreach ( $scheme['colors'] as $hex ) : ?>
+								<span style="background:<?php echo esc_attr( $hex ); ?>"></span>
+							<?php endforeach; ?>
+						</span>
+					</label>
 				<?php endforeach; ?>
-			</div>
+				<label class="volta-scheme">
+					<input type="radio" name="scheme" value="custom">
+					<span class="volta-scheme__name"><?php esc_html_e( 'My own colours', 'voltas-theme' ); ?></span>
+				</label>
+				<div class="volta-gen-grid volta-custom-colors">
+					<?php foreach ( self::palette_fields() as $slug => $field ) : ?>
+						<div>
+							<label for="vs-c-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $field[0] ); ?></label>
+							<input type="color" id="vs-c-<?php echo esc_attr( $slug ); ?>" name="color[<?php echo esc_attr( $slug ); ?>]" value="<?php echo esc_attr( strtolower( $field[1] ) ); ?>">
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</fieldset>
+
+			<h2><?php esc_html_e( 'Who looks after the site', 'voltas-theme' ); ?></h2>
+			<p><?php esc_html_e( 'Shown on the site\'s Dashboard in a "Help with your site" box. Leave blank to hide it.', 'voltas-theme' ); ?></p>
+			<table class="form-table" role="presentation">
+				<tr><th><label for="vg-sname"><?php esc_html_e( 'Name or company', 'voltas-theme' ); ?></label></th><td><input id="vg-sname" name="support_name" class="regular-text" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>"></td></tr>
+				<tr><th><label for="vg-semail"><?php esc_html_e( 'Email', 'voltas-theme' ); ?></label></th><td><input id="vg-semail" name="support_email" type="email" class="regular-text" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>"></td></tr>
+				<tr><th><label for="vg-surl"><?php esc_html_e( 'Website', 'voltas-theme' ); ?></label></th><td><input id="vg-surl" name="support_url" type="url" class="regular-text"></td></tr>
+			</table>
 
 			<h2><?php esc_html_e( 'Contact details (shown in the top bar and footer)', 'voltas-theme' ); ?></h2>
 			<table class="form-table" role="presentation">
@@ -170,6 +195,11 @@ final class Volta_Child_Generator {
 			$args['contact'][ $key ] = isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
 		}
 		$args['contact']['email'] = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		$args['support']          = array(
+			'support_name'  => isset( $_POST['support_name'] ) ? sanitize_text_field( wp_unslash( $_POST['support_name'] ) ) : '',
+			'support_email' => isset( $_POST['support_email'] ) ? sanitize_email( wp_unslash( $_POST['support_email'] ) ) : '',
+			'support_url'   => isset( $_POST['support_url'] ) ? esc_url_raw( wp_unslash( $_POST['support_url'] ) ) : '',
+		);
 		$mode                     = isset( $_POST['mode'] ) && 'zip' === $_POST['mode'] ? 'zip' : 'install';
 		// phpcs:enable
 
@@ -273,6 +303,12 @@ final class Volta_Child_Generator {
 		foreach ( $a['contact'] as $key => $value ) {
 			$contact .= "\t\t\t\t" . self::php_str( $key ) . ' => ' . self::php_str( $value ) . ",\n";
 		}
+		$support = '';
+		foreach ( isset( $a['support'] ) ? (array) $a['support'] : array() as $key => $value ) {
+			if ( '' !== (string) $value ) {
+				$support .= "\t\t\$branding[" . self::php_str( $key ) . '] = ' . self::php_str( $value ) . ";\n";
+			}
+		}
 		$functions = "<?php\n/**\n * " . $header['name'] . " — child theme of Volta's Theme.\n *\n"
 			. " * Change behaviour with the parent's filters rather than copying its files.\n"
 			. " * See the parent theme's README for every hook.\n *\n * @package {$package}\n */\n\n"
@@ -281,6 +317,8 @@ final class Volta_Child_Generator {
 			. "add_filter(\n\t'volta_business_defaults',\n\tfunction ( \$defaults ) {\n\t\treturn array_merge(\n\t\t\t\$defaults,\n\t\t\tarray(\n{$contact}\t\t\t)\n\t\t);\n\t}\n);\n\n"
 			. "/**\n * Layout defaults.\n */\n"
 			. "add_filter(\n\t'volta_layout_defaults',\n\tfunction ( \$defaults ) {\n\t\t\$defaults['header_layout'] = " . self::php_str( $a['header_layout'] ) . ";\n\t\treturn \$defaults;\n\t}\n);\n\n"
+			. "/**\n * Branding: the log-in page, the Dashboard and who to ask for help. The site owner can\n * change these under Appearance > Volta's Theme > Branding.\n */\n"
+			. "add_filter(\n\t'volta_branding_defaults',\n\tfunction ( \$branding ) {\n{$support}\t\t// \$branding['admin_footer'] = 'Website for {site}';\n\t\treturn \$branding;\n\t}\n);\n\n"
 			. "/**\n * Framework features.\n */\n"
 			. "add_filter(\n\t'volta_features',\n\tfunction ( \$features ) {\n{$features}\t\treturn \$features;\n\t}\n);\n";
 

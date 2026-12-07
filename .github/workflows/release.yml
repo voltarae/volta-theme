@@ -1,4 +1,5 @@
-# Builds one zip per theme in themes/ and attaches them all to each published release.
+# Builds one zip per theme in themes/ (Volta's Theme and the starter child theme) and attaches
+# them all to each published release.
 #
 # Release: GitHub > Releases > Draft a new release > tag higher than the last (v2.1.0)
 # > write what changed > Publish. Every theme's style.css Version is stamped from the tag,

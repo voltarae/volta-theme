@@ -27,6 +27,7 @@ require_once VOLTA_THEME_DIR . '/inc/block-styles.php';
 require_once VOLTA_THEME_DIR . '/inc/blocks.php';
 require_once VOLTA_THEME_DIR . '/inc/builder-cleanup.php';
 require_once VOLTA_THEME_DIR . '/inc/branding.php';
+require_once VOLTA_THEME_DIR . '/inc/calling-card.php';
 
 // Updates from GitHub, safe-update workflow, admin screens.
 require_once VOLTA_THEME_DIR . '/inc/updates/class-volta-github-updater.php';

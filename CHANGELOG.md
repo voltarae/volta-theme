@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Calling Card**, an optional add-on: a contact card page (yoursite.com/card/ by default) with
+  tap to call and email, Add to Contacts, a QR code and Share. Off until you tick “Show my Calling
+  Card” in Customize → Calling Card. The number and email are fetched after the page loads, only
+  from the site's own pages, 30 times an hour per network. Child themes can drop it with the
+  `calling-card` feature switch. Its two files are under the GNU AGPL v3 or later.
+
 ## 2.4.0 — 2026-12-07
 
 Polish, and a demo.

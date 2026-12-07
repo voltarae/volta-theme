@@ -26,6 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * - branding:        the site's logo and colours on the log-in page, a tidier Dashboard, admin footer text.
  * - setup-wizard:    Appearance > Volta's Theme > Set up, a step-by-step setup for new sites.
  * - dividers:        shaped section dividers (waves, curves, slants) on Group and Cover blocks.
+ * - calling-card:    an optional contact card page (off until ticked in Customize > Calling Card).
  *
  * @return array<string,bool>
  */
@@ -42,6 +43,7 @@ function volta_features() {
 			'branding'        => true,
 			'setup-wizard'    => true,
 			'dividers'        => true,
+			'calling-card'    => true,
 		)
 	);
 }

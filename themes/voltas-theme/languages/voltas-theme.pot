@@ -535,7 +535,7 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
-#: inc/branding.php:349 inc/admin/class-volta-child-generator.php:118
+#: inc/branding.php:349 inc/calling-card.php:111 inc/admin/class-volta-child-generator.php:118
 msgid "Website"
 msgstr ""
 
@@ -587,7 +587,7 @@ msgstr ""
 msgid "See the log-in page"
 msgstr ""
 
-#: inc/branding.php:381 inc/framework.php:69 template-parts/footer/contact.php:42
+#: inc/branding.php:381 inc/framework.php:71 template-parts/footer/contact.php:42
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -601,6 +601,72 @@ msgstr ""
 
 #: inc/builder-cleanup.php:93
 msgid "(no title)"
+msgstr ""
+
+#: inc/calling-card.php:96
+msgid "Calling Card"
+msgstr ""
+
+#: inc/calling-card.php:97
+msgid "A contact card page people can save to their phone. Your phone number and email are loaded after the page opens, so they are not in its source. If a page already uses the address you pick, your page wins."
+msgstr ""
+
+#: inc/calling-card.php:103
+msgid "Show my Calling Card"
+msgstr ""
+
+#: inc/calling-card.php:104
+msgid "Page address (yoursite.com/card/)"
+msgstr ""
+
+#: inc/calling-card.php:105
+msgid "Name"
+msgstr ""
+
+#: inc/calling-card.php:106
+msgid "What you do"
+msgstr ""
+
+#: inc/calling-card.php:107
+msgid "Company"
+msgstr ""
+
+#: inc/calling-card.php:108
+msgid "Phone (leave empty to hide)"
+msgstr ""
+
+#: inc/calling-card.php:109
+msgid "Email (leave empty to hide)"
+msgstr ""
+
+#: inc/calling-card.php:110
+msgid "Instagram handle"
+msgstr ""
+
+#: inc/calling-card.php:143
+msgid "Button color"
+msgstr ""
+
+#: inc/calling-card.php:200
+msgid "Couldn’t load my number and email. Try again in a moment."
+msgstr ""
+
+#. translators:%s: the card owner's name.
+#: inc/calling-card.php:213
+#, php-format
+msgid "Contact card for %s"
+msgstr ""
+
+#: inc/calling-card.php:271
+msgid "This site has no Calling Card."
+msgstr ""
+
+#: inc/calling-card.php:276
+msgid "Open the card page to see these details."
+msgstr ""
+
+#: inc/calling-card.php:286
+msgid "Too many requests. Try again later."
 msgstr ""
 
 #: inc/colors.php:47
@@ -717,12 +783,12 @@ msgstr ""
 msgid "Logo left, menu right"
 msgstr ""
 
-#: inc/framework.php:100 patterns/hero-wave.php:25
+#: inc/framework.php:102 patterns/hero-wave.php:25
 msgid "Get in touch"
 msgstr ""
 
 #. translators:{year} and {name} are filled in; keep them as they are.
-#: inc/framework.php:104
+#: inc/framework.php:106
 msgid "&copy; {year} {name}"
 msgstr ""
 

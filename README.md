@@ -72,6 +72,12 @@ Most people never touch a file: everything below is a setting.
 - **Privacy**: no third-party scripts, fonts or CDNs. The optional footer map is the only
   outside content, and it's off by default.
 - **Translation ready** (`languages/voltas-theme.pot`) with right-to-left support.
+- **Calling Card** (optional, off until you turn it on): a contact card page at
+  yoursite.com/card/ with tap to call, tap to email, Add to Contacts, a QR code and Share. Fill
+  it in under Appearance → Customize → Site details & layout → Calling Card and tick “Show my
+  Calling Card”. The phone number and email load after the page opens, so they aren't in its
+  source. Make a stand-alone card at https://voltarae.com/calling-card/. Calling Card's files
+  (`inc/calling-card.php`, `assets/js/calling-card.js`) are under the GNU AGPL v3 or later.
 - **Editing your site** under Dashboard: a plain-words guide for the people who run the site.
 - **Safe updates** from this repository's GitHub releases (below).
 
@@ -238,7 +244,7 @@ Patterns, block styles, header and footer all use these, so recolouring a site i
 
 | Filter | Use |
 |---|---|
-| `volta_features` | `topbar`, `footer-contact`, `builder-cleanup`, `patterns`, `child-generator`, `client-guide`, `branding`, `setup-wizard`, `dividers` on/off |
+| `volta_features` | `topbar`, `footer-contact`, `builder-cleanup`, `patterns`, `child-generator`, `client-guide`, `branding`, `setup-wizard`, `dividers`, `calling-card` on/off |
 | `volta_branding_defaults` | Log-in page, Dashboard tidy-up, admin footer text, support contact (editable under Branding) |
 | `volta_color_schemes` | Add or change the ready-made colour schemes in the setup |
 | `volta_starter_pages` | The pages the setup offers to make, and the patterns each is built from |

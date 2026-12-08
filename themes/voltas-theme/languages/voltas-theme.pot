@@ -713,8 +713,12 @@ msgstr ""
 msgid "Links and headings on the page background"
 msgstr ""
 
+#: inc/colors.php:174
+msgid "Buttons on dark sections (primary text on the surface colour)"
+msgstr ""
+
 #. translators:1: where the colours meet, 2: contrast ratio such as 3.2.
-#: inc/colors.php:183
+#: inc/colors.php:184
 #, php-format
 msgid "%1$s is hard to read (contrast %2$s:1; it needs at least 4.5:1)."
 msgstr ""

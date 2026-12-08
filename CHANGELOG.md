@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Buttons no longer vanish on hover.** The text-link hover colour was also landing on buttons,
+  turning their text the same colour as their hover background. Text links only now.
+- **Buttons on coloured bands** (a Group set to the primary, accent or text colour, as well as the
+  Dark and Brand section styles) turn light, and go white on hover and focus, so they never melt
+  into the band. Outline buttons fill in on hover and focus.
+- **Links on coloured bands** take the band's light text colour and thicken their underline on
+  hover, instead of staying the primary colour (unreadable on dark backgrounds).
+- **Escape closes a dropdown menu** opened by hover or focus (WCAG 1.4.13).
+- The setup's colour check also tests buttons on dark sections (primary on surface).
+
 - **Calling Card**, an optional add-on: a contact card page (yoursite.com/card/ by default) with
   tap to call and email, Add to Contacts, a QR code and Share. Off until you tick “Show my Calling
   Card” in Customize → Calling Card. The number and email are fetched after the page loads, only

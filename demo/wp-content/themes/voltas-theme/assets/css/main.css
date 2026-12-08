@@ -61,7 +61,8 @@ body {
 img, video, iframe { max-width: 100%; height: auto; }
 
 a { color: var(--v-primary); text-underline-offset: 0.15em; }
-a:hover { color: var(--v-accent); }
+/* Text links only: buttons are links too, and this must not turn their text the colour of their hover background. */
+a:where(:not(.wp-element-button, .wp-block-button__link)):hover { color: var(--v-accent); }
 
 :focus-visible { outline: var(--v-focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--v-base); }
 /* Light focus ring on dark backgrounds (header bar, footer, dark sections). */
@@ -198,6 +199,7 @@ a:hover { color: var(--v-accent); }
 }
 .v-menu li:hover > .sub-menu,
 .v-menu li:focus-within > .sub-menu { display: block; }
+.v-menu li.v-dismissed > .sub-menu { display: none; }
 .v-menu .sub-menu a { letter-spacing: 0.06em; text-transform: none; color: var(--v-accent); }
 
 /* Header layout "inline": logo left, menu right (Customizer > Volta's Theme > Layout) */

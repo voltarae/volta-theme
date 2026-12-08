@@ -76,7 +76,9 @@ Most people never touch a file: everything below is a setting.
   yoursite.com/card/ with tap to call, tap to email, Add to Contacts, a QR code and Share. Fill
   it in under Appearance → Customize → Site details & layout → Calling Card and tick “Show my
   Calling Card”. The phone number and email load after the page opens, so they aren't in its
-  source. Make a stand-alone card at https://voltarae.com/calling-card/. Calling Card's files
+  source. You can put a lightning bolt or an emoji in the middle of the QR code. Make a stand-alone
+  card at https://voltarae.com/calling-card/; its code is at https://github.com/voltarae/calling-card
+  (keep `assets/js/calling-card.js` the same as `calling-card.js` there). Calling Card's files
   (`inc/calling-card.php`, `assets/js/calling-card.js`) are under the GNU AGPL v3 or later.
 - **Editing your site** under Dashboard: a plain-words guide for the people who run the site.
 - **Safe updates** from this repository's GitHub releases (below).

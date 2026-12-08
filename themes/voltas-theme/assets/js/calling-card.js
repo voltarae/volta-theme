@@ -1720,14 +1720,33 @@ var qrcode = function() {
     return L.join("\r\n") + (short ? "" : "\r\n");
   }
 
-  /** A QR code drawn in round dots, with solid corner eyes every camera reads. */
-  function qrSvg(text) {
+  /** Volta Rae's lightning bolt, the one in the middle of her logo (78 × 195 units, from 326, 7.5). */
+  var BOLT = "M404 7.5 L341 99 L371 96 L326 202.5 L396 78.5 L367.5 80 Z";
+
+  /** What goes in the middle of the QR code: "bolt", one emoji (or a short word), or "" for none. */
+  function qrMark(v) {
+    v = String(v == null ? "" : v).trim();
+    if (!v || v === "none") return "";
+    if (v === "bolt") return "bolt";
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      var it = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(v)[Symbol.iterator](), first = it.next();
+      return first.done ? "" : first.value.segment;
+    }
+    return Array.from(v).slice(0, 2).join("");
+  }
+
+  /** A QR code drawn in round dots, with solid corner eyes every camera reads. With a mark, a picture sits in the
+      middle: the code then uses the highest error correction (H), so it still scans with the middle covered. */
+  function qrSvg(text, mark) {
+    mark = qrMark(mark);
     qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
-    var q = qrcode(0, "M"); q.addData(text); q.make();
+    var q = qrcode(0, mark ? "H" : "M"); q.addData(text); q.make();
     var n = q.getModuleCount(), m = 2, size = n + m * 2, o = [];
+    var k = 0, lo = 0, hi = -1;
+    if (mark) { k = Math.round(n * 0.26); if (k % 2 !== n % 2) k++; lo = (n - k) / 2; hi = lo + k - 1; }
     function inEye(r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); }
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
-      if (inEye(r, c) || !q.isDark(r, c)) continue;
+      if (inEye(r, c) || !q.isDark(r, c) || (r >= lo && r <= hi && c >= lo && c <= hi)) continue;
       o.push('<circle cx="' + (c + m + .5) + '" cy="' + (r + m + .5) + '" r=".46"/>');
     }
     [[0, 0], [0, n - 7], [n - 7, 0]].forEach(function (e) {
@@ -1736,7 +1755,18 @@ var qrcode = function() {
       o.push('<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" rx=".4" fill="#fff"/>');
       o.push('<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx=".3"/>');
     });
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="QR code"><rect width="' + size + '" height="' + size + '" fill="#fff"/><g fill="#0d0d0d">' + o.join("") + "</g></svg>";
+    var mid = "";
+    if (mark) {
+      var x0 = lo + m, w = k;
+      mid = '<rect x="' + (x0 + .25) + '" y="' + (x0 + .25) + '" width="' + (w - .5) + '" height="' + (w - .5) + '" rx="' + (w * .18) + '" fill="#fff" stroke="#0d0d0d" stroke-width=".35"/>';
+      if (mark === "bolt") {
+        var sc = (w * .74) / 195, tx = x0 + (w - 78 * sc) / 2 - 326 * sc, ty = x0 + (w - 195 * sc) / 2 - 7.5 * sc;
+        mid += '<path d="' + BOLT + '" transform="translate(' + tx + " " + ty + ") scale(" + sc + ')" fill="#fff" stroke="#0d0d0d" stroke-width="' + (0.42 / sc) + '" stroke-linejoin="miter" stroke-miterlimit="8"/>';
+      } else {
+        mid += '<text x="' + (x0 + w / 2) + '" y="' + (x0 + w / 2) + '" font-size="' + (w * .62) + '" text-anchor="middle" dominant-baseline="central">' + esc(mark) + "</text>";
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="QR code"><rect width="' + size + '" height="' + size + '" fill="#fff"/><g fill="#0d0d0d">' + o.join("") + "</g>" + mid + "</svg>";
   }
 
   function addStyle() {
@@ -1781,7 +1811,7 @@ var qrcode = function() {
         '<div class="cc-big" hidden role="dialog" aria-modal="true" aria-label="QR code, full screen"><div class="cc-qr cc-bigqr"></div><p>Scan to save my contact</p><button type="button" class="cc-close">Done</button></div>' +
         '<div class="cc-toast" role="status" hidden></div></div>';
       var q = root.querySelector.bind(root);
-      var svg = qrSvg(ready ? vcard(D, true) : (D.page || (typeof location !== "undefined" ? location.href : "https://voltarae.com/calling-card/")));
+      var svg = qrSvg(ready ? vcard(D, true) : (D.page || (typeof location !== "undefined" ? location.href : "https://voltarae.com/calling-card/")), D.mark);
       q(".cc-scan .cc-qr").innerHTML = svg; q(".cc-bigqr").innerHTML = svg;
       if (opts.preview) return;
       var add = q(".cc-add");
@@ -1820,6 +1850,6 @@ var qrcode = function() {
   function hide(s) { return btoa(unescape(encodeURIComponent(String(s || "").split("").reverse().join("")))); }
   function unhide(s) { try { return decodeURIComponent(escape(atob(String(s || "")))).split("").reverse().join(""); } catch (e) { return ""; } }
 
-  var api = { render: render, vcard: vcard, qrSvg: qrSvg, tel: tel, hide: hide, unhide: unhide, css: CSS };
+  var api = { render: render, vcard: vcard, qrSvg: qrSvg, qrMark: qrMark, tel: tel, hide: hide, unhide: unhide, css: CSS };
   if (typeof window !== "undefined") window.CallingCard = api;
 })();

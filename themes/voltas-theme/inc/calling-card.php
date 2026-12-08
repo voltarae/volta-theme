@@ -49,6 +49,8 @@ function volta_card_option( $key ) {
 		'instagram' => '',
 		'website'   => home_url( '/' ),
 		'color'     => '#0d0d0d',
+		'qr'        => 'none',
+		'qr_emoji'  => '',
 	);
 	return get_theme_mod( 'volta_card_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
 }
@@ -73,6 +75,40 @@ function volta_card_sanitize_slug( $value ) {
 function volta_card_sanitize_instagram( $value ) {
 	$value = preg_replace( '~^(https?://)?(www\.)?instagram\.com/~i', '', trim( (string) $value ) );
 	return preg_replace( '/[^A-Za-z0-9._]/', '', $value );
+}
+
+/**
+ * Sanitize the QR code picture choice.
+ *
+ * @param string $value Raw value.
+ * @return string none, bolt or emoji.
+ */
+function volta_card_sanitize_qr( $value ) {
+	return in_array( $value, array( 'none', 'bolt', 'emoji' ), true ) ? $value : 'none';
+}
+
+/**
+ * Sanitize the QR code's emoji: a few characters of plain text (the card keeps the first one).
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function volta_card_sanitize_emoji( $value ) {
+	$value = trim( wp_strip_all_tags( (string) $value ) );
+	return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, 8 ) : substr( $value, 0, 32 );
+}
+
+/**
+ * What goes in the middle of the QR code, as the card script takes it: "bolt", an emoji, or "".
+ *
+ * @return string
+ */
+function volta_card_mark() {
+	$qr = volta_card_option( 'qr' );
+	if ( 'bolt' === $qr ) {
+		return 'bolt';
+	}
+	return 'emoji' === $qr ? (string) volta_card_option( 'qr_emoji' ) : '';
 }
 
 /**
@@ -145,6 +181,43 @@ function volta_card_customize_register( $wp_customize ) {
 			)
 		)
 	);
+
+	$wp_customize->add_setting(
+		'volta_card_qr',
+		array(
+			'default'           => 'none',
+			'sanitize_callback' => 'volta_card_sanitize_qr',
+		)
+	);
+	$wp_customize->add_control(
+		'volta_card_qr',
+		array(
+			'label'       => __( 'Picture in the QR code', 'voltas-theme' ),
+			'description' => __( 'The code still scans with a picture in the middle.', 'voltas-theme' ),
+			'section'     => 'volta_calling_card',
+			'type'        => 'radio',
+			'choices'     => array(
+				'none'  => __( 'None', 'voltas-theme' ),
+				'bolt'  => __( 'Lightning bolt', 'voltas-theme' ),
+				'emoji' => __( 'An emoji (type it below)', 'voltas-theme' ),
+			),
+		)
+	);
+	$wp_customize->add_setting(
+		'volta_card_qr_emoji',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'volta_card_sanitize_emoji',
+		)
+	);
+	$wp_customize->add_control(
+		'volta_card_qr_emoji',
+		array(
+			'label'   => __( 'Emoji for the QR code', 'voltas-theme' ),
+			'section' => 'volta_calling_card',
+			'type'    => 'text',
+		)
+	);
 }
 add_action( 'customize_register', 'volta_card_customize_register', 20 );
 
@@ -189,6 +262,7 @@ function volta_card_serve() {
 		'instagram' => (string) volta_card_option( 'instagram' ),
 		'website'   => (string) volta_card_option( 'website' ),
 		'color'     => (string) volta_card_option( 'color' ),
+		'mark'      => volta_card_mark(),
 		'page'      => volta_card_url(),
 		// Filled in by the request below; null shows "loading…", an empty string hides the row.
 		'phone'     => '' === (string) volta_card_option( 'phone' ) ? '' : null,

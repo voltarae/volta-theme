@@ -7,6 +7,9 @@
   Card” in Customize → Calling Card. The number and email are fetched after the page loads, only
   from the site's own pages, 30 times an hour per network. Child themes can drop it with the
   `calling-card` feature switch. Its two files are under the GNU AGPL v3 or later.
+- **Calling Card: a picture in the QR code.** Customize → Calling Card → Picture in the QR code: none,
+  a lightning bolt or an emoji, set in a white square in the middle. The code switches to its highest error
+  correction then, so it still scans. Same script as github.com/voltarae/calling-card.
 
 ## 2.4.0 — 2026-12-07
 

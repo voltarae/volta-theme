@@ -171,6 +171,7 @@ function volta_palette_warnings( $c ) {
 		array( 'contrast', 'base', __( 'Body text on the page background', 'voltas-theme' ) ),
 		array( 'contrast', 'surface', __( 'Body text on light sections', 'voltas-theme' ) ),
 		array( 'primary', 'base', __( 'Links and headings on the page background', 'voltas-theme' ) ),
+		array( 'primary', 'surface', __( 'Buttons on dark sections (primary text on the surface colour)', 'voltas-theme' ) ),
 	);
 	$out = array();
 	foreach ( $pairs as $pair ) {

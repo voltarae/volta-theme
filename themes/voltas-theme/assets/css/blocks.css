@@ -79,14 +79,20 @@
 .is-style-section-dark { background: var(--v-primary); }
 .is-style-section-brand { background: var(--v-accent); }
 :is(.is-style-section-dark, .is-style-section-brand) :is(h1, h2, h3, h4, h5, h6, .wp-block-heading),
-:is(.is-style-section-dark, .is-style-section-brand) a:not(.wp-block-button__link) { color: inherit; }
-/* Buttons flip to light on dark sections so they stay visible */
-:is(.is-style-section-dark, .is-style-section-brand) .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color, .has-contrast-background-color) a:not(.wp-block-button__link, .wp-element-button) { color: inherit; }
+/* Text links on dark backgrounds keep the band's light text colour; hover thickens the underline instead. */
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color, .has-contrast-background-color) a:not(.wp-block-button__link, .wp-element-button):hover { color: inherit; text-decoration-thickness: 2px; }
+/* Buttons flip to light on dark backgrounds (section presets, or a Group given the
+   primary, accent or night colour) so they never blend into the band behind them. */
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color, .has-contrast-background-color) .wp-block-button:where(:not(.is-style-outline)) .wp-block-button__link:where(:not(.has-background)) {
 	background: var(--v-surface);
 	color: var(--v-primary);
 }
-:is(.is-style-section-dark, .is-style-section-brand) .wp-block-button.is-style-outline .wp-block-button__link:not(.has-text-color) { color: var(--v-surface); border-color: currentColor; }
-:is(.is-style-section-dark, .is-style-section-brand) .wp-block-button__link:hover { background: var(--v-base); color: var(--v-contrast); }
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color, .has-contrast-background-color) .wp-block-button.is-style-outline .wp-block-button__link:not(.has-text-color) { color: var(--v-surface); border-color: currentColor; }
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color, .has-contrast-background-color) :is(.wp-block-button__link, .wp-element-button):where(:not(.has-background)):is(:hover, :focus) { background: var(--v-base); color: var(--v-contrast); border-color: var(--v-base); }
+/* Outline buttons fill in on hover and focus, so the text never matches what is behind it. */
+.wp-block-button.is-style-outline > .wp-block-button__link:is(:hover, :focus) { background: var(--v-primary); color: var(--v-base); border-color: var(--v-primary); }
+:is(.is-style-section-dark, .is-style-section-brand, .has-primary-background-color, .has-accent-background-color, .has-contrast-background-color) .wp-block-button.is-style-outline > .wp-block-button__link:is(:hover, :focus) { background: var(--v-base); color: var(--v-contrast); border-color: var(--v-base); }
 
 /* ---------------------------------------------------------------
    Details (accordion / FAQ). Built on the native Details block, so it

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Volta's Gardens**, a new child theme in `themes/voltas-gardens/` for gardens.voltarae.com:
+  stitched flannel look, six page patterns, a starter-pages button, a Kit email sign-up and basic
+  search-engine settings.
 - **Buttons no longer vanish on hover.** The text-link hover colour was also landing on buttons,
   turning their text the same colour as their hover background. Text links only now.
 - **Buttons on coloured bands** (a Group set to the primary, accent or text colour, as well as the

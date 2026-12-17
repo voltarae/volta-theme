@@ -1,0 +1,525 @@
+/*
+Theme Name:        Volta's Gardens
+Theme URI:         https://gardens.voltarae.com/
+Description:       Volta Rae's native plant talks and garden design site, sewn from flannel and muslin: stitched labels, embroidered patches and a blanket-stitch footer. A child theme of Volta's Theme. Install Volta's Theme first, then this, then use Appearance > Volta's Gardens to add the starter pages.
+Author:            Volta Rae
+Author URI:        https://voltarae.com/
+Template:          voltas-theme
+Version:           0.1.0
+Requires at least: 6.6
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       voltas-gardens
+Update URI:        false
+*/
+
+/*
+ * The stitched look. Colours and fonts live in theme.json; this file adds the fabric,
+ * the stitches and the sewn labels. Rules of the look:
+ * - no text straight on plaid: put it on a sewn label;
+ * - one teal button per screen, gold for the second, "quiet" for the rest;
+ * - tap targets at least 44px; a 3px focus ring.
+ */
+
+:root {
+	--vg-muslin: var(--wp--preset--color--base);
+	--vg-label: var(--wp--preset--color--surface);
+	--vg-ink: var(--wp--preset--color--contrast);
+	--vg-soft: var(--wp--preset--color--ink-soft);
+	--vg-hair: #d9cbb4;
+	--vg-teal: var(--wp--preset--color--primary);
+	--vg-gold: var(--wp--preset--color--secondary);
+	--vg-terra: var(--wp--preset--color--terracotta);
+	--vg-rose: var(--wp--preset--color--rose);
+	--vg-forest: var(--wp--preset--color--forest);
+	--vg-char: var(--wp--preset--color--charcoal);
+	--vg-cream: var(--wp--preset--color--thread);
+	--vg-shadow: 0 1px 0 rgba(42, 34, 28, 0.12), 0 8px 18px -10px rgba(42, 34, 28, 0.45);
+	--vg-fuzz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--vg-twill: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 4px);
+	--vg-weave: repeating-linear-gradient(0deg, rgba(42, 34, 28, 0.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(42, 34, 28, 0.035) 0 1px, transparent 1px 3px);
+
+	/* Volta's Theme tokens. */
+	--v-radius: 10px;
+	--v-header-bg: var(--vg-teal);
+	--v-header-text: var(--vg-ink);
+	--v-menu-text: var(--vg-ink);
+	--v-menu-hover: var(--vg-ink);
+	--v-menu-transform: none;
+	--v-footer-bg: transparent;
+	--v-footer-text: var(--vg-ink);
+	--v-footer-bottom-bg: transparent;
+	--v-footer-bottom-text: var(--vg-soft);
+}
+
+body {
+	background-color: var(--vg-muslin);
+	background-image: var(--vg-weave);
+	overflow-x: clip;
+}
+
+a { text-underline-offset: 3px; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.wp-block-button__link:focus-visible {
+	outline: 3px solid var(--vg-teal);
+	outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ Fabrics */
+
+.vg-heritage,
+.v-header,
+.is-style-heritage {
+	background-color: var(--vg-teal);
+	background-image: var(--vg-fuzz), var(--vg-twill),
+		repeating-linear-gradient(90deg, transparent 0 22px, rgba(224, 163, 46, 0.8) 22px 24px, transparent 24px 30px, rgba(84, 96, 60, 0.62) 30px 54px, transparent 54px 68px),
+		repeating-linear-gradient(0deg, transparent 0 22px, rgba(224, 163, 46, 0.8) 22px 24px, transparent 24px 30px, rgba(84, 96, 60, 0.62) 30px 54px, transparent 54px 68px);
+}
+.is-style-campfire {
+	background-color: var(--vg-terra);
+	background-image: var(--vg-fuzz), var(--vg-twill),
+		repeating-linear-gradient(90deg, rgba(46, 42, 38, 0.58) 0 28px, transparent 28px 56px),
+		repeating-linear-gradient(0deg, rgba(46, 42, 38, 0.58) 0 28px, transparent 28px 56px);
+}
+.is-style-rose-gingham {
+	background-color: var(--vg-rose);
+	background-image: var(--vg-fuzz),
+		repeating-linear-gradient(90deg, transparent 0 34px, rgba(84, 96, 60, 0.55) 34px 36px, transparent 36px 48px),
+		repeating-linear-gradient(90deg, rgba(251, 246, 236, 0.42) 0 12px, transparent 12px 24px),
+		repeating-linear-gradient(0deg, rgba(251, 246, 236, 0.42) 0 12px, transparent 12px 24px);
+}
+/* Soft yellow gingham: light enough to read text on */
+.vg-hero-section,
+.is-style-sunny-gingham {
+	background-color: var(--vg-muslin);
+	background-image: var(--vg-fuzz),
+		repeating-linear-gradient(90deg, rgba(224, 163, 46, 0.17) 0 18px, transparent 18px 36px),
+		repeating-linear-gradient(0deg, rgba(224, 163, 46, 0.17) 0 18px, transparent 18px 36px);
+}
+.vg-hero-section { position: relative; }
+.vg-hero-section::after {
+	content: ""; position: absolute; left: 0; right: 0; bottom: 6px;
+	border-bottom: 2px dashed rgba(154, 70, 32, 0.45); pointer-events: none;
+}
+.is-style-night {
+	background-color: var(--vg-char);
+	background-image: var(--vg-fuzz), var(--vg-twill),
+		repeating-linear-gradient(90deg, transparent 0 18px, rgba(43, 112, 125, 0.75) 18px 40px, transparent 40px 46px, rgba(224, 163, 46, 0.7) 46px 48px, transparent 48px 72px),
+		repeating-linear-gradient(0deg, transparent 0 18px, rgba(43, 112, 125, 0.75) 18px 40px, transparent 40px 46px, rgba(224, 163, 46, 0.7) 46px 48px, transparent 48px 72px);
+}
+
+/* ------------------------------------------------------- Labels and cards */
+
+.is-style-label,
+.is-style-card,
+.vg-card {
+	position: relative;
+	background: var(--vg-label);
+	color: var(--vg-ink);
+	box-shadow: var(--vg-shadow);
+}
+.is-style-label { border-radius: 10px; padding: 1rem 1.4rem; }
+.is-style-card,
+.vg-card { border-radius: 16px; overflow: hidden; }
+
+.is-style-label::after,
+.is-style-card::after,
+.vg-card::after,
+.v-brand::after,
+.wp-block-button__link::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	border: 2px dashed var(--vg-thread, var(--vg-soft));
+	inset: 6px;
+	border-radius: 6px;
+}
+.is-style-card::after,
+.vg-card::after { inset: 8px; border-radius: 10px; opacity: 0.55; }
+.is-style-card { padding: 1.6rem 1.75rem; }
+
+/* Keep links and buttons inside a label clickable above the stitch. */
+.is-style-label > *,
+.is-style-card > *,
+.vg-card > * { position: relative; z-index: 1; }
+
+.vg-tag {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-style: italic;
+	font-size: 1.25rem;
+	color: var(--vg-teal);
+}
+
+.vg-rule {
+	border: 0;
+	height: 2px;
+	color: var(--vg-soft);
+	background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px);
+}
+
+/* ------------------------------------------------------------------ Buttons */
+
+.wp-block-button__link,
+.wp-element-button {
+	--vg-thread: rgba(251, 246, 236, 0.9);
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	min-height: 48px;
+	background-image: var(--vg-twill);
+	box-shadow: var(--vg-shadow);
+	transition: transform 0.12s;
+}
+.wp-block-button__link::after { inset: 5px; }
+.wp-block-button__link:active { transform: translateY(1px); }
+
+.wp-block-button.is-style-gold .wp-block-button__link {
+	--vg-thread: rgba(42, 34, 28, 0.75);
+	background-color: var(--vg-gold);
+	color: var(--vg-ink);
+}
+.wp-block-button.is-style-quiet .wp-block-button__link {
+	--vg-thread: var(--vg-soft);
+	background-color: var(--vg-label);
+	background-image: none;
+	color: var(--vg-ink);
+}
+.wp-block-button.is-style-gold .wp-block-button__link:hover,
+.wp-block-button.is-style-gold .wp-block-button__link:focus { background-color: var(--vg-gold); color: var(--vg-ink); }
+.wp-block-button.is-style-quiet .wp-block-button__link:hover,
+.wp-block-button.is-style-quiet .wp-block-button__link:focus { background-color: var(--vg-label); color: var(--vg-ink); }
+
+/* ------------------------------------------------------------------- Header */
+
+.v-header {
+	position: relative;
+	padding-bottom: 34px;
+	color: var(--vg-ink);
+}
+.v-header::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 10px;
+	border-top: 2px dashed var(--vg-cream);
+	opacity: 0.85;
+}
+.v-brand {
+	position: relative;
+	background: var(--vg-label);
+	border-radius: 10px;
+	box-shadow: var(--vg-shadow);
+	padding: 0.7rem 1.3rem;
+}
+.v-brand .v-brand__title { margin: 0; font-size: inherit; }
+.v-brand .v-brand__title a {
+	position: relative;
+	z-index: 1;
+	display: block;
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 600;
+	font-size: 1.75rem;
+	line-height: 1.05;
+	color: var(--vg-ink);
+}
+.v-brand .v-brand__tagline {
+	position: relative;
+	z-index: 1;
+	margin: 0.15rem 0 0;
+	font-size: 0.875rem;
+	color: var(--vg-soft);
+}
+.v-brand .custom-logo-link { position: relative; z-index: 1; }
+
+.v-menu { gap: 0.5rem; }
+.v-menu > li > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0.6rem 0.9rem;
+	border-radius: 10px;
+	background: var(--vg-label);
+	color: var(--vg-ink);
+	font-weight: 700;
+	font-size: 0.95rem;
+	text-decoration: none;
+	box-shadow: var(--vg-shadow);
+}
+.v-menu > li.current-menu-item > a,
+.v-menu > li.current_page_item > a,
+.v-menu > li > a[aria-current="page"] {
+	background: var(--vg-gold);
+	color: var(--vg-ink);
+}
+.v-nav__toggle {
+	min-height: 44px;
+	padding: 0.6rem 1rem;
+	border: 0;
+	border-radius: 10px;
+	background: var(--vg-label);
+	color: var(--vg-ink);
+	font-weight: 700;
+	box-shadow: var(--vg-shadow);
+}
+@media (max-width: 781px) {
+	/* The open phone menu drops onto muslin, not plaid. */
+	.v-js .v-nav .v-menu { background: var(--vg-muslin); border-radius: 12px; padding: 0.75rem; box-shadow: var(--vg-shadow); }
+	.v-js .v-nav.is-open .v-menu { align-items: stretch; width: min(100%, 22rem); margin-left: auto; margin-right: auto; }
+	.v-js .v-nav.is-open .v-menu > li > a { display: flex; justify-content: center; }
+}
+
+/* Stitched menu chips, sub-menus and the phone menu button */
+.v-menu a,
+.v-nav__toggle { position: relative; }
+.v-menu > li > a::after,
+.v-menu .sub-menu a::after,
+.v-nav__toggle::after {
+	content: "";
+	position: absolute;
+	inset: 5px;
+	border: 1.5px dashed rgba(42, 34, 28, 0.55);
+	border-radius: 6px;
+	pointer-events: none;
+}
+.v-menu > li > a { padding: 0.6rem 1.05rem; }
+.v-nav__toggle { padding: 0.6rem 1.15rem; }
+.v-menu .sub-menu a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	margin: 0.35rem 0;
+	padding: 0.55rem 1rem;
+	border-radius: 10px;
+	background: var(--vg-label);
+	color: var(--vg-ink);
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: var(--vg-shadow);
+}
+
+/* ---------------------------------------------------------------- Home hero */
+
+.vg-hero h1 { font-size: clamp(2.25rem, 5.4vw, 3.4rem); }
+.vg-hero p { color: var(--vg-soft); }
+.vg-scene img { border-radius: 18px; box-shadow: var(--vg-shadow); }
+
+/* ----------------------------------------------------- Three section cards */
+
+.vg-cards { gap: 1.4rem; }
+.vg-card { display: flex; flex-direction: column; }
+.vg-card .vg-band { height: 72px; margin: 0; }
+.vg-card .vg-band::after { display: none; }
+.vg-card .vg-card__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 0 1.6rem 1.6rem;
+	margin-top: 0;
+}
+.vg-card .vg-patch { margin: -42px 0 0.75rem; }
+.vg-card .vg-patch img {
+	width: 84px;
+	height: 84px;
+	filter: drop-shadow(0 4px 6px rgba(42, 34, 28, 0.3));
+}
+.vg-card h2 { font-size: 1.75rem; margin: 0 0 0.4rem; }
+.vg-card p { color: var(--vg-soft); margin: 0 0 0.75rem; }
+.vg-card ul { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.vg-card .wp-block-buttons { margin-top: auto; }
+
+/* --------------------------------------------------------------- Arcade row */
+
+.vg-arcade { padding-block: 2.75rem; }
+.vg-arcade .is-style-label { padding: 1.6rem 1.9rem; }
+.vg-arcade h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 0 0 0.6rem; }
+.vg-arcade p { color: var(--vg-soft); }
+.vg-games {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.9rem;
+}
+.vg-game { text-align: center; padding: 1rem 0.6rem 0.9rem !important; }
+.vg-game figure { margin: 0 auto 0.5rem; }
+.vg-game img { width: 72px; height: 72px; }
+.vg-game .vg-game__name { margin: 0; font-family: var(--wp--preset--font-family--display); font-weight: 600; font-size: 1.05rem; line-height: 1.2; }
+.vg-game .vg-game__name a { color: var(--vg-ink); text-decoration: none; }
+.vg-game .vg-game__name a::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 10px; }
+.vg-game .vg-game__what { margin: 0.2rem 0 0; font-size: 0.875rem; color: var(--vg-soft); }
+@media (max-width: 900px) {
+	.vg-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------------------------------------------------------- Inner page tops */
+
+.vg-page-top h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); max-width: 22ch; margin: 0.6rem 0 0.9rem; }
+.vg-page-top p:not(.vg-tag) { color: var(--vg-soft); max-width: 64ch; }
+
+.vg-offer h3 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+.vg-offer p { color: var(--vg-soft); margin: 0 0 0.6rem; }
+.vg-offer .vg-who { color: var(--vg-ink); font-size: 0.95rem; margin: 0; }
+
+/* Fee lists: "What it is <strong>price</strong>" on each line. */
+.vg-fees { list-style: none; margin: 0; padding: 0; }
+.vg-fees li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	padding: 0.65rem 0;
+	border-bottom: 2px dashed var(--vg-hair);
+}
+.vg-fees li:last-child { border-bottom: 0; }
+.vg-fees strong { font-weight: 800; white-space: nowrap; }
+
+/* Numbered steps in stitched circles. */
+.vg-steps {
+	list-style: none;
+	counter-reset: vg-step;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 1rem;
+}
+.vg-steps li {
+	counter-increment: vg-step;
+	position: relative;
+	background: var(--vg-label);
+	border-radius: 14px;
+	box-shadow: var(--vg-shadow);
+	padding: 1.35rem 1.35rem 1.35rem 4.4rem;
+}
+.vg-steps li::before {
+	content: counter(vg-step);
+	position: absolute;
+	left: 1.1rem;
+	top: 1.2rem;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--vg-forest);
+	color: var(--vg-cream);
+	font: 700 1.1rem/38px var(--wp--preset--font-family--display);
+	text-align: center;
+	outline: 2px dashed rgba(251, 246, 236, 0.7);
+	outline-offset: -6px;
+}
+
+/* Host quotes. */
+.vg-quotes .wp-block-quote {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-style: italic;
+	font-size: 1.2rem;
+	line-height: 1.45;
+	color: var(--vg-soft);
+}
+.vg-quotes .wp-block-quote cite {
+	display: block;
+	margin-top: 0.6rem;
+	font: 600 0.875rem/1.3 var(--wp--preset--font-family--body);
+	font-style: normal;
+	color: var(--vg-ink);
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.v-footer { position: relative; margin-top: 1.25rem; }
+.v-footer::before {
+	content: "";
+	display: block;
+	height: 12px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cpath d='M0 11H14M4 11V2' stroke='%235b4d40' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") repeat-x bottom;
+}
+.vg-footer {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin: 0 auto;
+	padding: 1.75rem var(--v-gutter, 1.25rem) 0;
+	box-sizing: content-box;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+	gap: 1.4rem;
+}
+.vg-footer h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.vg-footer p,
+.vg-footer li { font-size: 0.95rem; margin: 0.25rem 0; color: var(--vg-soft); }
+.vg-footer ul { list-style: none; margin: 0; padding: 0; }
+.vg-footer a { display: inline-block; min-height: 32px; padding-block: 0.2rem; }
+
+/* ---------------------------------------------------------------- Forms */
+
+.fk-form {
+	--fk-field-bg: var(--vg-muslin);
+	--fk-field-text: var(--vg-ink);
+	--fk-border: var(--vg-hair);
+	--fk-button: var(--vg-teal);
+	--fk-button-text: var(--vg-cream);
+	--fk-accent: var(--vg-teal);
+	--fk-radius: 10px;
+}
+.vg-form-card { max-width: 760px; }
+
+/* ------------------------------------------------------------- Phones */
+
+@media (max-width: 600px) {
+	.v-brand .v-brand__title a { font-size: 1.5rem; }
+	.v-menu > li > a { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+	.vg-card .vg-card__body { padding: 0 1.25rem 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button__link { transition: none; }
+	.wp-block-button__link:active { transform: none; }
+}
+
+/* ------------------------------------------------------ Sections and bits */
+
+.vg-section { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.vg-hero-section { padding-top: 2.5rem; padding-bottom: 2.75rem; }
+.vg-page-top { padding-top: 2.5rem; padding-bottom: 0.5rem; }
+.vg-hello { padding-top: 3rem; padding-bottom: 3rem; }
+.vg-split { gap: 1.6rem; }
+.vg-hint { font-size: 0.95rem; color: var(--vg-soft); }
+.vg-note { margin-top: 1.25rem; }
+.vg-note p { margin: 0; }
+.is-style-card h2 { font-size: 1.75rem; margin: 0 0 0.75rem; }
+.vg-hosts h2 { font-size: 1.75rem; }
+
+/* Email sign-up (posts to Kit). */
+.vg-signup { display: grid; gap: 0.75rem; }
+.vg-signup label { font-weight: 700; font-size: 0.95rem; }
+.vg-signup input[type="email"] {
+	width: 100%;
+	min-height: 48px;
+	padding: 0.7rem 0.75rem;
+	font: inherit;
+	color: var(--vg-ink);
+	background: var(--vg-muslin);
+	border: 2px solid var(--vg-hair);
+	border-radius: 10px;
+}
+.vg-signup .wp-block-button__link { border: 0; cursor: pointer; font: 800 1rem/1.2 var(--wp--preset--font-family--body); }
+.vg-signup-missing,
+.vg-form-missing { font-size: 0.95rem; }
+.vg-photo img { border-radius: 14px; box-shadow: var(--vg-shadow); }
+
+/* Menu words in plain sentence case, and game tiles lined up. */
+:root { --v-menu-spacing: 0; }
+.vg-games > * { margin: 0 !important; }
+
+/* Page titles and intros sit at the left edge, lined up with the cards below. */
+.vg-page-top > h1,
+.vg-page-top > p {
+	margin-left: max(0px, calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2)) !important;
+	margin-right: auto !important;
+}

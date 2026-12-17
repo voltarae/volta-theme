@@ -197,6 +197,13 @@ builds `voltas-theme-child.zip`. Rename it and change its colours to start your 
 fresh one with the generator below. It never updates itself (`Update URI: false`), so changes
 made to it are safe. The demo is rebuilt with `tools/demo/` (see its README).
 
+### Volta's Gardens
+
+`themes/voltas-gardens/` is **Volta's Gardens**, the child theme for
+[gardens.voltarae.com](https://gardens.voltarae.com/): native plant talks, walks and garden design in a
+stitched flannel look, with six ready page patterns and an **Add the starter pages** button. Every
+release builds `voltas-gardens.zip`. See its README for setup.
+
 ### How the child theme generator works
 
 **Appearance → Volta's Theme → New child theme** makes a child theme for one site, without

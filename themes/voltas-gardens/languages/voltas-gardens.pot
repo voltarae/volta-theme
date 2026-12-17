@@ -1,0 +1,779 @@
+# Copyright (C) 2026 Volta Rae
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Volta's Gardens 0.1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: voltas-gardens\n"
+
+#: functions.php:76
+msgid "Sewn label"
+msgstr ""
+
+#: functions.php:77
+msgid "Stitched card"
+msgstr ""
+
+#: functions.php:78
+msgid "Heritage flannel (teal)"
+msgstr ""
+
+#: functions.php:79
+msgid "Campfire check (rust)"
+msgstr ""
+
+#: functions.php:80
+msgid "Rose gingham"
+msgstr ""
+
+#: functions.php:81
+msgid "Yellow gingham"
+msgstr ""
+
+#: functions.php:82
+msgid "Night flannel (charcoal)"
+msgstr ""
+
+#: functions.php:83
+msgid "Gold"
+msgstr ""
+
+#: functions.php:84
+msgid "Quiet"
+msgstr ""
+
+#. Theme Name of the theme
+#: functions.php:95 inc/pages.php:32 inc/pages.php:33 inc/pages.php:135 style.css
+msgid "Volta's Gardens"
+msgstr ""
+
+#: functions.php:122
+msgid "Turn on the Form Keeper plugin to show this form."
+msgstr ""
+
+#: functions.php:122
+msgid "Only people signed in to the site see this note."
+msgstr ""
+
+#. translators:%s: email address link.
+#: functions.php:126
+#, php-format
+msgid "Email %s and I'll get back to you."
+msgstr ""
+
+#: functions.php:153
+msgid "Flannel Bush Gardens nursery"
+msgstr ""
+
+#: functions.php:154
+msgid "Native Plant Arcade"
+msgstr ""
+
+#: functions.php:155
+msgid "Instagram"
+msgstr ""
+
+#: inc/pages.php:18
+msgid "Home"
+msgstr ""
+
+#: inc/pages.php:18
+msgid "Volta Rae gives native plant talks and guided walks in Southern California and plans native gardens from Wrightwood in the San Gabriel Mountains."
+msgstr ""
+
+#: inc/pages.php:19 inc/pages.php:19 inc/parts.php:17
+msgid "Talks & tours"
+msgstr ""
+
+#: inc/pages.php:19
+msgid "Native plant talks, guided walks and hands-on workshops for garden clubs, libraries, schools and businesses in Southern California, from Wrightwood naturalist Volta Rae."
+msgstr ""
+
+#: inc/pages.php:20 inc/pages.php:20 inc/parts.php:18
+msgid "Garden design"
+msgstr ""
+
+#: inc/pages.php:20
+msgid "Native garden consults and planting plans for homes in the San Gabriel Mountains and valleys: fire-safe, pollinator-friendly gardens planned by a Certified California Native Plant Landscaper."
+msgstr ""
+
+#: inc/pages.php:21 inc/pages.php:21 inc/parts.php:19
+msgid "Plants & products"
+msgstr ""
+
+#: inc/pages.php:21
+msgid "Native plant card decks, plants grown in Wrightwood and garden goods from Flannel Bush Gardens."
+msgstr ""
+
+#: inc/pages.php:22
+msgid "About Volta"
+msgstr ""
+
+#: inc/pages.php:22
+msgid "Volta Rae is a Certified California Native Plant Landscaper, botanical illustrator and native plant speaker who has lived in Wrightwood since 1989."
+msgstr ""
+
+#: inc/pages.php:22
+msgid "About"
+msgstr ""
+
+#: inc/pages.php:23 patterns/page-book.php:16
+msgid "Book a talk or plan a garden"
+msgstr ""
+
+#: inc/pages.php:23
+msgid "Ask Volta Rae about a native plant talk, a guided walk or a garden design consult."
+msgstr ""
+
+#: inc/pages.php:23
+msgid "Book"
+msgstr ""
+
+#: inc/pages.php:57
+msgid "grow with what lives here"
+msgstr ""
+
+#: inc/pages.php:97
+msgid "Main menu"
+msgstr ""
+
+#. translators:%s: list of page titles.
+#: inc/pages.php:141
+#, php-format
+msgid "Added: %s."
+msgstr ""
+
+#. translators:%s: list of page titles.
+#: inc/pages.php:146
+#, php-format
+msgid "Already there, left as they were: %s."
+msgstr ""
+
+#. translators:%s: list of page titles.
+#: inc/pages.php:151
+msgid "Add the starter pages: Home, Talks & tours, Garden design, Plants & products, About Volta and Book. Each one is a normal page you can change in the editor. Pages that already exist are left alone."
+msgstr ""
+
+#: inc/pages.php:154
+msgid "Add the starter pages"
+msgstr ""
+
+#: inc/pages.php:156
+msgid "Two more things to set"
+msgstr ""
+
+#: inc/pages.php:158
+msgid "Email sign-up: paste your Kit form address in Appearance > Customize > Email sign-up."
+msgstr ""
+
+#: inc/pages.php:159
+msgid "Booking form: turn on the Form Keeper plugin. Requests arrive under Form entries and by email."
+msgstr ""
+
+#: inc/parts.php:17
+msgid "Native plant talks, hands-on workshops and guided walks."
+msgstr ""
+
+#: inc/parts.php:17
+msgid "Garden clubs, libraries and schools"
+msgstr ""
+
+#: inc/parts.php:17
+msgid "Botanic gardens and water districts"
+msgstr ""
+
+#: inc/parts.php:17
+msgid "Wrightwood wildflower walks"
+msgstr ""
+
+#: inc/parts.php:17
+msgid "See talks"
+msgstr ""
+
+#: inc/parts.php:18
+msgid "Consults and planting plans for native gardens."
+msgstr ""
+
+#: inc/parts.php:18
+msgid "On-site or video consults"
+msgstr ""
+
+#: inc/parts.php:18
+msgid "Home planting plans"
+msgstr ""
+
+#: inc/parts.php:18
+msgid "Fire-safe and pollinator gardens"
+msgstr ""
+
+#: inc/parts.php:18 patterns/page-home.php:20
+msgid "Plan a garden"
+msgstr ""
+
+#: inc/parts.php:19
+msgid "Plant cards, native plants and garden goods."
+msgstr ""
+
+#: inc/parts.php:19 patterns/page-plants.php:16
+msgid "Native plant card decks"
+msgstr ""
+
+#: inc/parts.php:19
+msgid "Plants grown in Wrightwood"
+msgstr ""
+
+#: inc/parts.php:19
+msgid "Garden tools, shirts and aprons"
+msgstr ""
+
+#: inc/parts.php:19
+msgid "Shop goods"
+msgstr ""
+
+#: inc/parts.php:42
+msgid "What Blooms Next?"
+msgstr ""
+
+#: inc/parts.php:42
+msgid "Bloom order"
+msgstr ""
+
+#: inc/parts.php:43
+msgid "Guess the Guests!"
+msgstr ""
+
+#: inc/parts.php:43
+msgid "Who visits?"
+msgstr ""
+
+#: inc/parts.php:44
+msgid "Pollinator Maze"
+msgstr ""
+
+#: inc/parts.php:44
+msgid "Guide the bee"
+msgstr ""
+
+#: inc/parts.php:45
+msgid "Name That Plant"
+msgstr ""
+
+#: inc/parts.php:45
+msgid "Photo quiz"
+msgstr ""
+
+#: inc/parts.php:54
+msgid "Play the Native Plant Arcade"
+msgstr ""
+
+#: inc/parts.php:55
+msgid "Free plant and pollinator games for kids, classrooms and grown-ups. Learn bloom times, plant names and who visits which flower."
+msgstr ""
+
+#: inc/parts.php:56
+msgid "Play free"
+msgstr ""
+
+#: inc/parts.php:75
+msgid "Plant notes by email"
+msgstr ""
+
+#: inc/parts.php:76
+msgid "New talk dates, Wrightwood walks and what's blooming."
+msgstr ""
+
+#: inc/parts.php:89
+msgid "A short quote from a past host goes here."
+msgstr ""
+
+#: inc/parts.php:89
+msgid "Host name, organization"
+msgstr ""
+
+#: inc/parts.php:93
+msgid "What hosts say"
+msgstr ""
+
+#: inc/signup.php:27
+msgid "Email sign-up"
+msgstr ""
+
+#: inc/signup.php:28
+msgid "In Kit, open your form, choose Publish, then HTML, and copy the address after action=\" (it looks like https://app.kit.com/forms/1234567/subscriptions). Paste it here."
+msgstr ""
+
+#: inc/signup.php:43
+msgid "Kit form address"
+msgstr ""
+
+#: inc/signup.php:50 inc/signup.php:101
+msgid "Join the list"
+msgstr ""
+
+#: inc/signup.php:58
+msgid "Button words"
+msgstr ""
+
+#: inc/signup.php:93
+msgid "The sign-up box needs your Kit form."
+msgstr ""
+
+#: inc/signup.php:94
+msgid "Paste its address in Appearance > Customize > Email sign-up. Only people signed in to the site see this note."
+msgstr ""
+
+#: inc/signup.php:104
+msgid "Email"
+msgstr ""
+
+#: patterns/arcade-row.php
+msgctxt "Pattern title"
+msgid "Arcade row"
+msgstr ""
+
+#: patterns/email-signup.php
+msgctxt "Pattern title"
+msgid "Email sign-up"
+msgstr ""
+
+#: patterns/host-quotes.php
+msgctxt "Pattern title"
+msgid "Host quotes"
+msgstr ""
+
+#: patterns/page-about.php:14
+msgid "I've lived in Wrightwood, up in the San Gabriel Mountains, since 1989. I know its plant communities, its pollinators and the stories people have told about these plants for a very long time."
+msgstr ""
+
+#: patterns/page-about.php:15
+msgid "I'm a Certified California Native Plant Landscaper (CCNPL), a botanical illustrator, and the owner of Flannel Bush Gardens, a native plant nursery I started in 2023. I studied plant science and landscape design at Mt. SAC."
+msgstr ""
+
+#: patterns/page-about.php:16
+msgid "I'm also a film student, and I make short films about native plants, gardens and the people protecting wild places."
+msgstr ""
+
+#: patterns/page-about.php:19 patterns/page-home.php:19 patterns/page-talks.php:33
+msgid "Book a talk"
+msgstr ""
+
+#: patterns/page-about.php:20
+msgid "Follow on Instagram"
+msgstr ""
+
+#: patterns/page-about.php:23
+msgid "Volta Rae giving a native plant talk"
+msgstr ""
+
+#: patterns/page-about.php:25
+msgid "about"
+msgstr ""
+
+#: patterns/page-about.php:25
+msgid "About Volta Rae"
+msgstr ""
+
+#: patterns/page-about.php
+msgctxt "Pattern title"
+msgid "Page: About"
+msgstr ""
+
+#: patterns/page-book.php:16
+msgid "get in touch"
+msgstr ""
+
+#: patterns/page-book.php:16
+msgid "Fill this in and I'll get back to you. You can also email info@voltarae.com."
+msgstr ""
+
+#: patterns/page-book.php
+msgctxt "Pattern title"
+msgid "Page: Book"
+msgstr ""
+
+#: patterns/page-garden-design.php:15
+msgid "Garden consult"
+msgstr ""
+
+#: patterns/page-garden-design.php:15
+msgid "I visit your yard, or we talk by video. You get a plant list made for your place and answers to your questions."
+msgstr ""
+
+#: patterns/page-garden-design.php:16 patterns/page-garden-design.php:31
+msgid "Home planting plan"
+msgstr ""
+
+#: patterns/page-garden-design.php:16
+msgid "A drawn plan that shows which plants go where in your yard, with care notes for each one."
+msgstr ""
+
+#: patterns/page-garden-design.php:17
+msgid "Concept design"
+msgstr ""
+
+#: patterns/page-garden-design.php:17
+msgid "The look and layout of a new native garden: beds, paths and planting areas, ready to plant or to hand to an installer."
+msgstr ""
+
+#: patterns/page-garden-design.php:24
+msgid "Tell me about your yard"
+msgstr ""
+
+#: patterns/page-garden-design.php:24
+msgid "Where it is, how much sun it gets and what you hope for."
+msgstr ""
+
+#: patterns/page-garden-design.php:25
+msgid "Meet in your garden"
+msgstr ""
+
+#: patterns/page-garden-design.php:25
+msgid "On site or by video, about 90 minutes."
+msgstr ""
+
+#: patterns/page-garden-design.php:26
+msgid "Get your plan"
+msgstr ""
+
+#: patterns/page-garden-design.php:26
+msgid "A plant list or drawn plan you can plant from."
+msgstr ""
+
+#: patterns/page-garden-design.php:29
+msgid "Video consult"
+msgstr ""
+
+#: patterns/page-garden-design.php:29
+msgid "from $95"
+msgstr ""
+
+#: patterns/page-garden-design.php:30
+msgid "On-site consult, 90 minutes"
+msgstr ""
+
+#: patterns/page-garden-design.php:30
+msgid "$175 plus travel"
+msgstr ""
+
+#: patterns/page-garden-design.php:31
+msgid "$450–$1,200 by size"
+msgstr ""
+
+#: patterns/page-garden-design.php:33
+msgid "I design and advise; I don't install. When you're ready to plant, I can refer you to a licensed landscape contractor, or you can plant it yourself with my plan."
+msgstr ""
+
+#: patterns/page-garden-design.php:34 patterns/page-talks.php:32
+msgid "Fees"
+msgstr ""
+
+#: patterns/page-garden-design.php:35
+msgid "Start with a consult"
+msgstr ""
+
+#: patterns/page-garden-design.php:35
+msgid "Send a few words about your yard and where it is."
+msgstr ""
+
+#: patterns/page-garden-design.php:35
+msgid "Request a consult"
+msgstr ""
+
+#: patterns/page-garden-design.php:37
+msgid "garden design"
+msgstr ""
+
+#: patterns/page-garden-design.php:37
+msgid "Native garden design and planting plans"
+msgstr ""
+
+#: patterns/page-garden-design.php:37
+msgid "I help you choose plants that belong where you live, then show you where each one goes. Gardens planned for mountain winters, valley heat, fire safety and pollinators."
+msgstr ""
+
+#: patterns/page-garden-design.php:39
+msgid "How it works"
+msgstr ""
+
+#: patterns/page-garden-design.php
+msgctxt "Pattern title"
+msgid "Page: Garden design"
+msgstr ""
+
+#: patterns/page-home.php:14 template-parts/footer/contact.php:18
+msgid "Native plant talks, walks and garden design by Volta Rae"
+msgstr ""
+
+#: patterns/page-home.php:15
+msgid "Native plant talks, walks and gardens from the San Gabriel Mountains"
+msgstr ""
+
+#: patterns/page-home.php:16
+msgid "I'm Volta Rae, a Certified California Native Plant Landscaper and botanical illustrator in Wrightwood. I give talks and guided walks about the plants that live here, and I help people plan gardens full of them."
+msgstr ""
+
+#: patterns/page-home.php:23
+msgid "Sewn picture of the San Gabriel Mountains with wildflowers in front"
+msgstr ""
+
+#: patterns/page-home.php:25
+msgid "Hi, I'm Volta"
+msgstr ""
+
+#: patterns/page-home.php:26
+msgid "I've lived in Wrightwood since 1989, and the San Gabriel Mountains are my classroom. I trained as a Certified California Native Plant Landscaper and run Flannel Bush Gardens, my native plant nursery."
+msgstr ""
+
+#: patterns/page-home.php:27
+msgid "My talks mix plant stories, my own illustrations and hands-on plant cards, so a library crowd and a garden club both leave ready to plant."
+msgstr ""
+
+#: patterns/page-home.php:28
+msgid "More about me"
+msgstr ""
+
+#: patterns/page-home.php
+msgctxt "Pattern title"
+msgid "Page: Home"
+msgstr ""
+
+#: patterns/page-plants.php:16
+msgid "Illustrated decks of plants that grow near you."
+msgstr ""
+
+#: patterns/page-plants.php:16
+msgid "Shop card decks"
+msgstr ""
+
+#: patterns/page-plants.php:17
+msgid "Native plants"
+msgstr ""
+
+#: patterns/page-plants.php:17
+msgid "Plants grown in Wrightwood for mountain and valley gardens."
+msgstr ""
+
+#: patterns/page-plants.php:17
+msgid "Shop plants"
+msgstr ""
+
+#: patterns/page-plants.php:18
+msgid "Garden tools"
+msgstr ""
+
+#: patterns/page-plants.php:18
+msgid "Garden tools for planting and caring for native gardens."
+msgstr ""
+
+#: patterns/page-plants.php:18
+msgid "See tools"
+msgstr ""
+
+#: patterns/page-plants.php:19
+msgid "Shirts and aprons"
+msgstr ""
+
+#: patterns/page-plants.php:19
+msgid "Shirts and garden aprons. Coming soon."
+msgstr ""
+
+#: patterns/page-plants.php:19
+msgid "Get notified"
+msgstr ""
+
+#: patterns/page-plants.php:25
+msgid "plants & products"
+msgstr ""
+
+#: patterns/page-plants.php:25
+msgid "Native plant cards, plants and garden goods"
+msgstr ""
+
+#: patterns/page-plants.php:25
+msgid "Everything is sold through Flannel Bush Gardens, my native plant nursery in Wrightwood, so there's one shop and one checkout."
+msgstr ""
+
+#: patterns/page-plants.php
+msgctxt "Pattern title"
+msgid "Page: Plants & products"
+msgstr ""
+
+#: patterns/page-talks.php:15
+msgid "Fire-safe native gardens"
+msgstr ""
+
+#: patterns/page-talks.php:15
+msgid "Which native plants help a yard through fire season, how to space them, and how to keep a garden green without a big water bill."
+msgstr ""
+
+#: patterns/page-talks.php:15
+msgid "For HOAs, fire safe councils and homeowners"
+msgstr ""
+
+#: patterns/page-talks.php:16
+msgid "Plants of the San Gabriel Mountains"
+msgstr ""
+
+#: patterns/page-talks.php:16
+msgid "The plants of our mountains and canyons, the pollinators that need them, and the stories people have told about them."
+msgstr ""
+
+#: patterns/page-talks.php:16
+msgid "For libraries, clubs and schools"
+msgstr ""
+
+#: patterns/page-talks.php:17
+msgid "Planting for pollinators"
+msgstr ""
+
+#: patterns/page-talks.php:17
+msgid "How to bring native bees, butterflies and hummingbirds home, with a plant list for your area."
+msgstr ""
+
+#: patterns/page-talks.php:17
+msgid "For garden clubs, schools and businesses"
+msgstr ""
+
+#: patterns/page-talks.php:18
+msgid "Guided walks in Wrightwood"
+msgstr ""
+
+#: patterns/page-talks.php:18
+msgid "Easy walks to meet wildflowers and shrubs where they grow, in spring and summer."
+msgstr ""
+
+#: patterns/page-talks.php:18
+msgid "For small groups and families"
+msgstr ""
+
+#: patterns/page-talks.php:19
+msgid "Hands-on workshops"
+msgstr ""
+
+#: patterns/page-talks.php:19
+msgid "Make a plant card, start seeds or sketch a native plant, with all the supplies."
+msgstr ""
+
+#: patterns/page-talks.php:19
+msgid "For classrooms, teams and events"
+msgstr ""
+
+#: patterns/page-talks.php:26
+msgid "Garden clubs and community groups"
+msgstr ""
+
+#: patterns/page-talks.php:26
+msgid "from $150"
+msgstr ""
+
+#: patterns/page-talks.php:27
+msgid "Libraries and schools"
+msgstr ""
+
+#: patterns/page-talks.php:27
+msgid "from $250"
+msgstr ""
+
+#: patterns/page-talks.php:28
+msgid "Botanic gardens, water districts, HOAs"
+msgstr ""
+
+#: patterns/page-talks.php:28
+msgid "from $400"
+msgstr ""
+
+#: patterns/page-talks.php:29
+msgid "Businesses, conferences and keynotes"
+msgstr ""
+
+#: patterns/page-talks.php:29
+msgid "from $1,000"
+msgstr ""
+
+#: patterns/page-talks.php:30
+msgid "Workshops and walks"
+msgstr ""
+
+#: patterns/page-talks.php:30
+msgid "$45–$75 a person"
+msgstr ""
+
+#: patterns/page-talks.php:32
+msgid "Ask about school and nonprofit rates."
+msgstr ""
+
+#: patterns/page-talks.php:33
+msgid "Ask about a date"
+msgstr ""
+
+#: patterns/page-talks.php:33
+msgid "Tell me about your group, the date you have in mind and where you meet."
+msgstr ""
+
+#: patterns/page-talks.php:35
+msgid "talks & tours"
+msgstr ""
+
+#: patterns/page-talks.php:35
+msgid "Native plant talks and guided walks in Southern California"
+msgstr ""
+
+#: patterns/page-talks.php:35
+msgid "Lively, picture-rich talks about the plants of the San Gabriel Mountains and the valleys below, for any group that wants to grow with what lives here. Every talk ends with a table of plant cards and plants."
+msgstr ""
+
+#: patterns/page-talks.php
+msgctxt "Pattern title"
+msgid "Page: Talks & tours"
+msgstr ""
+
+#: patterns/section-cards.php
+msgctxt "Pattern title"
+msgid "Section cards"
+msgstr ""
+
+#: template-parts/footer/contact.php:13
+msgid "Site footer"
+msgstr ""
+
+#: template-parts/footer/contact.php:26
+msgid "Explore"
+msgstr ""
+
+#: template-parts/footer/contact.php:32
+msgid "Footer"
+msgstr ""
+
+#: template-parts/footer/contact.php:41
+msgid "Elsewhere"
+msgstr ""
+
+#: template-parts/footer/contact.php:49
+msgid "Contact"
+msgstr ""
+
+#: template-parts/footer/contact.php:53
+msgid "Pay an invoice"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Volta Rae's native plant talks and garden design site, sewn from flannel and muslin: stitched labels, embroidered patches and a blanket-stitch footer. A child theme of Volta's Theme. Install Volta's Theme first, then this, then use Appearance > Volta's Gardens to add the starter pages."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Volta Rae"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://voltarae.com/"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://gardens.voltarae.com/"
+msgstr ""

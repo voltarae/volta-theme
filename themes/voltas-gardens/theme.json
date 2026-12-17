@@ -1,0 +1,99 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "primary", "name": "Heritage teal", "color": "#2B707D" },
+				{ "slug": "secondary", "name": "Sunflower gold", "color": "#E0A32E" },
+				{ "slug": "accent", "name": "Campfire rust", "color": "#9A4620" },
+				{ "slug": "surface", "name": "Sewn label", "color": "#FFFAF1" },
+				{ "slug": "base", "name": "Muslin", "color": "#F6EFE2" },
+				{ "slug": "contrast", "name": "Ink", "color": "#2A221C" },
+				{ "slug": "ink-soft", "name": "Soft ink", "color": "#5B4D40" },
+				{ "slug": "terracotta", "name": "Terracotta", "color": "#C0612F" },
+				{ "slug": "rose", "name": "Rose", "color": "#D99A8F" },
+				{ "slug": "forest", "name": "Forest", "color": "#54603C" },
+				{ "slug": "sage", "name": "Sage", "color": "#A8B884" },
+				{ "slug": "sky", "name": "Sky", "color": "#8EC5CD" },
+				{ "slug": "charcoal", "name": "Night charcoal", "color": "#2E2A26" },
+				{ "slug": "thread", "name": "Thread cream", "color": "#FBF6EC" }
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Mulish",
+					"fontFamily": "Mulish, \"Nunito Sans\", system-ui, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Mulish", "fontStyle": "normal", "fontWeight": "200 1000", "fontDisplay": "swap", "src": [ "file:./assets/fonts/mulish-latin-wght-normal.woff2" ] },
+						{ "fontFamily": "Mulish", "fontStyle": "italic", "fontWeight": "200 1000", "fontDisplay": "swap", "src": [ "file:./assets/fonts/mulish-latin-wght-italic.woff2" ] }
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Baskervville",
+					"fontFamily": "Baskervville, \"Libre Baskerville\", Georgia, serif",
+					"fontFace": [
+						{ "fontFamily": "Baskervville", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/baskervville-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Baskervville", "fontStyle": "italic", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/baskervville-latin-400-italic.woff2" ] },
+						{ "fontFamily": "Baskervville", "fontStyle": "normal", "fontWeight": "600", "fontDisplay": "swap", "src": [ "file:./assets/fonts/baskervville-latin-600-normal.woff2" ] },
+						{ "fontFamily": "Baskervville", "fontStyle": "normal", "fontWeight": "700", "fontDisplay": "swap", "src": [ "file:./assets/fonts/baskervville-latin-700-normal.woff2" ] }
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--primary)" },
+				":hover": { "color": { "text": "var(--wp--preset--color--accent)" } }
+			},
+			"heading": {
+				"color": { "text": "var(--wp--preset--color--contrast)" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600", "lineHeight": "1.1" }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "var(--wp--preset--color--thread)"
+				},
+				"border": { "radius": "10px" },
+				"spacing": { "padding": { "top": "0.85em", "bottom": "0.85em", "left": "1.6em", "right": "1.6em" } },
+				"typography": { "fontWeight": "800", "letterSpacing": "0", "textTransform": "none", "fontSize": "1rem" },
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--primary)",
+						"text": "var(--wp--preset--color--thread)"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var(--wp--preset--color--primary)",
+						"text": "var(--wp--preset--color--thread)"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"border": { "left": { "width": "0", "style": "none" } },
+				"spacing": { "padding": { "left": "0" } }
+			}
+		}
+	}
+}

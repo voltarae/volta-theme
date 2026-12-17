@@ -8,6 +8,7 @@
 <ruleset name="Volta's Theme">
 	<file>themes/voltas-theme</file>
 	<file>themes/voltas-theme-child</file>
+	<file>themes/voltas-gardens</file>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
@@ -22,6 +23,7 @@
 			<property name="text_domain" type="array">
 				<element value="voltas-theme"/>
 				<element value="voltas-theme-child"/>
+				<element value="voltas-gardens"/>
 			</property>
 		</properties>
 	</rule>
